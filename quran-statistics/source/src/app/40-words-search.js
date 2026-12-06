@@ -98,7 +98,7 @@ function renderSearch(main) {
     h('div', { class: 'row' }, box, button(t('searchGo'), () => { runSearch(); renderAll(); }, 'primary')),
     h('div', { class: 'row', style: 'margin-top:8px' },
       key('؟', '؟', t('symAny')), key('*', '*', t('symMany')), key('.', ' . ', t('symAnd')), key('،', ' ، ', t('symOr')), key('−', ' -', t('symNot')),
-      ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].map(m => button('ـ' + m, () => insertAtCursor(box, m), 'small', { style: 'font-family:var(--quran);font-size:1.2rem;min-width:38px' }))),
+      ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].map(m => button('ـ' + m, () => insertAtCursor(box, m), 'small', { style: 'font-size:1.2rem;min-width:38px' }))),
     h('div', { class: 'row', style: 'margin-top:12px' },
       select('sr-bound', [['any', t('posAny')], ['word', t('posWhole')], ['start', t('posStart')], ['end', t('posEnd')], ['ayahStart', t('posAyahStart')], ['ayahEnd', t('posAyahEnd')]], s.boundary, v => { s.boundary = v; if (s.res) { runSearch(); renderAll(); } }, t('matchPosition')),
       h('div', { class: 'checks' },
@@ -124,6 +124,6 @@ function renderSearch(main) {
         res.hits.length ? exportButtons(data, 'quran-search') : null),
       res.hits.length ? null : h('p', { class: 'note' }, t('noResults')),
       res.hits.slice(page * per, (page + 1) * per).map(x => h('div', { class: 'ayah' },
-        h('div', { class: 'ref' }, h('span', null, ref(x.a)), h('span', null, t('timesN', fmt(x.r.length)))), h('div', { class: qclass() }, markRanges(c.disp[x.a], x.r)))),
+        h('div', { class: 'ref' }, h('span', null, ref(x.a)), h('span', null, t('timesN', fmt(x.r.length)))), h('div', { class: qclass() }, qnode(c.disp[x.a], { ranges: x.r })))),
       pager(page, pages, res.hits.length, p => { s.page = p; renderAll(); window.scrollTo(0, 0); }))]);
 }

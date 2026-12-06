@@ -39,7 +39,7 @@ function go(tab) {
   renderAll();
 }
 function renderAll() {
-  renderShell(); renderScope();
+  hbPrepare(); renderShell(); renderScope();
   const main = clear($('#main'));
   try { TAB_RENDER[S.tab](main); }
   catch (e) { append(main, [h('div', { class: 'panel note' }, t('errGeneric') + ' ' + e.message)]); console.error(e); }
@@ -118,7 +118,7 @@ function openScope() {
 
 /* ---- counting options dialog ---- */
 function openCounting() {
-  const o = Object.assign({}, S.lopts), v = Object.assign({}, S.vopts); let digits = S.digits;
+  const o = Object.assign({}, S.lopts), v = Object.assign({}, S.vopts); let digits = S.digits, render = S.render;
   const body = h('div', { style: 'display:grid;gap:14px' });
   const radio = (name, val, label, cur, set) => h('label', { for: name + '-' + val }, h('input', { type: 'radio', name: name, id: name + '-' + val, checked: cur === val, onchange: () => { set(val); paint(); } }), label);
   const paint = () => {
@@ -139,11 +139,14 @@ function openCounting() {
         check('lo-sw', t('splitWaw'), v.splitWaw && S.riwaya === 'hafs', x => { v.splitWaw = x; }, S.riwaya !== 'hafs')),
         h('p', { class: 'muted' }, M.basmala ? t('wordSystemHelp') : t('noBasmalaHelp'))),
       h('div', null, h('h3', null, t('digits')), h('div', { class: 'checks' },
-        radio('lo-dg', 'latn', '0123456789', digits, x => { digits = x; }), radio('lo-dg', 'arab', '٠١٢٣٤٥٦٧٨٩', digits, x => { digits = x; })))]);
+        radio('lo-dg', 'latn', '0123456789', digits, x => { digits = x; }), radio('lo-dg', 'arab', '٠١٢٣٤٥٦٧٨٩', digits, x => { digits = x; }))),
+      h('div', null, h('h3', null, t('renderTitle')), h('div', { class: 'checks' },
+        radio('lo-rn', 'auto', t('render_auto'), render, x => { render = x; }), radio('lo-rn', 'browser', t('render_browser'), render, x => { render = x; }), radio('lo-rn', 'hb', t('render_hb'), render, x => { render = x; })),
+        h('p', { class: 'muted' }, t('renderHelp')))]);
   };
   paint();
-  dialog(t('countingOptions'), body, [[t('restoreDefaults'), () => { Object.assign(o, DEFAULT_LOPTS); v.basmala = false; v.splitWaw = false; paint(); return false; }], [t('apply'), () => {
-    S.lopts = o; S.vopts = v; S.digits = digits; store.set('lopts', o); store.set('vopts', v); store.set('digits', digits);
+  dialog(t('countingOptions'), body, [[t('restoreDefaults'), () => { Object.assign(o, DEFAULT_LOPTS); v.basmala = false; v.splitWaw = false; render = 'auto'; paint(); return false; }], [t('apply'), () => {
+    S.lopts = o; S.vopts = v; S.digits = digits; S.render = render; store.set('lopts', o); store.set('vopts', v); store.set('digits', digits); store.set('render', render);
     (v.splitWaw && S.riwaya === 'hafs' ? needMorph() : Promise.resolve()).then(renderAll, e => { toast(e.message); });
   }, 'primary']]);
 }

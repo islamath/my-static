@@ -5,14 +5,15 @@ function renderAbout(main) {
   append(main, [
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('aboutTitle')), p('about1'), p('about2'), h('p', { class: 'note' }, t('about3')))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('conventionsTitle')),
-      ul(['conv1', 'conv2', 'conv3', 'conv4', 'conv5', 'conv6', 'conv7']))),
+      ul(['conv1', 'conv2', 'conv3', 'conv4', 'conv5', 'conv6', 'conv7', 'conv8']))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('searchGuideTitle')), ul(['sg1', 'sg2', 'sg3', 'sg4', 'sg5']))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('sourcesTitle')),
       h('ul', null,
         h('li', null, t('src1') + ' ', link('https://qurancomplex.gov.sa/techquran/dev/', 'qurancomplex.gov.sa')),
         h('li', null, t('src2') + ' ', link('https://corpus.quran.com', 'corpus.quran.com'), ' · ', link('https://github.com/mustafa0x/quran-morphology', 'quran-morphology')),
         h('li', null, t('src3') + ' ', link('https://github.com/quran-center/quran-meta', 'quran-meta')),
-        h('li', null, t('src4'))),
+        h('li', null, t('src4')),
+        h('li', null, t('src6') + ' ', link('https://github.com/harfbuzz/harfbuzzjs', 'harfbuzzjs'))),
       p('src5'))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('missingTitle')), p('missing0'), ul(['missing1', 'missing2', 'missing3', 'missing4', 'missing5', 'missing6'])))]);
 }

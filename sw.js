@@ -1,4 +1,4 @@
-const CACHE = 'quran-pwa-v1';
+const CACHE = 'quran-pwa-v2';
 const SHELL = [
   './favicon.svg',
   './icons/icon.svg',
