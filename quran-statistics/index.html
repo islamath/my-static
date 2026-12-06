@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِعداد القرآن</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2710%27 fill=%27%231D4F91%27/%3E%3Cg fill=%27%23FAFBFA%27%3E%3Crect x=%2713%27 y=%2728%27 width=%277%27 height=%2724%27/%3E%3Crect x=%2723%27 y=%2715%27 width=%277%27 height=%2737%27/%3E%3Crect x=%2733%27 y=%2736%27 width=%277%27 height=%2716%27/%3E%3Crect x=%2743%27 y=%2722%27 width=%277%27 height=%2730%27/%3E%3C/g%3E%3Ccircle cx=%2736.5%27 cy=%2712%27 r=%273%27 fill=%27%23EDBE45%27/%3E%3C/svg%3E">
+<meta name="description" content="إحصاء سور القرآن الكريم وآياته وكلماته وحروفه، يعمل دون اتصال على كل الأنظمة.">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Reem Kufi";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/reem-kufi-arabic-500-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Reem Kufi";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/reem-kufi-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Reem Kufi";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/reem-kufi-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"QS hafs";font-display:swap;src:url(fonts/kfgqpc-hafs.woff2) format("woff2")}
+@font-face{font-family:"QS shouba";font-display:swap;src:url(fonts/kfgqpc-shouba.woff2) format("woff2")}
+@font-face{font-family:"QS warsh";font-display:swap;src:url(fonts/kfgqpc-warsh.woff2) format("woff2")}
+@font-face{font-family:"QS qaloon";font-display:swap;src:url(fonts/kfgqpc-qaloon.woff2) format("woff2")}
+@font-face{font-family:"QS doori";font-display:swap;src:url(fonts/kfgqpc-doori.woff2) format("woff2")}
+@font-face{font-family:"QS soosi";font-display:swap;src:url(fonts/kfgqpc-soosi.woff2) format("woff2")}
+@font-face{font-family:"QS bazzi";font-display:swap;src:url(fonts/kfgqpc-bazzi.woff2) format("woff2")}
+@font-face{font-family:"QS qumbul";font-display:swap;src:url(fonts/kfgqpc-qumbul.woff2) format("woff2")}
+:root {
+  /* Layout: sticky header and tab rail, one working surface, a running totals ribbon at the foot. */
+  --paper: #ECF0EE; --surface: #FAFBFA; --sunk: #E2E8E5; --ink: #14201E; --muted: #586966; --line: #C6D0CD;
+  --accent: #1D4F91; --accent-ink: #FFFFFF; --teal: #2A7868; --gold: #B98205; --gold-soft: #F5E2A2; --bad: #A93A28; --ribbon: #14201E; --ribbon-ink: #ECF0EE;
+  --display: "Reem Kufi", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --quran: "QS Mushaf", "Amiri Quran", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0D1413; --surface: #151E1D; --sunk: #1B2726; --ink: #E2EAE7; --muted: #94A5A1; --line: #2B3A38;
+    --accent: #8FBAF2; --accent-ink: #0D1413; --teal: #5FC3AE; --gold: #EDBE45; --gold-soft: #4B3B0E; --bad: #F08A76; --ribbon: #1F2D2B; --ribbon-ink: #E2EAE7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0D1413; --surface: #151E1D; --sunk: #1B2726; --ink: #E2EAE7; --muted: #94A5A1; --line: #2B3A38;
+  --accent: #8FBAF2; --accent-ink: #0D1413; --teal: #5FC3AE; --gold: #EDBE45; --gold-soft: #4B3B0E; --bad: #F08A76; --ribbon: #1F2D2B; --ribbon-ink: #E2EAE7;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.25rem; } h3 { font-size: 1.02rem; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.q { font-family: var(--quran); font-size: 1.5rem; line-height: 2.15; direction: rtl; unicode-bidi: isolate; }
+.q.plain { font-family: var(--body); font-size: 1.15rem; line-height: 1.9; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+/* header */
+.top { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1320px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.brand { display: flex; align-items: baseline; gap: 12px; margin-inline-end: auto; min-width: 0; }
+.logo { font-family: var(--display); font-size: 1.7rem; font-weight: 600; line-height: 1; color: var(--accent); }
+.tag { color: var(--muted); font-size: .86rem; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.field { display: grid; gap: 2px; font-size: .78rem; color: var(--muted); }
+select, .field > input, .inp { font-size: .95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-height: 36px; }
+.inp.q-inp { font-family: var(--quran); font-size: 1.3rem; padding: 2px 12px; direction: rtl; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; min-height: 36px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.small { padding: 2px 9px; min-height: 28px; font-size: .85rem; }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* tabs */
+.tabs { position: sticky; top: var(--top-h, 58px); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.tabs-in { max-width: 1320px; margin: 0 auto; padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; }
+.tab { font-family: var(--display); font-size: 1.02rem; border: 0; background: none; padding: 10px 14px 8px; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* scope bar */
+.scope { max-width: 1320px; margin: 0 auto; padding: 12px 16px 0; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.scope-label { font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--sunk); border-radius: 999px; padding: 3px 12px; font-size: .88rem; }
+.chip.on { background: var(--gold-soft); }
+
+main { max-width: 1320px; margin: 0 auto; padding: 14px 16px 96px; display: grid; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.panel > header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 12px; }
+.panel > header h2, .panel > header h3 { margin-inline-end: auto; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.split { display: grid; gap: 16px; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+@media (max-width: 860px) { .grid2, .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* figures */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.fig { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; }
+.fig b { font: 600 1.6rem/1.1 var(--body); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; text-align: start; }
+.fig span { color: var(--muted); font-size: .84rem; }
+
+/* letter tiles */
+.letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.lt { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 6px 8px 8px; cursor: pointer; text-align: center; overflow: hidden; display: grid; gap: 0; }
+.lt::before { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--teal); }
+.lt .g { font-family: var(--display); font-size: 1.9rem; line-height: 1.5; }
+.lt .g.mark { font-family: var(--quran); font-size: 2rem; line-height: 1.25; }
+.lt .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lt .p { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lt[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
+.lt .nm { font-size: .78rem; color: var(--muted); }
+
+/* chart */
+.chartbox { margin: 0; display: grid; gap: 4px; }
+.chart { width: 100%; height: 170px; display: block; }
+.chart rect { fill: var(--teal); } .chart rect:hover { fill: var(--accent); }
+.chart line { stroke: var(--line); vector-effect: non-scaling-stroke; }
+.chart-top, .chart-foot { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; }
+
+/* tables */
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.dt { border-collapse: collapse; width: 100%; background: var(--surface); }
+.dt th, .dt td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.dt th { position: sticky; top: 0; background: var(--sunk); font-weight: 600; font-size: .86rem; white-space: nowrap; cursor: pointer; user-select: none; }
+.dt th[aria-sort="ascending"]::after { content: " ▲"; font-size: .7em; } .dt th[aria-sort="descending"]::after { content: " ▼"; font-size: .7em; }
+/* numbers and Quran text keep one physical side in both interface directions, so a header always sits over its values */
+.dt td.n, .dt th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dt th.qh, .dt td.q { text-align: right; }
+.dt td.n { direction: ltr; }
+.dt td.q { min-width: 200px; }
+.list button .num { align-self: center; color: var(--muted); }
+.dt tr.tot td { font-weight: 600; background: var(--sunk); border-bottom: 0; }
+.dt tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.dt tbody tr { cursor: pointer; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: center; padding-top: 10px; flex-wrap: wrap; }
+mark { background: var(--gold-soft); color: inherit; border-radius: 3px; box-shadow: 0 -2px 0 var(--gold) inset; }
+
+/* lists */
+.list { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); padding: 5px 12px; cursor: pointer; text-align: start; }
+.list button:hover, .list button[aria-current="true"] { background: var(--sunk); }
+.list button .w { font-family: var(--quran); font-size: 1.25rem; line-height: 1.7; }
+.ayah { border-bottom: 1px solid var(--line); padding: 8px 2px; display: grid; gap: 2px; }
+.ayah .ref { font-size: .82rem; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 10px; max-height: 48vh; overflow: auto; padding: 4px; border: 1px solid var(--line); border-radius: 8px; }
+.sgrid label { display: flex; gap: 6px; align-items: center; padding: 2px 4px; border-radius: 4px; }
+.sgrid label:hover { background: var(--sunk); }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.prose { max-width: 70ch; display: grid; gap: 10px; } .prose p, .prose ul { margin: 0; } .prose ul { padding-inline-start: 20px; }
+.note { border-inline-start: 3px solid var(--gold); background: var(--sunk); padding: 8px 12px; border-radius: 4px; }
+textarea.inp { width: 100%; min-height: 120px; resize: vertical; }
+
+/* info ribbon */
+.info { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; background: var(--ribbon); color: var(--ribbon-ink); border-top: 1px solid var(--line); }
+.info-in { max-width: 1320px; margin: 0 auto; padding: 7px 16px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; }
+.info b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* dialog */
+.veil { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .45); display: grid; place-items: center; padding: 16px; }
+.dialog { background: var(--surface); border-radius: 10px; border: 1px solid var(--line); width: min(860px, 100%); max-height: calc(100% - 16px); overflow: auto; padding: 16px 18px; display: grid; gap: 14px; }
+.dialog > header { display: flex; align-items: center; gap: 12px; } .dialog > header h2 { margin-inline-end: auto; }
+.dialog > footer { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 56px; inset-inline-start: 50%; transform: translateX(-50%); background: var(--ribbon); color: var(--ribbon-ink); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; z-index: 60; }
+[dir="rtl"] .toast { transform: translateX(50%); }
+.boot { padding: 60px 16px; text-align: center; color: var(--muted); }
+[hidden] { display: none !important; }
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><h1 class="logo">مِعداد</h1><span class="tag" id="tagline">إحصاء سور القرآن الكريم وآياته وكلماته وحروفه</span></div>
+  <div class="ctl" id="ctl"></div>
+</div></header>
+<nav class="tabs" aria-label="أقسام التطبيق"><div class="tabs-in" id="tabs" role="tablist"></div></nav>
+<div class="scope" id="scope"></div>
+<main id="main"><div class="boot">جارٍ تحميل نص المصحف…</div></main>
+<footer class="info"><div class="info-in" id="info"></div></footer>
+<div id="modal-root"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript><p style="padding:24px">يحتاج هذا التطبيق إلى تفعيل جافاسكربت. This app needs JavaScript.</p></noscript>
+
+<script>
+/* Quran Statistics engine: pure counting, search and number functions.
+   Runs in the browser (global QS) and in Node (module.exports) for tests. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.QS = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- characters
+  var LET_CLASS = 'ء-غف-يٱےٮ';
+  var MARK = '[^ ' + LET_CLASS + ']';
+  function isLetterCode(c) {
+    return (c >= 0x621 && c <= 0x63A) || (c >= 0x641 && c <= 0x64A) || c === 0x671 || c === 0x6D2 || c === 0x66E;
+  }
+  var WAQF_RE = /[ۖ-ۛ]/g;
+  var ALPHABET_28 = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+  var ABJAD_ORDER = 'ابجدهوزحطيكلمنسعفصقرشتثخذضظغ';
+  var NURANI = 'المصركهيعطسحقن';
+  var DOTS = { 'ب': 1, 'ت': 2, 'ث': 3, 'ج': 1, 'خ': 1, 'ذ': 1, 'ز': 1, 'ش': 3, 'ض': 1, 'ظ': 1, 'غ': 1, 'ف': 1, 'ق': 2, 'ن': 1, 'ي': 2, 'ة': 2 };
+  var DOT_TABLE = new Uint8Array(256);
+  Object.keys(DOTS).forEach(function (k) { DOT_TABLE[k.charCodeAt(0) - 0x600] = DOTS[k]; });
+
+  // ---------------------------------------------------------------- letter mapping
+  /* opts: mode '28' | '29' | 'detail'; ta 'ه'|'ت'; maqsura 'ي'|'ا'; hamzaAs 'seat'|'hamza' (mode 29 only);
+     floatHamza bool (modes 29/detail): count the floating hamza sign as a hamza;
+     nabra bool: count the tooth (tatweel carrying hamza or small ya) as ya; wasla 'alif'|'sep' (detail only). */
+  function letterMapper(o) {
+    o = o || {};
+    var mode = o.mode || '28', ta = o.ta || 'ه', maq = o.maqsura || 'ي';
+    var hz = mode === '29' && o.hamzaAs === 'hamza';
+    var map = new Uint16Array(256);
+    function set(from, to) { map[from.charCodeAt(0) - 0x600] = to ? to.charCodeAt(0) : 0; }
+    var i, ch;
+    for (i = 0x621; i <= 0x64A; i++) { if (i >= 0x63B && i <= 0x640) continue; ch = String.fromCharCode(i); set(ch, ch); }
+    set('ے', 'ي'); set('ٮ', 'ي');
+    if (mode === 'detail') {
+      set('ٱ', o.wasla === 'sep' ? 'ٱ' : 'ا');
+    } else {
+      set('ٱ', 'ا'); set('آ', 'ا');
+      set('أ', hz ? 'ء' : 'ا'); set('إ', hz ? 'ء' : 'ا');
+      set('ؤ', hz ? 'ء' : 'و'); set('ئ', hz ? 'ء' : 'ي');
+      set('ء', mode === '29' ? 'ء' : '');
+      set('ة', ta); set('ى', hz ? 'ا' : maq);
+    }
+    var fh = !!o.floatHamza && mode !== '28';
+    if (fh) { map[0x54] = 0x621; map[0x55] = 0x621; }
+    return { map: map, nabra: !!o.nabra, opts: { mode: mode, ta: ta, maqsura: maq, hamzaAs: hz ? 'hamza' : 'seat', floatHamza: fh, nabra: !!o.nabra, wasla: o.wasla === 'sep' ? 'sep' : 'alif' } };
+  }
+  function isNabraAt(str, i) {
+    for (var j = i + 1; j < str.length && j <= i + 4; j++) {
+      var c = str.charCodeAt(j);
+      if (c === 0x654 || c === 0x655 || c === 0x6E7) return true;
+      if (!((c >= 0x64B && c <= 0x652) || c === 0x6E1 || c === 0x657 || c === 0x65E || c === 0x656)) return false;
+    }
+    return false;
+  }
+  /* Adds letter counts of str into out (Int32Array(256), index = code - 0x600); returns the number of letters. */
+  function countLetters(str, lm, out) {
+    var map = lm.map, total = 0, n = str.length;
+    for (var i = 0; i < n; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x600 || c > 0x6FF) continue;
+      var m = map[c - 0x600];
+      if (m === 0) {
+        if (c === 0x640 && lm.nabra && isNabraAt(str, i)) m = 0x64A; else continue;
+      }
+      if (out) out[m - 0x600]++;
+      total++;
+    }
+    return total;
+  }
+  function mappedLetters(str, lm) {
+    var map = lm.map, s = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x600 || c > 0x6FF) continue;
+      var m = map[c - 0x600];
+      if (m === 0) { if (c === 0x640 && lm.nabra && isNabraAt(str, i)) m = 0x64A; else continue; }
+      s += String.fromCharCode(m);
+    }
+    return s;
+  }
+  function uniqueLetters(str, lm) {
+    var out = new Int32Array(256); countLetters(str, lm, out);
+    var u = 0; for (var i = 0; i < 256; i++) if (out[i]) u++;
+    return u;
+  }
+  function countsToList(out) {
+    var list = [];
+    for (var i = 0; i < 256; i++) if (out[i]) list.push({ ch: String.fromCharCode(0x600 + i), n: out[i] });
+    return list;
+  }
+  function countSet(str, lm, set) {     // occurrences of any letter of `set` (already-mapped letters)
+    var map = lm.map, total = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x600 || c > 0x6FF) continue;
+      var m = map[c - 0x600];
+      if (m === 0) { if (c === 0x640 && lm.nabra && isNabraAt(str, i)) m = 0x64A; else continue; }
+      if (set[m - 0x600]) total++;
+    }
+    return total;
+  }
+  function letterSet(chars, lm) {       // chars typed by the user -> lookup over mapped letters
+    var set = new Uint8Array(256);
+    var mapped = mappedLetters(chars, lm) || '';
+    for (var i = 0; i < mapped.length; i++) set[mapped.charCodeAt(i) - 0x600] = 1;
+    return set;
+  }
+
+  /* Per-ayah letter counts: {slots:[codes], slotOf:Int8Array(256), w, data:Uint16Array(n*w)} */
+  function letterMatrix(texts, lm) {
+    var n = texts.length, seen = new Int32Array(256), tmp = new Int32Array(256), i, k;
+    for (i = 0; i < n; i++) countLetters(texts[i], lm, seen);
+    var slots = [], slotOf = new Int8Array(256).fill(-1);
+    for (k = 0; k < 256; k++) if (seen[k]) { slotOf[k] = slots.length; slots.push(0x600 + k); }
+    var w = slots.length, data = new Uint16Array(n * w), totals = new Uint16Array(n);
+    for (i = 0; i < n; i++) {
+      tmp.fill(0); totals[i] = countLetters(texts[i], lm, tmp);
+      for (k = 0; k < w; k++) data[i * w + k] = tmp[slots[k] - 0x600];
+    }
+    return { slots: slots, slotOf: slotOf, w: w, data: data, totals: totals };
+  }
+  function sumRows(mat, ayahs, out) {      // out: Int32Array(mat.w)
+    var w = mat.w, d = mat.data;
+    for (var i = 0; i < ayahs.length; i++) { var o = ayahs[i] * w; for (var k = 0; k < w; k++) out[k] += d[o + k]; }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- harakat, dots
+  var HARAKAT = ['fatha', 'damma', 'kasra', 'sukun', 'shadda', 'fathatan', 'dammatan', 'kasratan', 'dagger'];
+  var HARAKAT_GLYPH = ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ', 'ٰ'];
+  function harakatTable(sukunCode) {
+    var t = new Int8Array(256).fill(-1);
+    t[0x4E] = 0; t[0x4F] = 1; t[0x50] = 2; t[(sukunCode || 0x652) - 0x600] = 3; t[0x51] = 4;
+    t[0x4B] = 5; t[0x57] = 5; t[0x4C] = 6; t[0x5E] = 6; t[0x4D] = 7; t[0x56] = 7; t[0x70] = 8;
+    return t;
+  }
+  /* Adds counts into out (Int32Array(9)); returns the number of the eight tashkil marks (dagger alif added when withDagger). */
+  function countHarakat(str, table, out, withDagger) {
+    var total = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x600 || c > 0x6FF) continue;
+      var k = table[c - 0x600];
+      if (k < 0) continue;
+      if (out) out[k]++;
+      if (k < 8 || withDagger) total++;
+    }
+    return total;
+  }
+  function countDots(str) {              // dots as written, by letter form
+    var d = 0, dotted = 0, undotted = 0;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (!isLetterCode(c)) continue;
+      var k = DOT_TABLE[c - 0x600];
+      d += k; if (k) dotted++; else undotted++;
+    }
+    return { dots: d, dotted: dotted, undotted: undotted };
+  }
+  function countNurani(str, lm28) {
+    return countSet(str, lm28, letterSet(NURANI, lm28));
+  }
+
+  // ---------------------------------------------------------------- script views
+  var LM_RASM = letterMapper({ mode: '28' });
+  function stripMarks(str) {             // letters and spaces only
+    var s = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c === 32 || isLetterCode(c)) s += str[i];
+    }
+    return s.replace(/ +/g, ' ').trim();
+  }
+  function toRasm(str) {                 // first script: folded letters, no hamza, no marks
+    var map = LM_RASM.map, s = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c === 32) { s += ' '; continue; }
+      if (c < 0x600 || c > 0x6FF) continue;
+      var m = map[c - 0x600];
+      if (m) s += String.fromCharCode(m);
+    }
+    return s.replace(/ +/g, ' ').trim();
+  }
+  var SKEL = { 'ب': 'ٮ', 'ت': 'ٮ', 'ث': 'ٮ', 'ج': 'ح', 'خ': 'ح', 'ذ': 'د', 'ز': 'ر', 'ش': 'س', 'ض': 'ص', 'ظ': 'ط', 'غ': 'ع', 'ف': 'ڡ' };
+  function toSkeleton(str) {             // first script without dots
+    var r = toRasm(str), s = '';
+    for (var i = 0; i < r.length; i++) {
+      var ch = r[i], last = i + 1 >= r.length || r[i + 1] === ' ';
+      if (ch === 'ن') s += last ? 'ں' : 'ٮ';
+      else if (ch === 'ي') s += last ? 'ى' : 'ٮ';
+      else if (ch === 'ق') s += last ? 'ٯ' : 'ڡ';
+      else s += SKEL[ch] || ch;
+    }
+    return s;
+  }
+  function wordKey(w) { return w.replace(WAQF_RE, ''); }
+  function splitFirstLetter(w) {         // "وَٱلَّذِينَ" -> ["وَ", "ٱلَّذِينَ"]
+    var i = 1;
+    while (i < w.length && !isLetterCode(w.charCodeAt(i))) i++;
+    return i < w.length ? [w.slice(0, i), w.slice(i)] : [w];
+  }
+
+  // ---------------------------------------------------------------- mushaf
+  function makeMushaf(pack, surahMeta) {
+    var text = pack.text.split('\n'), n = text.length;
+    var surahOf = new Uint8Array(n), ayahNo = new Uint16Array(n), surahStart = new Int32Array(115);
+    var i = 0, s, a;
+    for (s = 0; s < 114; s++) {
+      surahStart[s] = i;
+      for (a = 1; a <= pack.counts[s]; a++) { surahOf[i] = s + 1; ayahNo[i] = a; i++; }
+    }
+    surahStart[114] = i;
+    if (i !== n) throw new Error('ayah counts do not add up');
+    function expand(starts, size) {
+      var arr = new Uint16Array(n), k, j;
+      if (!starts) return null;
+      for (k = 0; k < starts.length; k++) {
+        var from = starts[k][1], to = k + 1 < starts.length ? starts[k + 1][1] : n;
+        for (j = from; j < to; j++) arr[j] = starts[k][0];
+      }
+      return arr;
+    }
+    var rubOf = null;
+    if (pack.rub) {
+      rubOf = new Uint16Array(n);
+      for (var r = 0; r < pack.rub.length; r++) {
+        var end = r + 1 < pack.rub.length ? pack.rub[r + 1] : n;
+        for (var j = pack.rub[r]; j < end; j++) rubOf[j] = r + 1;
+      }
+    }
+    var first = stripMarks(text[0]);
+    var m = {
+      id: pack.id, ar: pack.ar, en: pack.en, sukun: pack.sukun, n: n, counts: pack.counts,
+      text: text, emla: pack.emla ? pack.emla.split('\n') : null,
+      surahOf: surahOf, ayahNo: ayahNo, surahStart: surahStart, surahs: surahMeta,
+      juzOf: expand(pack.juz), pageOf: expand(pack.page), rubOf: rubOf,
+      basmala: /^بسم/.test(first) ? text[0] : null,
+      harakat: harakatTable(pack.sukun), _views: {}
+    };
+    m.index = function (surah, ayah) { return ayah >= 1 && ayah <= pack.counts[surah - 1] ? surahStart[surah - 1] + ayah - 1 : -1; };
+    return m;
+  }
+  /* view: 'uth' | 'bare' | 'rasm' | 'skel' | 'emla'; vopts: {basmala, splitWaw} (splitWaw needs a morph object) */
+  function viewTexts(m, view, vopts, morph) {
+    vopts = vopts || {};
+    var key = view + '|' + (vopts.basmala ? 'b' : '') + '|' + (vopts.splitWaw && morph ? 'w' : '');
+    if (m._views[key]) return m._views[key];
+    var base, i;
+    if (view === 'emla') {
+      if (!m.emla) throw new Error('no imlai text for this riwaya');
+      base = m.emla.slice();
+    } else {
+      base = m.text.slice();
+      if (vopts.splitWaw && morph) {
+        for (i = 0; i < m.n; i++) {
+          var ks = morph.wawWords(i);
+          if (!ks.length) continue;
+          var ws = base[i].split(' ');
+          for (var k = 0; k < ks.length; k++) if (ws[ks[k]]) ws[ks[k]] = splitFirstLetter(ws[ks[k]]).join(' ');
+          base[i] = ws.join(' ');
+        }
+      }
+      if (vopts.basmala && m.basmala) {
+        for (var s = 0; s < 114; s++) if (s !== 0 && s !== 8) base[m.surahStart[s]] = m.basmala + ' ' + base[m.surahStart[s]];
+      }
+      if (view === 'bare') base = base.map(stripMarks);
+      else if (view === 'rasm') base = base.map(toRasm);
+      else if (view === 'skel') base = base.map(toSkeleton);
+    }
+    m._views[key] = base;
+    return base;
+  }
+  function groupScope(m, scope, by) {    // -> [{key, ayahs:[idx...]}] in mushaf order
+    var groups = [], cur = null, i, a, k;
+    if (by === 'ayah') { for (i = 0; i < scope.length; i++) groups.push({ key: scope[i], ayahs: [scope[i]] }); return groups; }
+    var of = by === 'surah' ? m.surahOf : by === 'juz' ? m.juzOf : by === 'page' ? m.pageOf : by === 'rub' ? m.rubOf : null;
+    for (i = 0; i < scope.length; i++) {
+      a = scope[i];
+      k = by === 'hizb' ? (m.rubOf ? Math.ceil(m.rubOf[a] / 4) : 0) : of ? of[a] : 0;
+      if (!cur || cur.key !== k) { cur = { key: k, ayahs: [] }; groups.push(cur); }
+      cur.ayahs.push(a);
+    }
+    return groups;
+  }
+
+  // ---------------------------------------------------------------- morphology (Hafs)
+  function makeMorph(pack, m) {
+    var W = pack.nseg.length, segStart = new Int32Array(W + 1), wordAyah = new Int32Array(W), wordK = new Int16Array(W);
+    var ayahWordStart = new Int32Array(m.n + 1), w = 0, s = 0, i, k;
+    for (i = 0; i < m.n; i++) {
+      ayahWordStart[i] = w;
+      var ex = pack.ex[i];
+      for (k = 0; k < pack.wc[i]; k++) {
+        segStart[w] = s; s += pack.nseg.charCodeAt(w) - 48;
+        wordAyah[w] = i; wordK[w] = ex ? ex[k] : k; w++;
+      }
+    }
+    ayahWordStart[m.n] = w; segStart[W] = s;
+    var feats = pack.feats.map(function (f) {
+      var p = f.split(';'), tags = p[1] ? p[1].split('|') : [], set = {};
+      tags.forEach(function (t) { set[t] = 1; });
+      return { pos: p[0], tags: tags, set: set };
+    });
+    var lemBare = pack.lemmas.map(stripMarks);
+    var mo = { roots: pack.roots, lemmas: pack.lemmas, feats: feats, W: W, segStart: segStart, wordAyah: wordAyah, wordK: wordK,
+      ayahWordStart: ayahWordStart, sf: pack.sf, sl: pack.sl, sr: pack.sr, _waw: null, _rootIndex: null };
+    mo.wawWords = function (ai) {         // mushaf word indexes that open with an attached waw
+      if (!mo._waw) {
+        mo._waw = {};
+        for (var x = 0; x < W; x++) {
+          var st = segStart[x];
+          if (segStart[x + 1] - st < 2) continue;
+          var f = feats[pack.sf[st]];
+          if (f.set.PREF && lemBare[pack.sl[st]] === 'و') (mo._waw[wordAyah[x]] = mo._waw[wordAyah[x]] || []).push(wordK[x]);
+        }
+      }
+      return mo._waw[ai] || [];
+    };
+    mo.rootIndex = function () {          // rootId -> word ids
+      if (!mo._rootIndex) {
+        var idx = pack.roots.map(function () { return []; });
+        for (var x = 0; x < W; x++) for (var g = segStart[x]; g < segStart[x + 1]; g++) {
+          var r = pack.sr[g];
+          if (r >= 0 && idx[r][idx[r].length - 1] !== x) idx[r].push(x);
+        }
+        mo._rootIndex = idx;
+      }
+      return mo._rootIndex;
+    };
+    /* filter: {pos, all:[tags], any:[tags], none:[tags], lemma (bare), prefix:bool, suffix:bool} -> word ids */
+    mo.select = function (flt) {
+      var out = [], ok = new Uint8Array(feats.length), fi;
+      for (fi = 0; fi < feats.length; fi++) {
+        var f = feats[fi], good = true, j;
+        if (flt.pos && f.pos !== flt.pos) good = false;
+        if (good && flt.all) for (j = 0; j < flt.all.length; j++) if (!f.set[flt.all[j]]) { good = false; break; }
+        if (good && flt.none) for (j = 0; j < flt.none.length; j++) if (f.set[flt.none[j]]) { good = false; break; }
+        if (good && flt.any) { var hit = false; for (j = 0; j < flt.any.length; j++) if (f.set[flt.any[j]]) { hit = true; break; } good = hit; }
+        ok[fi] = good ? 1 : 0;
+      }
+      for (var x = 0; x < W; x++) for (var g = segStart[x]; g < segStart[x + 1]; g++) {
+        if (!ok[pack.sf[g]]) continue;
+        if (flt.lemma && lemBare[pack.sl[g]] !== flt.lemma) continue;
+        out.push(x); break;
+      }
+      return out;
+    };
+    mo.wordInfo = function (x) {
+      var segs = [];
+      for (var g = segStart[x]; g < segStart[x + 1]; g++) segs.push({ feat: feats[pack.sf[g]], lemma: pack.sl[g] >= 0 ? pack.lemmas[pack.sl[g]] : '', root: pack.sr[g] >= 0 ? pack.roots[pack.sr[g]] : '' });
+      return { ayah: wordAyah[x], k: wordK[x], segs: segs };
+    };
+    mo.wordsAt = function (ai, k) {       // corpus word ids mapped to mushaf word k of ayah ai
+      var res = [];
+      for (var x = ayahWordStart[ai]; x < ayahWordStart[ai + 1]; x++) if (wordK[x] === k) res.push(x);
+      return res;
+    };
+    return mo;
+  }
+
+  // ---------------------------------------------------------------- search
+  var HARAKA_CLASS = {
+    'َ': 'َ', 'ُ': 'ُ', 'ِ': 'ِ', 'ّ': 'ّ',
+    'ً': 'ًٗ', 'ٌ': 'ٌٞ', 'ٍ': 'ٍٖ'
+  };
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\\-]/g, '\\$&'); }
+  function letterClass(ch, o) {
+    var groups = [];
+    if (o.unifyAlif !== false) groups.push('اأإآٱ'); else groups.push('اٱ');
+    if (o.unifyHamza) groups.push('ءأإآئؤ');
+    if (o.unifyWaw) groups.push('وؤ');
+    if (o.unifyYa) groups.push('يىئ');
+    if (o.unifyHa) groups.push('هة');
+    groups.push('يے');
+    var set = ch, changed = true, guard = 0;
+    while (changed && guard++ < 4) {
+      changed = false;
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g], hit = false, i;
+        for (i = 0; i < grp.length; i++) if (set.indexOf(grp[i]) >= 0) { hit = true; break; }
+        if (hit) for (i = 0; i < grp.length; i++) if (set.indexOf(grp[i]) < 0) { set += grp[i]; changed = true; }
+      }
+    }
+    return '[' + escRe(set) + ']';
+  }
+  /* Compile one search term to a RegExp over a view string.
+     o: {boundary:'any'|'word'|'start'|'end', exact, allowShadda, dagger, ignoreSpaces, unify*, sukun (code)} */
+  function compileTerm(term, o) {
+    o = o || {};
+    var sukun = String.fromCharCode(o.sukun || 0x652);
+    var allH = 'ً-ّٖٗٞ' + sukun;
+    var src = '', i = 0, units = 0, sep = o.ignoreSpaces ? ' ?' : '';
+    term = term.replace(/\s+/g, ' ').trim();
+    if (o.ignoreSpaces) term = term.replace(/ /g, '');
+    while (i < term.length) {
+      var ch = term[i], c = term.charCodeAt(i);
+      if (ch === ' ') { src += ' '; i++; continue; }
+      if (ch === '?' || ch === '؟') { src += (units ? sep : '') + '[' + LET_CLASS + ']' + MARK + '*'; units++; i++; continue; }
+      if (ch === '*') {
+        var alone = (i === 0 || term[i - 1] === ' ') && (i + 1 >= term.length || term[i + 1] === ' ');
+        src += alone ? '[^ ]+' : '(?:[' + LET_CLASS + ']' + MARK + '*)*?';
+        units++; i++; continue;
+      }
+      if (!isLetterCode(c)) { i++; continue; }           // stray mark with no letter before it
+      var j = i + 1, typed = [];
+      while (j < term.length && !isLetterCode(term.charCodeAt(j)) && ' ?*؟'.indexOf(term[j]) < 0) { typed.push(term[j]); j++; }
+      var cls = letterClass(ch, o), look = '', req = '';
+      for (var t = 0; t < typed.length; t++) {
+        var h = typed[t], hc = h === 'ْ' || h === 'ۡ' ? sukun : HARAKA_CLASS[h];
+        if (!hc) continue;
+        look += '(?=' + MARK + '*?[' + hc + '])'; req += hc;
+      }
+      if (o.exact) {
+        var forbid = '';
+        var all = ['َ', 'ُ', 'ِ', sukun, 'ًٗ', 'ٌٞ', 'ٍٖ'];
+        if (!o.allowShadda) all.push('ّ');
+        if (!o.dagger) all.push('ٰ');
+        for (var q = 0; q < all.length; q++) if (req.indexOf(all[q][0]) < 0) forbid += all[q];
+        if (forbid) look += '(?!' + MARK + '*?[' + forbid + '])';
+      }
+      var unit = cls + look + MARK + '*';
+      if (o.dagger && 'اأإآٱ'.indexOf(ch) >= 0 && !typed.length) unit = '(?:' + unit + '|ـ?ٰ' + MARK + '*)';
+      src += (units ? sep : '') + unit; units++; i = j;
+    }
+    if (!units) return null;
+    var pre = o.boundary === 'ayahStart' ? '^' : o.boundary === 'word' || o.boundary === 'start' ? '(?<![^ ])' : '';
+    var post = o.boundary === 'ayahEnd' ? '$' : o.boundary === 'word' || o.boundary === 'end' ? '(?![^ ])' : '';
+    return new RegExp(pre + src + post, 'gu');
+  }
+  /* Query language: '،' or ',' = OR, '.' = AND, leading '-' = NOT. Returns {alts:[[{re,neg}]], error} */
+  function compileQuery(q, o) {
+    var alts = [];
+    q.split(/[،,]/).forEach(function (alt) {
+      var terms = [];
+      alt.split('.').forEach(function (t) {
+        t = t.trim(); if (!t) return;
+        var neg = t[0] === '-'; if (neg) t = t.slice(1).trim();
+        var re = compileTerm(t, o);
+        if (re) terms.push({ re: re, neg: neg, text: t });
+      });
+      if (terms.some(function (t) { return !t.neg; })) alts.push(terms);
+    });
+    return { alts: alts };
+  }
+  function matchAll(re, str) {
+    var out = [], m; re.lastIndex = 0;
+    while ((m = re.exec(str))) {
+      if (m[0].length === 0) { re.lastIndex++; continue; }
+      out.push([m.index, m.index + m[0].length]);
+    }
+    return out;
+  }
+  function runQuery(cq, str) {           // -> ranges (sorted) or null when the ayah does not match
+    var ranges = null;
+    for (var a = 0; a < cq.alts.length; a++) {
+      var terms = cq.alts[a], ok = true, got = [];
+      for (var t = 0; t < terms.length; t++) {
+        var r = matchAll(terms[t].re, str);
+        if (terms[t].neg) { if (r.length) { ok = false; break; } }
+        else { if (!r.length) { ok = false; break; } got = got.concat(r); }
+      }
+      if (ok) ranges = (ranges || []).concat(got);
+    }
+    if (!ranges) return null;
+    ranges.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    var out = [];
+    for (var i = 0; i < ranges.length; i++) {
+      var last = out[out.length - 1];
+      if (last && ranges[i][0] === last[0] && ranges[i][1] === last[1]) continue;
+      out.push(ranges[i]);
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- words
+  /* texts: view strings; scope: ayah indexes. keyFn maps a word to its identity. -> Map key -> {n, first:[ayah, k]} */
+  function summarizeWords(texts, scope, keyFn) {
+    var map = new Map();
+    for (var i = 0; i < scope.length; i++) {
+      var ws = texts[scope[i]].split(' ');
+      for (var k = 0; k < ws.length; k++) {
+        if (!ws[k]) continue;
+        var key = keyFn ? keyFn(ws[k]) : ws[k], e = map.get(key);
+        if (e) e.n++; else map.set(key, { n: 1, first: [scope[i], k] });
+      }
+    }
+    return map;
+  }
+  function wordCount(str) {
+    if (!str) return 0;
+    var n = 1;
+    for (var i = 0; i < str.length; i++) if (str.charCodeAt(i) === 32) n++;
+    return n;
+  }
+
+  // ---------------------------------------------------------------- codes (letter values)
+  function codeFromOrder(order, values) {
+    var t = {};
+    for (var i = 0; i < order.length; i++) t[order[i]] = values ? values[i] : i + 1;
+    return t;
+  }
+  var JUMMAL_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+  var CODES = {
+    jummal: { ar: 'حساب الجمل (المشرقي)', en: 'Abjad numerals (eastern)', table: codeFromOrder(ABJAD_ORDER, JUMMAL_VALUES) },
+    jummalMaghribi: { ar: 'حساب الجمل (المغربي)', en: 'Abjad numerals (Maghribi)', table: codeFromOrder('ابجدهوزحطيكلمنصعفضقرستثخذظغش', JUMMAL_VALUES) },
+    alphabet: { ar: 'الترتيب الألفبائي (1 إلى 28)', en: 'Alphabetical order (1 to 28)', table: codeFromOrder(ALPHABET_28) },
+    abjad: { ar: 'الترتيب الأبجدي (1 إلى 28)', en: 'Abjad order (1 to 28)', table: codeFromOrder(ABJAD_ORDER) }
+  };
+  function codeValue(str, lm, table) {   // hamza (when counted) takes the value of alif unless the table sets it
+    var s = mappedLetters(str, lm), v = 0;
+    for (var i = 0; i < s.length; i++) {
+      var x = table[s[i]];
+      if (x === undefined && s[i] === 'ء') x = table['ا'];
+      if (x === undefined) {
+        var f = LM_RASM.map[s.charCodeAt(i) - 0x600];
+        x = f ? table[String.fromCharCode(f)] : 0;
+      }
+      v += x || 0;
+    }
+    return v;
+  }
+
+  // ---------------------------------------------------------------- numbers
+  function isPrime(n) {
+    if (!Number.isSafeInteger(n) || n < 2) return false;
+    if (n % 2 === 0) return n === 2;
+    if (n % 3 === 0) return n === 3;
+    for (var i = 5; i * i <= n; i += 6) if (n % i === 0 || n % (i + 2) === 0) return false;
+    return true;
+  }
+  function factorize(n) {                // -> [[prime, exponent], ...]
+    var out = [];
+    if (!Number.isSafeInteger(n) || n < 2) return out;
+    function take(p) { var e = 0; while (n % p === 0) { n /= p; e++; } if (e) out.push([p, e]); }
+    take(2); take(3);
+    for (var i = 5; i * i <= n; i += 6) { take(i); take(i + 2); }
+    if (n > 1) out.push([n, 1]);
+    return out;
+  }
+  function divisors(n) {
+    var f = factorize(n), ds = [1];
+    if (n === 1) return [1];
+    if (!f.length) return [];
+    f.forEach(function (pe) {
+      var cur = ds.slice(), pw = 1;
+      for (var e = 1; e <= pe[1]; e++) { pw *= pe[0]; for (var k = 0; k < cur.length; k++) ds.push(cur[k] * pw); }
+    });
+    return ds.sort(function (a, b) { return a - b; });
+  }
+  var _sieve = null, SIEVE_MAX = 5000000;
+  function sieve() {
+    if (_sieve) return _sieve;
+    var comp = new Uint8Array(SIEVE_MAX + 1), primes = [], i, j;
+    for (i = 2; i <= SIEVE_MAX; i++) {
+      if (!comp[i]) { primes.push(i); for (j = i * i; j <= SIEVE_MAX; j += i) comp[j] = 1; }
+    }
+    _sieve = { comp: comp, primes: primes };
+    return _sieve;
+  }
+  function primeIndex(n) {               // 1-based rank among primes, or 0; n <= SIEVE_MAX
+    if (n < 2 || n > SIEVE_MAX) return 0;
+    var p = sieve().primes, lo = 0, hi = p.length - 1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (p[mid] === n) return mid + 1; if (p[mid] < n) lo = mid + 1; else hi = mid - 1; }
+    return 0;
+  }
+  function compositeIndex(n) {           // rank among composites (4 is the first), or 0
+    if (n < 4 || n > SIEVE_MAX || !sieve().comp[n]) return 0;
+    var p = sieve().primes, lo = 0, hi = p.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (p[mid] < n) lo = mid + 1; else hi = mid; }
+    return n - 1 - lo;
+  }
+  function nthPrime(k) { var p = sieve().primes; return k >= 1 && k <= p.length ? p[k - 1] : 0; }
+  function nthComposite(k) {
+    if (k < 1) return 0;
+    var comp = sieve().comp, c = 0;
+    for (var n = 4; n <= SIEVE_MAX; n++) if (comp[n] && ++c === k) return n;
+    return 0;
+  }
+  function digitSum(n) { var s = 0; String(Math.abs(n)).split('').forEach(function (d) { s += +d || 0; }); return s; }
+  function digitalRoot(n) { n = Math.abs(n); return n === 0 ? 0 : 1 + (n - 1) % 9; }
+  function toBase(n, b) { return Number.isSafeInteger(n) && n >= 0 && b >= 2 && b <= 36 ? n.toString(b) : ''; }
+  function fromBase(s, b) {
+    s = String(s).trim().toLowerCase();
+    if (!s || b < 2 || b > 36) return NaN;
+    var digits = '0123456789abcdefghijklmnopqrstuvwxyz'.slice(0, b), v = 0;
+    for (var i = 0; i < s.length; i++) { var d = digits.indexOf(s[i]); if (d < 0) return NaN; v = v * b + d; }
+    return v;
+  }
+  /* a / b in decimal: {int, pre (non-repeating digits), rep (repeating digits)} */
+  function decimalExpansion(a, b, maxDigits) {
+    if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || b <= 0 || a < 0) return null;
+    maxDigits = maxDigits || 5000;
+    var int = Math.floor(a / b), r = a % b, seen = new Map(), digits = '';
+    while (r !== 0 && !seen.has(r) && digits.length < maxDigits) {
+      seen.set(r, digits.length); r *= 10; digits += Math.floor(r / b); r %= b;
+    }
+    if (r === 0) return { int: int, pre: digits, rep: '', cut: false };
+    if (!seen.has(r)) return { int: int, pre: digits, rep: '', cut: true };
+    var at = seen.get(r);
+    return { int: int, pre: digits.slice(0, at), rep: digits.slice(at), cut: false };
+  }
+  function testNumber(v, op, a, b) {     // criteria operators
+    switch (op) {
+      case 'eq': return v === a;
+      case 'ne': return v !== a;
+      case 'gt': return v > a;
+      case 'ge': return v >= a;
+      case 'lt': return v < a;
+      case 'le': return v <= a;
+      case 'between': return v >= Math.min(a, b) && v <= Math.max(a, b);
+      case 'div': return a !== 0 && v % a === 0;
+      case 'ndiv': return a !== 0 && v % a !== 0;
+      case 'prime': return isPrime(v);
+      case 'odd': return v % 2 === 1;
+      case 'even': return v % 2 === 0;
+    }
+    return true;
+  }
+
+  return {
+    LET_CLASS: LET_CLASS, ALPHABET_28: ALPHABET_28, ABJAD_ORDER: ABJAD_ORDER, NURANI: NURANI, HARAKAT: HARAKAT, HARAKAT_GLYPH: HARAKAT_GLYPH, CODES: CODES,
+    isLetterCode: isLetterCode, letterMapper: letterMapper, countLetters: countLetters, mappedLetters: mappedLetters, uniqueLetters: uniqueLetters,
+    countsToList: countsToList, letterMatrix: letterMatrix, sumRows: sumRows, countSet: countSet, letterSet: letterSet, harakatTable: harakatTable, countHarakat: countHarakat, countDots: countDots,
+    countNurani: countNurani, stripMarks: stripMarks, toRasm: toRasm, toSkeleton: toSkeleton, wordKey: wordKey, splitFirstLetter: splitFirstLetter,
+    makeMushaf: makeMushaf, viewTexts: viewTexts, groupScope: groupScope, makeMorph: makeMorph,
+    compileTerm: compileTerm, compileQuery: compileQuery, matchAll: matchAll, runQuery: runQuery,
+    summarizeWords: summarizeWords, wordCount: wordCount, codeValue: codeValue, codeFromOrder: codeFromOrder,
+    isPrime: isPrime, factorize: factorize, divisors: divisors, primeIndex: primeIndex, compositeIndex: compositeIndex, nthPrime: nthPrime, nthComposite: nthComposite,
+    digitSum: digitSum, digitalRoot: digitalRoot, toBase: toBase, fromBase: fromBase, decimalExpansion: decimalExpansion, testNumber: testNumber, SIEVE_MAX: SIEVE_MAX
+  };
+});
+
+/* Interface strings: [Arabic, English] */
+window.QS_I18N = {
+  appTitle: ['مِعداد القرآن', 'Midad Quran Counter'],
+  tagline: ['إحصاء سور القرآن الكريم وآياته وكلماته وحروفه', 'Counts of the surahs, verses, words and letters of the Quran'],
+  riwaya: ['الرواية', 'Riwaya'], script: ['الرسم', 'Script'], countingOptions: ['خيارات العدّ', 'Counting options'],
+  install: ['تثبيت كتطبيق', 'Install as app'], openApp: ['فتح التطبيق', 'Open app'], installFailed: ['تعذّر التثبيت', 'Could not install'],
+  view_uth: ['العثماني بالتشكيل', 'Uthmani with tashkil'], view_bare: ['العثماني دون تشكيل', 'Uthmani without tashkil'],
+  view_rasm: ['الرسم الأول (حروف مجرّدة)', 'First script (bare letters)'], view_skel: ['الرسم الأول دون نقط', 'First script without dots'], view_emla: ['الإملائي', 'Modern spelling'],
+  tab_overview: ['الإحصاء', 'Overview'], tab_table: ['الجداول', 'Tables'], tab_words: ['الكلمات', 'Words'], tab_search: ['البحث', 'Search'],
+  tab_roots: ['الجذور والصرف', 'Roots and grammar'], tab_tools: ['الأدوات', 'Tools'], tab_about: ['حول', 'About'],
+  scope: ['النطاق', 'Scope'], wholeQuran: ['القرآن كله', 'Whole Quran'], customScope: ['نطاق مخصّص', 'Custom scope'], ayahsUnit: ['آية', 'ayahs'],
+  chooseScope: ['اختيار النطاق', 'Choose scope'], resetScope: ['القرآن كله', 'Whole Quran'], emptyScope: ['لا توجد آيات في هذا الاختيار', 'That selection has no ayahs'],
+  bySurah: ['بالسور', 'By surah'], byDivision: ['بالأجزاء والأحزاب والصفحات', 'By juz, hizb or page'], byRange: ['من آية إلى آية', 'From ayah to ayah'],
+  all: ['الكل', 'All'], none: ['لا شيء', 'None'], invert: ['عكس الاختيار', 'Invert'], meccan: ['مكية', 'Meccan'], medinan: ['مدنية', 'Medinan'],
+  muqattaat: ['سور الفواتح (29)', 'Opening-letter surahs (29)'], oddNo: ['الفردية', 'Odd numbers'], evenNo: ['الزوجية', 'Even numbers'], primeNo: ['الأولية', 'Prime numbers'],
+  useSurahs: ['اعتماد السور المختارة', 'Use selected surahs'], nSurahs: ['{0} سورة', '{0} surahs'], division: ['التقسيم', 'Division'],
+  from: ['من', 'From'], to: ['إلى', 'To'], fromSurah: ['من سورة', 'From surah'], toSurah: ['إلى سورة', 'To surah'], ayah: ['الآية', 'Ayah'],
+  apply: ['تطبيق', 'Apply'], close: ['إغلاق', 'Close'], badRange: ['رقم الآية خارج السورة', 'That ayah number is outside the surah'],
+  unit_juz: ['الجزء', 'Juz'], unit_hizb: ['الحزب', 'Hizb'], unit_rub: ['الربع', 'Quarter'], unit_page: ['الصفحة', 'Page'], unit_surah: ['السورة', 'Surah'], unit_ayah: ['الآية', 'Ayah'],
+  units_surah: ['السور', 'Surahs'], units_ayah: ['الآيات', 'Ayahs'], units_juz: ['الأجزاء', 'Juz'], units_hizb: ['الأحزاب', 'Hizbs'], units_rub: ['الأرباع', 'Quarters'], units_page: ['الصفحات', 'Pages'],
+  surahs: ['السور', 'Surahs'], ayahs: ['الآيات', 'Ayahs'], words: ['الكلمات', 'Words'], letters: ['الحروف', 'Letters'], harakat: ['الحركات', 'Tashkil marks'],
+  dots: ['النقط', 'Dots'], dottedLetters: ['الحروف المنقوطة', 'Dotted letters'], uniqueWords: ['الكلمات دون تكرار', 'Distinct words'], letterForms: ['الحروف المستخدمة', 'Letters used'],
+  targetLetters: ['حروف مختارة', 'Chosen letters'], total: ['المجموع', 'Total'],
+  letterBox: ['مربع الحروف', 'Letter box'], harakatBox: ['حركات التشكيل', 'Tashkil marks'],
+  letterBoxHelp: ['العدّ بنظام: {0}. انقر حرفًا لإضافته إلى الحروف المختارة فيظهر عدده في الجداول والرسم البياني.', 'Counting system: {0}. Click a letter to add it to the chosen letters; its count then appears in the tables and chart.'],
+  harakatHelp: ['الحركات الثماني: الفتحة والضمة والكسرة والسكون والشدة والتنوين بأنواعه. التنوين المتتابع والمتراكب يُعدّان معًا.', 'The eight marks: fatha, damma, kasra, sukun, shadda and the three tanwin. Both written styles of tanwin are counted together.'],
+  pickLetter: ['إضافة إلى الحروف المختارة أو إزالته', 'Add to or remove from the chosen letters'], notInTotal: ['خارج المجموع', 'not in the total'],
+  sortAlpha: ['ترتيب ألفبائي', 'Alphabetical'], sortAbjad: ['ترتيب أبجدي', 'Abjad order'], sortDesc: ['الأكثر تكرارًا', 'Most frequent'], sortAsc: ['الأقل تكرارًا', 'Least frequent'],
+  sortOrder: ['حسب الورود', 'Order of appearance'], sortFreq: ['حسب التكرار', 'By frequency'], sortLetters: ['حسب عدد الحروف', 'By letter count'], sorting: ['الترتيب', 'Sort'],
+  chartMax: ['أعلى قيمة', 'Highest value'], letter: ['الحرف', 'Letter'], mark: ['الحركة', 'Mark'], count: ['العدد', 'Count'], bySurahChart: ['التوزيع على السور', 'Distribution by surah'],
+  h_fatha: ['فتحة', 'Fatha'], h_damma: ['ضمة', 'Damma'], h_kasra: ['كسرة', 'Kasra'], h_sukun: ['سكون', 'Sukun'], h_shadda: ['شدة', 'Shadda'],
+  h_fathatan: ['تنوين فتح', 'Fathatan'], h_dammatan: ['تنوين ضم', 'Dammatan'], h_kasratan: ['تنوين كسر', 'Kasratan'], h_dagger: ['ألف خنجرية', 'Dagger alif'],
+  copyTable: ['نسخ الجدول', 'Copy table'], downloadCsv: ['تنزيل CSV', 'Download CSV'], copied: ['تم النسخ', 'Copied'], copyFailed: ['تعذّر النسخ', 'Could not copy'], saveFailed: ['لم يُحفظ الملف', 'The file was not saved'],
+  copyText: ['نسخ النص', 'Copy text'], rows: ['{0} سطر', '{0} rows'], pageOf: ['صفحة {0} من {1} · {2} سطر', 'Page {0} of {1} · {2} rows'],
+  first: ['الأولى', 'First'], prev: ['السابقة', 'Previous'], next: ['التالية', 'Next'], last: ['الأخيرة', 'Last'],
+  tableTitle: ['جدول الإحصاء', 'Statistics table'], groupBy: ['عرض الجدول على شكل', 'Rows are'], codeUsed: ['الشيفرة', 'Letter code'], codeValue: ['قيمة الشيفرة', 'Code value'],
+  customCode: ['شيفرة خاصة', 'Custom code'], criterion: ['المعيار', 'Criterion'], condition: ['الشرط', 'Condition'], value: ['القيمة', 'Value'],
+  applyFilter: ['تطبيق المعيار', 'Apply filter'], clearFilter: ['إلغاء المعيار', 'Clear filter'], enterValue: ['أدخل قيمة', 'Enter a value'],
+  matchingRows: ['{0} من {1}', '{0} of {1}'], makeScope: ['اجعلها نطاقًا', 'Use as scope'], useAsScope: ['اجعله نطاقًا', 'Use as scope'],
+  surah: ['السورة', 'Surah'], ayahNo: ['رقم الآية', 'Ayah no.'], text: ['النص', 'Text'], no: ['الرقم', 'No.'], revelationOrder: ['ترتيب النزول', 'Revelation order'], type: ['النوع', 'Type'],
+  location: ['الموضع', 'Location'], factorization: ['التحليل إلى عوامل أولية', 'Prime factorization'], prime: ['عدد أولي', 'prime'], moreAyahs: ['و{0} آية أخرى', 'and {0} more ayahs'],
+  prop_words: ['عدد الكلمات', 'Word count'], prop_letters: ['عدد الحروف', 'Letter count'], prop_uniq: ['عدد الحروف دون تكرار', 'Distinct letters'], prop_har: ['عدد الحركات', 'Tashkil marks'],
+  prop_dots: ['عدد النقط', 'Dots'], prop_dotted: ['عدد الحروف المنقوطة', 'Dotted letters'], prop_target: ['تكرار الحروف المختارة', 'Chosen-letter count'], prop_code: ['قيمة الشيفرة', 'Code value'],
+  prop_rep: ['مرات تكرار الآية في النطاق', 'Times the ayah repeats in scope'], prop_n: ['عدد الآيات', 'Ayah count'], prop_surah: ['رقم السورة', 'Surah number'], prop_ayah: ['رقم الآية في السورة', 'Ayah number in surah'], prop_idx: ['رقم الآية في المصحف', 'Ayah number in mushaf'], prop_order: ['ترتيب النزول', 'Revelation order'],
+  op_eq: ['يساوي', 'equals'], op_ne: ['لا يساوي', 'does not equal'], op_gt: ['أكبر من', 'greater than'], op_ge: ['أكبر من أو يساوي', 'at least'], op_lt: ['أصغر من', 'less than'], op_le: ['أصغر من أو يساوي', 'at most'],
+  op_between: ['بين عددين', 'between'], op_div: ['يقبل القسمة على', 'divisible by'], op_ndiv: ['لا يقبل القسمة على', 'not divisible by'], op_prime: ['عدد أولي', 'is prime'], op_odd: ['فردي', 'is odd'], op_even: ['زوجي', 'is even'],
+  wordsTitle: ['كلمات النطاق', 'Words in scope'], listing: ['الفرز', 'Listing'], wordsSummary: ['ملخّص (كل كلمة مرة مع تكرارها)', 'Summary (each word once, with frequency)'], wordsDetail: ['مفصّل (كل موضع)', 'Detailed (every occurrence)'],
+  filterWords: ['كلمات تحوي', 'Words containing'], position: ['الموضع', 'Position'], posAny: ['في أي موضع', 'Anywhere'], posStart: ['تبدأ بـ', 'Starts with'], posEnd: ['تنتهي بـ', 'Ends with'], posWhole: ['كلمة مستقلة', 'Whole word'],
+  posAyahStart: ['في أول الآية', 'At the start of the ayah'], posAyahEnd: ['في آخر الآية', 'At the end of the ayah'],
+  minFrequency: ['أدنى تكرار', 'Min. frequency'], ignoreWaqf: ['تجاهل علامات الوقف', 'Ignore pause marks'],
+  wordsCount: ['{0} كلمة', '{0} words'], uniqueCount: ['{0} دون تكرار', '{0} distinct'], wordsHelp: ['انقر كلمة للبحث عنها.', 'Click a word to search for it.'],
+  word: ['الكلمة', 'Word'], frequency: ['التكرار', 'Frequency'], firstOccurrence: ['أول ورود', 'First occurrence'], wordNo: ['رقم الكلمة', 'Word no.'],
+  searchTitle: ['البحث في النص', 'Search the text'], searchPlaceholder: ['اكتب كلمة أو عبارة', 'Type a word or phrase'], searchQuery: ['نص البحث', 'Search text'], searchGo: ['بحث', 'Search'],
+  symAny: ['حرف واحد أيًّا كان', 'Any single letter'], symMany: ['أي عدد من الحروف، وبين كلمتين كلمة كاملة', 'Any run of letters; alone between words, one whole word'],
+  symAnd: ['و: كلاهما في الآية', 'And: both in the ayah'], symOr: ['أو: أحدهما', 'Or: either'], symNot: ['ليس في الآية', 'Not in the ayah'],
+  matchPosition: ['الاستقلال', 'Match'], optInScope: ['في النطاق فقط', 'Within scope only'], optExact: ['تشكيل مطابق', 'Exact tashkil'], optShadda: ['السماح بالشدة', 'Allow shadda'],
+  optDagger: ['الألف الخنجرية كالألف', 'Dagger alif matches alif'], optSpaces: ['تجاهل المسافات', 'Ignore spaces'], optAlif: ['توحيد الألفات', 'Unify alifs'], optHamza: ['توحيد الهمزات', 'Unify hamzas'],
+  optWaw: ['توحيد الواوات', 'Unify waws'], optYa: ['توحيد الياءات', 'Unify yas'], optHa: ['توحيد الهاء والتاء المربوطة', 'Unify ha and ta marbuta'],
+  searchHelp: ['التشكيل اختياري: ما تكتبه من حركات يجب أن يوجد، وما لا تكتبه لا يُشترط. الرموز: ؟ حرف واحد، * عدة حروف، النقطة «و»، الفاصلة «أو»، الناقص «ليس».', 'Tashkil is optional: marks you type must be present, marks you leave out are not required. Symbols: ؟ one letter, * several letters, full stop = and, Arabic comma = or, minus = not.'],
+  noSearchSkel: ['البحث غير متاح في الرسم دون نقط. اختر رسمًا آخر من الأعلى.', 'Search is not available in the undotted script. Pick another script above.'],
+  badQuery: ['تعذّر فهم نص البحث', 'Could not read that search'], occurrences: ['مرات الورود', 'Occurrences'], shareOfAyahs: ['نسبة الآيات', 'Share of ayahs'],
+  occurrencesBySurah: ['الورود في كل سورة', 'Occurrences by surah'], resultsFor: ['نتائج: {0}', 'Results: {0}'], noResults: ['لا توجد نتائج. جرّب إلغاء «تشكيل مطابق» أو تفعيل خيارات التوحيد.', 'No results. Try turning off exact tashkil or turning on the unify options.'],
+  timesN: ['{0} مرة', '{0} times'],
+  rmode_roots: ['الجذور', 'Roots'], rmode_lemmas: ['المفردات', 'Lemmas'], rmode_grammar: ['الصرف والنحو', 'Grammar'],
+  rootsHafsOnly: ['بيانات الجذور والصرف متاحة لرواية حفص فقط.', 'Root and grammar data is available for the Hafs riwaya only.'], switchToHafs: ['الانتقال إلى حفص', 'Switch to Hafs'],
+  loading: ['جارٍ التحميل…', 'Loading…'], limitedToScope: ['النتائج محصورة في النطاق', 'Results limited to the scope'], filter: ['تصفية', 'Filter'],
+  rootsCount: ['{0} جذر', '{0} roots'], lemmasCount: ['{0} مفردة', '{0} lemmas'], narrowList: ['و{0} أخرى؛ استعمل التصفية', 'and {0} more; use the filter'],
+  pickFromList: ['اختر عنصرًا من القائمة لعرض مواضعه.', 'Pick an item from the list to see where it occurs.'],
+  rootsSource: ['المصدر: المدونة القرآنية العربية (Quranic Arabic Corpus) بتصويبات مشروع quran-morphology.', 'Source: Quranic Arabic Corpus, with the corrections of the quran-morphology project.'],
+  wordForms: ['صيغ الكلمات', 'Word forms'], copyForms: ['نسخ الصيغ', 'Copy forms'], moreForms: ['و{0} صيغة أخرى', 'and {0} more forms'],
+  g_prefixes: ['السوابق', 'Prefixes'], g_nouns: ['الأسماء', 'Nouns'], g_verbs: ['الأفعال', 'Verbs'], g_particles: ['الحروف والأدوات', 'Particles'],
+  numberTool: ['تحليل عدد', 'Number analysis'], naturalNumber: ['عدد طبيعي', 'Natural number'], useScopeLetters: ['عدد حروف النطاق', 'Scope letter count'], useScopeWords: ['عدد كلمات النطاق', 'Scope word count'],
+  enterPositiveInt: ['أدخل عددًا صحيحًا موجبًا', 'Enter a positive whole number'], kind: ['النوع', 'Kind'], unitNumber: ['الواحد (لا أولي ولا مركّب)', 'One (neither prime nor composite)'], composite: ['عدد مركّب', 'composite'],
+  primeRank: ['ترتيبه بين الأعداد الأولية', 'Rank among primes'], compositeRank: ['ترتيبه بين الأعداد المركّبة', 'Rank among composites'],
+  divisorsCount: ['عدد القواسم', 'Number of divisors'], divisorsSum: ['مجموع القواسم', 'Sum of divisors'], divisors: ['القواسم', 'Divisors'], digitSum: ['مجموع الأرقام', 'Digit sum'], digitalRoot: ['الجذر الرقمي', 'Digital root'],
+  bases: ['أنظمة التعداد 2 إلى 9', 'Bases 2 to 9'], nthPrime: ['العدد الأولي رقم {0}', 'Prime number {0}'], nthComposite: ['العدد المركّب رقم {0}', 'Composite number {0}'],
+  divisionTool: ['القسمة العشرية ودورها', 'Decimal division and its period'], dividend: ['المقسوم', 'Dividend'], divisor: ['المقسوم عليه', 'Divisor'], enterDivision: ['أدخل عددين صحيحين، والمقسوم عليه أكبر من صفر', 'Enter two whole numbers, with a divisor above zero'],
+  quotient: ['الناتج', 'Quotient'], periodLength: ['طول الدور', 'Period length'], period: ['الدور', 'Repeating digits'], remainder: ['الباقي', 'Remainder'], periodTooLong: ['أطول من 3000 رقم', 'longer than 3000 digits'],
+  codeTool: ['قيمة النص بالشيفرة', 'Value of a text under a letter code'], textToValue: ['النص', 'Text'], codeHelp: ['اكتب نصًّا لحساب قيمته كلمةً كلمة. الحروف تُعدّ بحسب خيارات العدّ الحالية.', 'Type a text to see its value word by word. Letters are counted under the current counting options.'],
+  externalTool: ['إحصاء نص خارجي', 'Statistics of your own text'], externalPlaceholder: ['الصق هنا نصًّا عربيًّا لإحصاء كلماته وحروفه وحركاته', 'Paste Arabic text here to count its words, letters and marks'],
+  riwayatTool: ['مقارنة الروايات', 'Riwaya comparison'], riwayatHelp: ['أعداد كل رواية بخيارات العدّ الحالية. ترقيم الآيات يختلف من رواية إلى أخرى.', 'Totals for each riwaya under the current counting options. Ayah numbering differs between riwayat.'], compute: ['احسب', 'Compute'],
+  alphabet: ['نظام الحروف', 'Letter system'], mode28: ['28 حرفًا (تجاهل الهمزة)', '28 letters (hamza ignored)'], mode29: ['29 حرفًا (احتساب الهمزة)', '29 letters (hamza counted)'], modeDetail: ['كل الحروف مفصّلة', 'Every letter form separately'],
+  modeHelp_28: ['يوافق الرسم الأول: أ إ آ ٱ تُعدّ ألفًا، ؤ واوًا، ئ ياءً، والهمزة المفردة لا تُعدّ.', 'Matches the first script: أ إ آ ٱ count as alif, ؤ as waw, ئ as ya, and the hamza on the line is not counted.'],
+  modeHelp_29: ['كالسابق مع عدّ الهمزة المفردة حرفًا.', 'As above, and the hamza on the line counts as a letter.'],
+  modeHelp_detail: ['كل شكل يُعدّ على حدة: ء أ إ ؤ ئ ا ة ه ى ي … (35 شكلًا في الرسم العثماني).', 'Each form is counted on its own: ء أ إ ؤ ئ ا ة ه ى ي … (35 forms in the Uthmani script).'],
+  folding: ['توحيد الأشكال', 'Folding'], taAsHa: ['التاء المربوطة هاء', 'Ta marbuta counts as ha'], taAsTa: ['التاء المربوطة تاء', 'Ta marbuta counts as ta'],
+  maqAsYa: ['الألف المقصورة ياء', 'Alif maqsura counts as ya'], maqAsAlif: ['الألف المقصورة ألف', 'Alif maqsura counts as alif'],
+  hamzaForms: ['عدّ ( أ إ ئ ؤ ء ) همزة، والألف المقصورة ألفًا', 'Count أ إ ئ ؤ ء as hamza, and alif maqsura as alif'],
+  specialSigns: ['علامات خاصة', 'Special signs'], floatHamza: ['عدّ الهمزة الطافية حرفًا (همزة)', 'Count the floating hamza as a letter (hamza)'], nabra: ['عدّ النبرة ياءً', 'Count the tooth (nabra) as ya'],
+  waslaSep: ['فصل همزة الوصل ٱ عن الألف', 'Count alif wasla ٱ apart from alif'],
+  wordSystem: ['نظام الكلمات', 'Word system'], addBasmala: ['إضافة البسملة إلى أوائل السور', 'Add the basmala to the start of surahs'], splitWaw: ['فصل واو العطف كلمةً مستقلة (حفص)', 'Split the attached waw into its own word (Hafs)'],
+  wordSystemHelp: ['البسملة تزيد كل سورة 4 كلمات و19 حرفًا (عدا الفاتحة والتوبة). فصل الواو يجعل كلمات حفص 86967 بدل 77432.', 'The basmala adds 4 words and 19 letters to each surah (except Al-Fatiha and At-Tawba). Splitting the waw gives 86,967 Hafs words instead of 77,432.'],
+  noBasmalaHelp: ['البسملة ليست آية مرقّمة في هذه الرواية، فلا تتوفر إضافتها.', 'The basmala is not a numbered ayah in this riwaya, so it cannot be added.'],
+  digits: ['الأرقام', 'Digits'], restoreDefaults: ['الافتراضي', 'Defaults'], switched28: ['تحوّل العدّ إلى نظام 28 حرفًا ليوافق هذا الرسم', 'Counting switched to 28 letters to match this script'],
+  errGeneric: ['حدث خطأ:', 'Something went wrong:'], errBoot: ['تعذّر تشغيل التطبيق:', 'The app could not start:'], errLoad: ['تعذّر تحميل البيانات ({0})', 'Could not load data ({0})'],
+  errOldBrowser: ['هذا المتصفح قديم. استعمل إصدارًا حديثًا من Chrome أو Edge أو Firefox أو Safari.', 'This browser is too old. Use a current Chrome, Edge, Firefox or Safari.'],
+  aboutTitle: ['عن مِعداد', 'About Midad'],
+  about1: ['مِعداد تطبيق ويب يعمل دون اتصال على ويندوز وماك ولينكس والهواتف، لإحصاء سور القرآن الكريم وآياته وكلماته وحروفه وحركاته، والبحث فيه، وفرز جذوره.', 'Midad is an offline web app for Windows, macOS, Linux and phones that counts the surahs, ayahs, words, letters and tashkil of the Quran, searches it, and sorts its roots.'],
+  about2: ['كُتب من جديد على غرار برنامج «إحصاء القرآن 4.8» لويندوز الصادر عن موقع الكحيل، دون استعمال شيفرته أو قواعد بياناته. وهو عمل مستقل لا يتبع أصحاب ذلك البرنامج.', 'It was written from scratch, modelled on the Windows program "Quran Statistics 4.8" from the Kaheel website, without using its code or databases. It is an independent work, not affiliated with that program\'s authors.'],
+  about3: ['الأعداد هنا تتبع النص الرقمي لمجمع الملك فهد واصطلاحات العدّ المبيّنة أدناه. راجع النتائج قبل الاستشهاد بها.', 'The counts here follow the King Fahd Complex digital text and the conventions listed below. Check results before citing them.'],
+  conventionsTitle: ['اصطلاحات العدّ', 'Counting conventions'],
+  conv1: ['الحرف هو ما رُسم في المصحف. الألف الخنجرية والواو والياء الصغيرتان علامات لا حروف.', 'A letter is what is written in the mushaf. The dagger alif and the small waw and ya are marks, not letters.'],
+  conv2: ['كلمات حفص 77432 كلمة، وحروفه 322604 بنظام 28 حرفًا، و325664 مع الهمزة، و326159 بعدّ الهمزة الطافية. عدد الكلمات والعدد الأخير يوافقان ما في دليل البرنامج الأصلي.', 'Hafs has 77,432 words; 322,604 letters in the 28-letter system, 325,664 with hamza, and 326,159 when the floating hamza is counted. The word total and the last figure agree with the original program\'s guide.'],
+  conv3: ['الكلمة ما بين مسافتين في نص المجمع. صُحّح موضعان في حفص ليوافقا المصحف المطبوع: «ما لي» في النمل 20 ويس 22.', 'A word is what stands between two spaces in the Complex text. Two places in Hafs were corrected to match the printed mushaf: "ما لي" in 27:20 and 36:22.'],
+  conv4: ['كُتبت الهمزة تليها ألف (ءَا) على ما في المصحف المطبوع، حيث يكتبها ملف المجمع ألفًا مهموزة فوقها مدّة.', 'A hamza followed by alif is written as two letters, as in the printed mushaf, where the Complex file writes one alif with hamza and madda.'],
+  conv5: ['النقط تُعدّ بحسب شكل الحرف: ب1 ت2 ث3 ج1 خ1 ذ1 ز1 ش3 ض1 ظ1 غ1 ف1 ق2 ن1 ي2 ة2، والألف المقصورة والياء المهموزة دون نقط.', 'Dots are counted by letter shape: ب1 ت2 ث3 ج1 خ1 ذ1 ز1 ش3 ض1 ظ1 غ1 ف1 ق2 ن1 ي2 ة2; alif maqsura and ya with hamza carry none.'],
+  conv6: ['عدد الكلمات دون تكرار يُحسب على الكلمة كما كُتبت، وعلامة الوقف جزء منها ما لم تُفعّل «تجاهل علامات الوقف».', 'Distinct words are compared as written, and a pause mark is part of the word unless "Ignore pause marks" is on.'],
+  conv7: ['الأحزاب والأرباع غير متوفرة لروايتَي البزي وقنبل لاختلاف ترقيم المصدر.', 'Hizb and quarter divisions are not available for the Bazzi and Qunbul riwayat, because the source numbering differs.'],
+  searchGuideTitle: ['رموز البحث', 'Search symbols'],
+  sg1: ['؟ يقابل حرفًا واحدًا: ح؟ح؟ يجد حصحص.', '؟ matches one letter: ح؟ح؟ finds حصحص.'],
+  sg2: ['* يقابل أي عدد من الحروف داخل الكلمة، وإذا وقع وحده بين كلمتين قابل كلمة كاملة.', '* matches any run of letters inside a word; standing alone between two words it matches one whole word.'],
+  sg3: ['النقطة بين عبارتين تعني وجودهما معًا في الآية، والفاصلة العربية تعني وجود إحداهما.', 'A full stop between two terms requires both in the ayah; an Arabic comma requires either.'],
+  sg4: ['علامة الناقص قبل العبارة تستبعد الآيات التي تحويها.', 'A minus sign before a term excludes the ayahs that contain it.'],
+  sg5: ['«كلمة مستقلة» و«تبدأ بـ» و«تنتهي بـ» تضبط حدود الكلمة.', '"Whole word", "Starts with" and "Ends with" control the word boundaries.'],
+  sourcesTitle: ['المصادر والتراخيص', 'Sources and licences'],
+  src1: ['نصوص الروايات الثماني وخطوطها: مجمع الملك فهد لطباعة المصحف الشريف.', 'Text and fonts of the eight riwayat: King Fahd Glorious Quran Printing Complex.'],
+  src2: ['الجذور والصرف: المدونة القرآنية العربية، رخصة GNU GPL.', 'Roots and grammar: Quranic Arabic Corpus, GNU GPL.'],
+  src3: ['ترتيب النزول والأحزاب: quran-meta، رخصة MIT.', 'Revelation order and hizb divisions: quran-meta, MIT.'],
+  src4: ['خطوط الواجهة: Reem Kufi و IBM Plex Sans Arabic، رخصة SIL OFL.', 'Interface fonts: Reem Kufi and IBM Plex Sans Arabic, SIL OFL.'],
+  src5: ['راجع شروط كل مصدر قبل إعادة نشر التطبيق.', 'Check each source\'s terms before redistributing the app.'],
+  missingTitle: ['ما ليس في هذا الإصدار', 'Not in this version'],
+  missing0: ['البرنامج الأصلي واسع جدًّا. هذا الإصدار يغطّي أساسه، وينقصه:', 'The original program is very large. This version covers its core, and lacks:'],
+  missing1: ['اثنتا عشرة رواية من العشرين، إذ لا يتوفر لها نص مفتوح، ومقارنة الروايات كلمةً كلمة.', 'Twelve of the twenty riwayat, for which no open text is available, and word-by-word comparison between riwayat.'],
+  missing2: ['البحث بالصيغ الحسابية والبحث بالأرقام وبعض خيارات الاستقلال (الزائد يمينًا وشمالًا).', 'Formula search, numeric-pattern search, and some boundary options (extra to the right or left).'],
+  missing3: ['بعض الفئات اللغوية الدقيقة (الممنوع من الصرف، الأسماء الخمسة، الضمائر المستترة …).', 'Some fine grammatical categories (diptotes, the five nouns, implied pronouns …).'],
+  missing4: ['التراكيب القرآنية وبعض إحصاءات الآيات (المنفردة بخاصية، المحتوية على آية أخرى …).', 'Recurring phrases and some ayah statistics (unique by a property, containing another ayah …).'],
+  missing5: ['التصدير إلى إكسل بالألوان وإلى وورد؛ المتاح نسخ الجدول وتنزيل CSV.', 'Coloured Excel export and Word export; copying a table and CSV download are available.'],
+  missing6: ['الحاسبة ودفتر الملاحظات والذاكرة المؤقتة وأنظمة «ما الاستفهامية» للكلمات.', 'The calculator, notebook, temporary memory, and the "interrogative ma" word systems.']
+};
+
+(function () {
+"use strict";
+/* ---- state, helpers, data loading ---- */
+const QS = window.QS, I18N = window.QS_I18N;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('qs.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('qs.' + k, JSON.stringify(v)); } catch (e) { /* storage may be unavailable */ } }
+};
+const DEFAULT_LOPTS = { mode: '28', ta: 'ه', maqsura: 'ي', hamzaAs: 'seat', floatHamza: false, nabra: false, wasla: 'alif' };
+const S = {
+  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'),
+  riwaya: store.get('riwaya', 'hafs'), view: store.get('view', 'uth'),
+  vopts: Object.assign({ basmala: false, splitWaw: false }, store.get('vopts', {})),
+  lopts: Object.assign({}, DEFAULT_LOPTS, store.get('lopts', {})),
+  scope: null, scopeLabel: null, scopeV: 0, tab: 'overview',
+  letters: { kind: 'letters', sort: 'alpha' }, chart: 'letters',
+  target: '', code: store.get('code', 'jummal'), customCode: store.get('customCode', null),
+  table: { by: 'surah', sort: null, dir: 1, page: 0, crit: null },
+  words: { mode: 'summary', ignoreWaqf: false, filter: '', pos: 'any', min: 1, sort: 'order', page: 0 },
+  search: { q: '', boundary: 'any', exact: false, allowShadda: true, dagger: true, ignoreSpaces: false, unifyAlif: true, unifyHamza: false, unifyWaw: false, unifyYa: false, unifyHa: false, inScope: true, res: null, page: 0 },
+  roots: { mode: 'roots', filter: '', sort: 'alpha', sel: null, gram: null, page: 0 },
+  tools: { n: '6236', a: '1', b: '7', text: '', ext: '' }
+};
+let META = null, M = null, MORPH = null, cache = { key: '' }, DL = null, DESKTOP = null;
+const mushafs = {}, packs = {};
+const $ = (s, r) => (r || document).querySelector(s);
+
+function t(k) {
+  const e = I18N[k]; let s = e ? e[S.lang === 'ar' ? 0 : 1] : k;
+  for (let i = 1; i < arguments.length; i++) s = s.replace('{' + (i - 1) + '}', arguments[i]);
+  return s;
+}
+function fmt(n) {
+  if (typeof n !== 'number' || !isFinite(n)) return n == null ? '' : String(n);
+  return n.toLocaleString(S.digits === 'arab' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 });
+}
+function pct(a, b) { return b ? (100 * a / b).toFixed(2) + '%' : ''; }
+function h(tag, attrs) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else if (k === 'checked' || k === 'disabled' || k === 'selected' || k === 'hidden') e[k] = !!v;
+    else if (k === 'style') e.style.cssText = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (let i = 2; i < arguments.length; i++) append(e, arguments[i]);
+  return e;
+}
+function append(e, kid) {
+  if (kid == null || kid === false) return;
+  if (Array.isArray(kid)) { kid.forEach(k => append(e, k)); return; }
+  e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+}
+function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+function num(n) { return h('span', { class: 'num' }, fmt(n)); }
+function select(id, options, value, onchange, label) {
+  const sel = h('select', { id: id, onchange: e => onchange(e.target.value) },
+    options.map(o => h('option', { value: o[0], selected: String(o[0]) === String(value) }, o[1])));
+  return label ? h('label', { class: 'field', for: id }, label, sel) : sel;
+}
+function check(id, label, value, onchange, disabled) {
+  return h('label', { for: id }, h('input', { type: 'checkbox', id: id, checked: value, disabled: disabled, onchange: e => onchange(e.target.checked) }), label);
+}
+function input(id, value, attrs, label) {
+  const el = h('input', Object.assign({ id: id, class: 'inp', value: value == null ? '' : value }, attrs || {}));
+  return label ? h('label', { class: 'field', for: id }, label, el) : el;
+}
+function button(label, onclick, cls, attrs) { return h('button', Object.assign({ type: 'button', class: 'btn ' + (cls || ''), onclick: onclick }, attrs || {}), label); }
+let toastTimer = 0;
+function toast(msg) {
+  let el = $('#toast'); el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+/* ---- data ---- */
+function loadPack(name) {
+  if (!packs[name]) packs[name] = (async () => {
+    const el = document.getElementById('pack-' + name);
+    if (el) {
+      if (typeof DecompressionStream === 'undefined') throw new Error(t('errOldBrowser'));
+      const bin = atob(el.textContent.trim()), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return JSON.parse(await new Response(stream).text());
+    }
+    const r = await fetch('data/' + name + '.json');
+    if (!r.ok) throw new Error(t('errLoad', name));
+    return r.json();
+  })();
+  return packs[name];
+}
+async function getMushaf(id) {
+  if (!mushafs[id]) mushafs[id] = QS.makeMushaf(await loadPack('riwaya_' + id), META.surahs);
+  return mushafs[id];
+}
+async function needMorph() {
+  if (S.riwaya !== 'hafs') return null;
+  if (!MORPH) MORPH = QS.makeMorph(await loadPack('morph'), await getMushaf('hafs'));
+  return MORPH;
+}
+function vo() { return { basmala: S.vopts.basmala && !!M.basmala, splitWaw: S.vopts.splitWaw && S.riwaya === 'hafs' && !!MORPH }; }
+function ctx() {
+  const v = vo(), key = [S.riwaya, S.view, v.basmala ? 1 : 0, v.splitWaw ? 1 : 0, JSON.stringify(S.lopts)].join('|');
+  if (cache.key === key) return cache;
+  const mo = S.riwaya === 'hafs' ? MORPH : null;
+  const disp = QS.viewTexts(M, S.view, v, mo), src = S.view === 'emla' ? disp : QS.viewTexts(M, 'uth', v, mo);
+  const lm = QS.letterMapper(S.lopts), mat = QS.letterMatrix(src, lm), n = M.n;
+  const words = new Uint16Array(n), har = new Uint16Array(n * 9), dots = new Uint16Array(n), dotted = new Uint16Array(n), tmp = new Int32Array(9);
+  for (let i = 0; i < n; i++) {
+    words[i] = QS.wordCount(disp[i]);
+    tmp.fill(0); QS.countHarakat(src[i], M.harakat, tmp); har.set(tmp, i * 9);
+    const d = QS.countDots(src[i]); dots[i] = d.dots; dotted[i] = d.dotted;
+  }
+  cache = { key: key, disp: disp, src: src, lm: lm, mat: mat, words: words, har: har, dots: dots, dotted: dotted, memo: {} };
+  return cache;
+}
+function memo(name, fn) {                 // cached per counting context and scope
+  const c = ctx(), k = name + '#' + S.scopeV;
+  if (!(k in c.memo)) c.memo[k] = fn();
+  return c.memo[k];
+}
+function slotValues() {                   // code value of each letter slot
+  const c = ctx(), table = codeTable(), vals = new Float64Array(c.mat.w);
+  c.mat.slots.forEach((code, k) => { vals[k] = QS.codeValue(String.fromCharCode(code), QS.letterMapper({ mode: 'detail', wasla: 'sep' }), table); });
+  return vals;
+}
+function codeTable() {
+  if (S.code === 'custom') return S.customCode || QS.CODES.jummal.table;
+  return (QS.CODES[S.code] || QS.CODES.jummal).table;
+}
+function targetSlots() {
+  const c = ctx(), set = QS.letterSet(S.target || '', c.lm), on = [];
+  c.mat.slots.forEach((code, k) => { if (set[code - 0x600]) on.push(k); });
+  return on;
+}
+function unitStats(ayahs) {
+  const c = ctx(), row = QS.sumRows(c.mat, ayahs, new Int32Array(c.mat.w)), hv = new Int32Array(9);
+  let letters = 0, uniq = 0, words = 0, dots = 0, dotted = 0, har = 0, k;
+  for (k = 0; k < row.length; k++) { letters += row[k]; if (row[k]) uniq++; }
+  for (let i = 0; i < ayahs.length; i++) {
+    const a = ayahs[i]; words += c.words[a]; dots += c.dots[a]; dotted += c.dotted[a];
+    for (k = 0; k < 9; k++) hv[k] += c.har[a * 9 + k];
+  }
+  for (k = 0; k < 8; k++) har += hv[k];
+  return { row: row, letters: letters, uniq: uniq, words: words, har: har, hv: hv, dots: dots, dotted: dotted, ayahs: ayahs.length };
+}
+function scopeStats() { return memo('scope', () => unitStats(S.scope)); }
+function allAyahs() { const a = new Array(M.n); for (let i = 0; i < M.n; i++) a[i] = i; return a; }
+function setScope(ayahs, label) {
+  S.scope = ayahs.slice().sort((a, b) => a - b); S.scopeLabel = label || null; S.scopeV++;
+  S.table.page = 0; S.words.page = 0;
+}
+function isWholeScope() { return S.scope.length === M.n; }
+function surahName(s) { const m = META.surahs[s - 1]; return S.lang === 'ar' ? QS.stripMarks(m.ar) : m.en; }
+function ref(a) { return surahName(M.surahOf[a]) + ' ' + fmt(M.ayahNo[a]); }
+function qclass() { return 'q' + (S.view === 'uth' ? '' : ' plain'); }
+function markRanges(str, ranges) {
+  const frag = document.createDocumentFragment(); let p = 0;
+  for (let i = 0; i < ranges.length; i++) {
+    const a = ranges[i][0], b = ranges[i][1];
+    if (a < p) continue;
+    if (a > p) append(frag, [str.slice(p, a)]);
+    append(frag, [h('mark', null, str.slice(a, b))]); p = b;
+  }
+  if (p < str.length) append(frag, [str.slice(p)]);
+  return frag;
+}
+function markWords(str, ks) {             // highlight words by index
+  const ws = str.split(' '), set = new Set(ks), frag = document.createDocumentFragment();
+  ws.forEach((w, i) => { if (i) append(frag, [' ']); append(frag, [set.has(i) ? h('mark', null, w) : w]); });
+  return frag;
+}
+
+/* ---- export ---- */
+function toTSV(headers, rows) {
+  const esc = v => String(v == null ? '' : v).replace(/[\t\n\r]+/g, ' ');
+  return [headers.map(esc).join('\t')].concat(rows.map(r => r.map(esc).join('\t'))).join('\n');
+}
+function toCSV(headers, rows) {
+  const esc = v => { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return '﻿' + [headers.map(esc).join(',')].concat(rows.map(r => r.map(esc).join(','))).join('\r\n');
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast(t('copied')); }
+  catch (e) {
+    const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = text; append(document.body, [ta]); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove(); toast(ok ? t('copied') : t('copyFailed'));
+  }
+}
+function canDownload() { return !!DL || !window.claude; }
+async function saveFile(name, text) {
+  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+  if (DL) { try { await DL.save({ filename: name, data: blob }); } catch (e) { toast(t('saveFailed')); } return; }
+  const url = URL.createObjectURL(blob), a = h('a', { href: url, download: name });
+  append(document.body, [a]); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+function exportButtons(getData, name) {   // getData -> {headers, rows}
+  return [
+    button(t('copyTable'), () => { const d = getData(); copyText(toTSV(d.headers, d.rows)); }, 'small'),
+    canDownload() ? button(t('downloadCsv'), () => { const d = getData(); saveFile(name + '.csv', toCSV(d.headers, d.rows)); }, 'small') : null
+  ];
+}
+
+/* ---- generic table with sorting and paging ---- */
+function dataTable(o) {                   // {cols, rows, total, sortKey, dir, onSort, onRow, page, per, onPage}
+  const per = o.per || 100, pages = Math.max(1, Math.ceil(o.rows.length / per)), page = Math.min(o.page || 0, pages - 1);
+  const head = h('tr', null, o.cols.map(c => h('th', {
+    class: c.num ? 'n' : c.q ? 'qh' : '', scope: 'col', 'aria-sort': o.sortKey === c.key ? (o.dir > 0 ? 'ascending' : 'descending') : null,
+    onclick: o.onSort && c.sort !== false ? () => o.onSort(c.key) : null
+  }, c.label)));
+  const body = h('tbody', null, o.rows.slice(page * per, (page + 1) * per).map(r => h('tr', { onclick: o.onRow ? () => o.onRow(r) : null },
+    o.cols.map(c => h('td', { class: c.num ? 'n' : c.q ? qclass() : '' }, c.render ? c.render(r) : c.num ? fmt(r[c.key]) : r[c.key])))));
+  const foot = o.total ? h('tfoot', null, h('tr', { class: 'tot' }, o.cols.map((c, i) => h('td', { class: c.num ? 'n' : '' },
+    i === 0 ? t('total') : c.sum ? fmt(o.rows.reduce((a, r) => a + (r[c.key] || 0), 0)) : '')))) : null;
+  return h('div', null,
+    h('div', { class: 'tw' }, h('table', { class: 'dt' }, h('thead', null, head), body, foot)),
+    pager(page, pages, o.rows.length, o.onPage));
+}
+function pager(page, pages, count, onPage) {
+  if (pages <= 1) return h('div', { class: 'pager muted' }, t('rows', fmt(count)));
+  return h('div', { class: 'pager' },
+    button('«', () => onPage(0), 'small', { disabled: page === 0, 'aria-label': t('first') }),
+    button('‹', () => onPage(page - 1), 'small', { disabled: page === 0, 'aria-label': t('prev') }),
+    h('span', { class: 'muted' }, t('pageOf', fmt(page + 1), fmt(pages), fmt(count))),
+    button('›', () => onPage(page + 1), 'small', { disabled: page >= pages - 1, 'aria-label': t('next') }),
+    button('»', () => onPage(pages - 1), 'small', { disabled: page >= pages - 1, 'aria-label': t('last') }));
+}
+function sortRows(rows, key, dir) {
+  if (!key) return rows;
+  return rows.slice().sort((a, b) => {
+    const x = a[key], y = b[key];
+    return (typeof x === 'string' ? x.localeCompare(y, 'ar') : x - y) * dir;
+  });
+}
+function barChart(values, labels, title) {
+  const W = 1000, H = 160, n = values.length, max = Math.max(1, Math.max.apply(null, values)), rtl = document.documentElement.dir === 'rtl';
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'chart'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', title);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const el = (name, at, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; };
+  const bw = W / Math.max(n, 1);
+  append(svg, [el('line', { x1: 0, x2: W, y1: H - 0.5, y2: H - 0.5 }), el('line', { x1: 0, x2: W, y1: 0.5, y2: 0.5, 'stroke-dasharray': '3 4' }), el('line', { x1: 0, x2: W, y1: H / 2, y2: H / 2, 'stroke-dasharray': '3 4' })]);
+  values.forEach((v, i) => {
+    const bh = (H - 1) * v / max, r = el('rect', { x: (rtl ? W - (i + 1) * bw : i * bw) + bw * 0.12, y: H - bh, width: Math.max(0.5, bw * 0.76), height: bh });
+    append(r, [el('title', {}, labels[i] + ': ' + fmt(v))]); append(svg, [r]);
+  });
+  return h('figure', { class: 'chartbox' },
+    h('div', { class: 'chart-top muted' }, h('span', null, t('chartMax') + ' ', num(max))),
+    svg,
+    h('div', { class: 'chart-foot muted' }, h('span', null, n ? labels[0] : ''), h('span', null, n > 1 ? labels[n - 1] : '')));
+}
+function dialog(title, body, actions) {
+  const root = $('#modal-root'), close = () => { clear(root); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const box = h('div', { class: 'dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+    h('header', null, h('h2', null, title), button('×', close, 'small', { 'aria-label': t('close') })), body,
+    h('footer', null, (actions || []).map(a => button(a[0], () => { if (a[1]() !== false) close(); }, a[2] || '')), button(t('close'), close)));
+  append(clear(root), [h('div', { class: 'veil', onclick: e => { if (e.target === e.currentTarget) close(); } }, box)]);
+  document.addEventListener('keydown', onKey);
+  const f = box.querySelector('input, select, button'); if (f) f.focus();
+  return close;
+}
+
+/* ---- shell: header, tabs, scope bar, totals ribbon, option dialogs ---- */
+const TABS = ['overview', 'table', 'words', 'search', 'roots', 'tools', 'about'];
+const VIEWS = ['uth', 'bare', 'rasm', 'skel', 'emla'];
+const MUQATTAAT = [2, 3, 7, 10, 11, 12, 13, 14, 15, 19, 20, 26, 27, 28, 29, 30, 31, 32, 36, 38, 40, 41, 42, 43, 44, 45, 46, 50, 68];
+
+function renderShell() {
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('appTitle');
+  const ctl = clear($('#ctl'));
+  append(ctl, [
+    select('sel-riwaya', META.riwayat.map(r => [r.id, S.lang === 'ar' ? r.ar : r.en]), S.riwaya, changeRiwaya, t('riwaya')),
+    select('sel-view', VIEWS.filter(v => v !== 'emla' || M.emla).map(v => [v, t('view_' + v)]), S.view, changeView, t('script')),
+    button(t('countingOptions'), openCounting),
+    button(S.lang === 'ar' ? 'English' : 'العربية', () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; store.set('lang', S.lang); renderAll(); }),
+    DESKTOP ? button(t(DESKTOP.mode === 'open' ? 'openApp' : 'install'), () => {
+      const call = DESKTOP.mode === 'open' ? DESKTOP.api.install.open : DESKTOP.api.install.request;
+      Promise.resolve().then(() => call.call(DESKTOP.api.install)).then(r => { if (r === 'failed' || r === 'unavailable') toast(t('installFailed')); }, () => toast(t('installFailed')));
+    }) : null]);
+  $('#tagline').textContent = t('tagline');
+  const tabs = clear($('#tabs'));
+  TABS.forEach(id => append(tabs, [h('button', { class: 'tab', role: 'tab', id: 'tab-' + id, 'aria-selected': S.tab === id ? 'true' : 'false', onclick: () => go(id) }, t('tab_' + id))]));
+  document.documentElement.style.setProperty('--top-h', $('.top').offsetHeight + 'px');
+}
+function renderScope() {
+  const st = scopeStats(), bar = clear($('#scope'));
+  append(bar, [
+    h('span', { class: 'scope-label' }, t('scope')),
+    h('span', { class: 'chip' + (isWholeScope() ? '' : ' on') }, isWholeScope() ? t('wholeQuran') : (S.scopeLabel || t('customScope')), ' · ', num(st.ayahs), ' ', t('ayahsUnit')),
+    button(t('chooseScope'), openScope, 'small'),
+    isWholeScope() ? null : button(t('resetScope'), () => { setScope(allAyahs()); renderAll(); }, 'small')]);
+  const info = clear($('#info'));
+  const item = (label, v) => h('span', null, label + ' ', h('b', null, fmt(v)));
+  append(info, [item(t('ayahs'), st.ayahs), item(t('words'), st.words), item(t('letters'), st.letters), item(t('harakat'), st.har), item(t('dots'), st.dots),
+    S.target ? item(t('targetLetters') + ' (' + S.target + ')', targetSlots().reduce((a, k) => a + st.row[k], 0)) : null]);
+}
+function go(tab) {
+  S.tab = tab;
+  try { if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab); } catch (e) { /* hash is optional */ }
+  renderAll();
+}
+function renderAll() {
+  renderShell(); renderScope();
+  const main = clear($('#main'));
+  try { TAB_RENDER[S.tab](main); }
+  catch (e) { append(main, [h('div', { class: 'panel note' }, t('errGeneric') + ' ' + e.message)]); console.error(e); }
+}
+async function changeRiwaya(id) {
+  S.riwaya = id; store.set('riwaya', id);
+  M = await getMushaf(id);
+  if (S.view === 'emla' && !M.emla) S.view = 'uth';
+  if (id === 'hafs' && S.vopts.splitWaw) await needMorph();
+  setScope(allAyahs()); S.search.res = null; S.roots.sel = null; S.roots.gram = null;
+  applyFont(); renderAll();
+}
+function changeView(v) {
+  S.view = v; store.set('view', v);
+  if ((v === 'rasm' || v === 'skel') && S.lopts.mode !== '28') { S.lopts.mode = '28'; store.set('lopts', S.lopts); toast(t('switched28')); }
+  S.search.res = null; renderAll();
+}
+function applyFont() {
+  document.documentElement.style.setProperty('--quran', '"QS ' + S.riwaya + '", "Amiri Quran", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif');
+}
+
+/* ---- scope dialog ---- */
+function openScope() {
+  const picked = new Set(), inScope = new Uint8Array(M.n); S.scope.forEach(a => { picked.add(M.surahOf[a]); inScope[a] = 1; });
+  const whole = s => { for (let a = M.surahStart[s - 1]; a < M.surahStart[s]; a++) if (!inScope[a]) return false; return true; };
+  const sel = new Set(isWholeScope() ? [] : Array.from(picked).filter(whole));
+  const grid = h('div', { class: 'sgrid' });
+  const paint = () => {
+    clear(grid);
+    for (let s = 1; s <= 114; s++) append(grid, [h('label', { for: 'sc-s' + s }, h('input', { type: 'checkbox', id: 'sc-s' + s, checked: sel.has(s), onchange: e => { if (e.target.checked) sel.add(s); else sel.delete(s); } }),
+      h('span', { class: 'num muted' }, fmt(s)), ' ' + surahName(s))]);
+  };
+  const quick = (label, test) => button(label, () => { sel.clear(); for (let s = 1; s <= 114; s++) if (test(s)) sel.add(s); paint(); }, 'small');
+  const parts = [['juz', 30]].concat(M.rubOf ? [['hizb', 60], ['rub', 240]] : [], [['page', M.pageOf[M.n - 1]]]);
+  const st = { part: 'juz', from: 1, to: 1, s1: 1, a1: 1, s2: 1, a2: M.counts[0] };
+  const partRow = h('div', { class: 'row' });
+  const paintPart = () => {
+    append(clear(partRow), [
+      select('sc-part', parts.map(p => [p[0], t('unit_' + p[0])]), st.part, v => { st.part = v; st.from = st.to = 1; paintPart(); }, t('division')),
+      input('sc-from', st.from, { type: 'number', min: 1, style: 'width:90px', oninput: e => { st.from = +e.target.value; } }, t('from')),
+      input('sc-to', st.to, { type: 'number', min: 1, style: 'width:90px', oninput: e => { st.to = +e.target.value; } }, t('to')),
+      button(t('apply'), () => {
+        const of = st.part === 'juz' ? a => M.juzOf[a] : st.part === 'page' ? a => M.pageOf[a] : st.part === 'rub' ? a => M.rubOf[a] : a => Math.ceil(M.rubOf[a] / 4);
+        const lo = Math.min(st.from, st.to), hi = Math.max(st.from, st.to), list = allAyahs().filter(a => of(a) >= lo && of(a) <= hi);
+        if (!list.length) { toast(t('emptyScope')); return; }
+        setScope(list, t('unit_' + st.part) + ' ' + fmt(lo) + (hi > lo ? '–' + fmt(hi) : '')); closeDlg(); renderAll();
+      }, 'primary')]);
+  };
+  const surahOpts = () => META.surahs.map((m, i) => [i + 1, (i + 1) + ' ' + surahName(i + 1)]);
+  const rangeRow = h('div', { class: 'row' },
+    select('sc-s1', surahOpts(), st.s1, v => { st.s1 = +v; }, t('fromSurah')),
+    input('sc-a1', st.a1, { type: 'number', min: 1, style: 'width:80px', oninput: e => { st.a1 = +e.target.value; } }, t('ayah')),
+    select('sc-s2', surahOpts(), st.s2, v => { st.s2 = +v; }, t('toSurah')),
+    input('sc-a2', st.a2, { type: 'number', min: 1, style: 'width:80px', oninput: e => { st.a2 = +e.target.value; } }, t('ayah')),
+    button(t('apply'), () => {
+      const a = M.index(st.s1, Math.max(1, st.a1)), b = M.index(st.s2, Math.min(st.a2 || 1, M.counts[st.s2 - 1]));
+      if (a < 0 || b < 0) { toast(t('badRange')); return; }
+      const lo = Math.min(a, b), hi = Math.max(a, b), list = [];
+      for (let i = lo; i <= hi; i++) list.push(i);
+      setScope(list, ref(lo) + ' – ' + ref(hi)); closeDlg(); renderAll();
+    }, 'primary'));
+  paint(); paintPart();
+  const body = h('div', { style: 'display:grid;gap:14px' },
+    h('h3', null, t('bySurah')),
+    h('div', { class: 'row' }, quick(t('all'), () => true), quick(t('none'), () => false), quick(t('meccan'), s => META.surahs[s - 1].meccan), quick(t('medinan'), s => !META.surahs[s - 1].meccan),
+      quick(t('muqattaat'), s => MUQATTAAT.indexOf(s) >= 0), quick(t('oddNo'), s => s % 2 === 1), quick(t('evenNo'), s => s % 2 === 0), quick(t('primeNo'), s => QS.isPrime(s)),
+      button(t('invert'), () => { for (let s = 1; s <= 114; s++) { if (sel.has(s)) sel.delete(s); else sel.add(s); } paint(); }, 'small')),
+    grid,
+    h('h3', null, t('byDivision')), partRow, h('h3', null, t('byRange')), rangeRow);
+  const closeDlg = dialog(t('chooseScope'), body, [[t('useSurahs'), () => {
+    if (!sel.size) { toast(t('emptyScope')); return false; }
+    const list = allAyahs().filter(a => sel.has(M.surahOf[a])), ids = Array.from(sel).sort((a, b) => a - b);
+    setScope(list, sel.size === 114 ? null : ids.length <= 3 ? ids.map(surahName).join('، ') : t('nSurahs', fmt(ids.length))); renderAll();
+  }, 'primary']]);
+}
+
+/* ---- counting options dialog ---- */
+function openCounting() {
+  const o = Object.assign({}, S.lopts), v = Object.assign({}, S.vopts); let digits = S.digits;
+  const body = h('div', { style: 'display:grid;gap:14px' });
+  const radio = (name, val, label, cur, set) => h('label', { for: name + '-' + val }, h('input', { type: 'radio', name: name, id: name + '-' + val, checked: cur === val, onchange: () => { set(val); paint(); } }), label);
+  const paint = () => {
+    append(clear(body), [
+      h('div', null, h('h3', null, t('alphabet')), h('div', { class: 'checks' },
+        radio('lo-mode', '28', t('mode28'), o.mode, x => { o.mode = x; }), radio('lo-mode', '29', t('mode29'), o.mode, x => { o.mode = x; }), radio('lo-mode', 'detail', t('modeDetail'), o.mode, x => { o.mode = x; })),
+        h('p', { class: 'muted' }, t('modeHelp_' + o.mode))),
+      o.mode !== 'detail' ? h('div', null, h('h3', null, t('folding')), h('div', { class: 'checks' },
+        radio('lo-ta', 'ه', t('taAsHa'), o.ta, x => { o.ta = x; }), radio('lo-ta', 'ت', t('taAsTa'), o.ta, x => { o.ta = x; })),
+        h('div', { class: 'checks' }, radio('lo-maq', 'ي', t('maqAsYa'), o.maqsura, x => { o.maqsura = x; }), radio('lo-maq', 'ا', t('maqAsAlif'), o.maqsura, x => { o.maqsura = x; })),
+        o.mode === '29' ? h('div', { class: 'checks' }, check('lo-hz', t('hamzaForms'), o.hamzaAs === 'hamza', x => { o.hamzaAs = x ? 'hamza' : 'seat'; })) : null) : null,
+      h('div', null, h('h3', null, t('specialSigns')), h('div', { class: 'checks' },
+        check('lo-fh', t('floatHamza'), o.floatHamza, x => { o.floatHamza = x; }, o.mode === '28'),
+        check('lo-nb', t('nabra'), o.nabra, x => { o.nabra = x; }),
+        o.mode === 'detail' ? check('lo-ws', t('waslaSep'), o.wasla === 'sep', x => { o.wasla = x ? 'sep' : 'alif'; }) : null)),
+      h('div', null, h('h3', null, t('wordSystem')), h('div', { class: 'checks' },
+        check('lo-bs', t('addBasmala'), v.basmala && !!M.basmala, x => { v.basmala = x; }, !M.basmala),
+        check('lo-sw', t('splitWaw'), v.splitWaw && S.riwaya === 'hafs', x => { v.splitWaw = x; }, S.riwaya !== 'hafs')),
+        h('p', { class: 'muted' }, M.basmala ? t('wordSystemHelp') : t('noBasmalaHelp'))),
+      h('div', null, h('h3', null, t('digits')), h('div', { class: 'checks' },
+        radio('lo-dg', 'latn', '0123456789', digits, x => { digits = x; }), radio('lo-dg', 'arab', '٠١٢٣٤٥٦٧٨٩', digits, x => { digits = x; })))]);
+  };
+  paint();
+  dialog(t('countingOptions'), body, [[t('restoreDefaults'), () => { Object.assign(o, DEFAULT_LOPTS); v.basmala = false; v.splitWaw = false; paint(); return false; }], [t('apply'), () => {
+    S.lopts = o; S.vopts = v; S.digits = digits; store.set('lopts', o); store.set('vopts', v); store.set('digits', digits);
+    (v.splitWaw && S.riwaya === 'hafs' ? needMorph() : Promise.resolve()).then(renderAll, e => { toast(e.message); });
+  }, 'primary']]);
+}
+
+/* ---- overview tab ---- */
+const HARAKA_KEYS = ['fatha', 'damma', 'kasra', 'sukun', 'shadda', 'fathatan', 'dammatan', 'kasratan', 'dagger'];
+function uniqueWordCount() {
+  return memo('uniq' + (S.words.ignoreWaqf ? 'w' : ''), () => QS.summarizeWords(ctx().disp, S.scope, S.words.ignoreWaqf ? QS.wordKey : null).size);
+}
+function letterTiles(st, total, onPick) {
+  const c = ctx(); let items = c.mat.slots.map((code, k) => ({ ch: String.fromCharCode(code), n: st.row[k], k: k })).filter(x => x.n > 0);
+  const sort = S.letters.sort;
+  if (sort === 'desc') items.sort((a, b) => b.n - a.n);
+  else if (sort === 'asc') items.sort((a, b) => a.n - b.n);
+  else if (sort === 'abjad') items.sort((a, b) => abjadRank(a.ch) - abjadRank(b.ch));
+  const max = Math.max.apply(null, items.map(x => x.n).concat([1])), on = QS.letterSet(S.target || '', c.lm);
+  return h('div', { class: 'letters' }, items.map(x => h('button', {
+    type: 'button', class: 'lt', style: '--p:' + (x.n / max).toFixed(4), 'aria-pressed': on[x.ch.charCodeAt(0) - 0x600] ? 'true' : 'false',
+    title: t('pickLetter'), onclick: onPick ? () => onPick(x.ch) : null
+  }, h('span', { class: 'g' }, x.ch), h('span', { class: 'n num' }, fmt(x.n)), h('span', { class: 'p' }, pct(x.n, total)))));
+}
+function abjadRank(ch) {
+  const f = QS.mappedLetters(ch, QS.letterMapper({ mode: '28' })) || ch, i = QS.ABJAD_ORDER.indexOf(f);
+  return (i < 0 ? 99 : i) * 100 + ch.charCodeAt(0) % 100;
+}
+function harakatTiles(st) {
+  const withDagger = st.hv[8] > 0, total = st.har, max = Math.max.apply(null, Array.from(st.hv).concat([1]));
+  return h('div', { class: 'letters' }, HARAKA_KEYS.map((key, k) => (k === 8 && !withDagger) ? null : h('div', { class: 'lt', style: '--p:' + (st.hv[k] / max).toFixed(4) + ';cursor:default' },
+    h('span', { class: 'g mark' }, 'ـ' + QS.HARAKAT_GLYPH[k]), h('span', { class: 'nm' }, t('h_' + key)),
+    h('span', { class: 'n num' }, fmt(st.hv[k])), h('span', { class: 'p' }, k < 8 ? pct(st.hv[k], total) : t('notInTotal')))));
+}
+function toggleTarget(ch) {
+  const c = ctx(), f = QS.mappedLetters(ch, c.lm) || ch, cur = QS.mappedLetters(S.target || '', c.lm);
+  S.target = cur.indexOf(f) >= 0 ? cur.split(f).join('') : cur + f;
+  renderAll();
+}
+function chartData(metric) {
+  const c = ctx(), groups = QS.groupScope(M, S.scope, 'surah'), slots = targetSlots();
+  const values = groups.map(g => {
+    if (metric === 'ayahs') return g.ayahs.length;
+    let v = 0;
+    for (let i = 0; i < g.ayahs.length; i++) {
+      const a = g.ayahs[i];
+      if (metric === 'words') v += c.words[a];
+      else if (metric === 'letters') v += c.mat.totals[a];
+      else if (metric === 'harakat') { for (let k = 0; k < 8; k++) v += c.har[a * 9 + k]; }
+      else if (metric === 'target') { for (let k = 0; k < slots.length; k++) v += c.mat.data[a * c.mat.w + slots[k]]; }
+    }
+    return v;
+  });
+  return { values: values, labels: groups.map(g => fmt(g.key) + ' ' + surahName(g.key)) };
+}
+function renderOverview(main) {
+  const st = scopeStats(), surahs = QS.groupScope(M, S.scope, 'surah').length;
+  const fig = (v, label) => h('div', { class: 'fig' }, h('b', null, fmt(v)), h('span', null, label));
+  append(main, [h('div', { class: 'figures' },
+    fig(surahs, t('surahs')), fig(st.ayahs, t('ayahs')), fig(st.words, t('words')), fig(uniqueWordCount(), t('uniqueWords')),
+    fig(st.letters, t('letters')), fig(st.uniq, t('letterForms')), fig(st.har, t('harakat')), fig(st.dots, t('dots')), fig(st.dotted, t('dottedLetters')))]);
+
+  const kind = S.letters.kind;
+  append(main, [h('section', { class: 'panel' },
+    h('header', null, h('h2', null, kind === 'letters' ? t('letterBox') : t('harakatBox')),
+      button(t('letters'), () => { S.letters.kind = 'letters'; renderAll(); }, 'small', { 'aria-pressed': kind === 'letters' ? 'true' : 'false' }),
+      button(t('harakat'), () => { S.letters.kind = 'harakat'; renderAll(); }, 'small', { 'aria-pressed': kind === 'harakat' ? 'true' : 'false' }),
+      kind === 'letters' ? select('lt-sort', [['alpha', t('sortAlpha')], ['abjad', t('sortAbjad')], ['desc', t('sortDesc')], ['asc', t('sortAsc')]], S.letters.sort, v => { S.letters.sort = v; renderAll(); }) : null,
+      button(t('copyTable'), () => {
+        if (kind === 'letters') copyText(toTSV([t('letter'), t('count'), '%'], ctx().mat.slots.map((code, k) => [String.fromCharCode(code), st.row[k], pct(st.row[k], st.letters)])));
+        else copyText(toTSV([t('mark'), t('count')], HARAKA_KEYS.map((key, k) => [t('h_' + key), st.hv[k]])));
+      }, 'small')),
+    kind === 'letters' ? letterTiles(st, st.letters, toggleTarget) : harakatTiles(st),
+    h('p', { class: 'muted', style: 'margin:10px 0 0' }, kind === 'letters' ? t('letterBoxHelp', t('mode' + (S.lopts.mode === 'detail' ? 'Detail' : S.lopts.mode))) : t('harakatHelp')))]);
+
+  const metrics = [['letters', t('letters')], ['words', t('words')], ['ayahs', t('ayahs')], ['harakat', t('harakat')]].concat(S.target ? [['target', t('targetLetters') + ' (' + S.target + ')']] : []);
+  if (!metrics.some(m => m[0] === S.chart)) S.chart = 'letters';
+  const cd = chartData(S.chart);
+  append(main, [h('section', { class: 'panel' },
+    h('header', null, h('h2', null, t('bySurahChart')), select('ch-metric', metrics, S.chart, v => { S.chart = v; renderAll(); })),
+    barChart(cd.values, cd.labels, t('bySurahChart')))]);
+}
+
+/* ---- table tab ---- */
+const UNITS = ['surah', 'ayah', 'juz', 'hizb', 'rub', 'page'];
+const CRIT_PROPS = ['words', 'letters', 'uniq', 'har', 'dots', 'dotted', 'target', 'code', 'rep', 'n', 'surah', 'ayah', 'idx', 'order'];
+const CRIT_OPS = ['eq', 'ne', 'gt', 'ge', 'lt', 'le', 'between', 'div', 'ndiv', 'prime', 'odd', 'even'];
+function tableRows() {
+  const by = S.table.by;
+  return memo(['rows', by, S.target, S.code, S.lang, S.code === 'custom' ? JSON.stringify(S.customCode) : ''].join('|'), () => {
+    const groups = QS.groupScope(M, S.scope, by), slots = targetSlots(), vals = slotValues(), disp = ctx().disp, reps = new Map();
+    if (by === 'ayah') S.scope.forEach(a => reps.set(disp[a], (reps.get(disp[a]) || 0) + 1));
+    return groups.map((g, i) => {
+      const st = unitStats(g.ayahs), a0 = g.ayahs[0]; let target = 0, code = 0, k;
+      for (k = 0; k < slots.length; k++) target += st.row[slots[k]];
+      for (k = 0; k < st.row.length; k++) code += st.row[k] * vals[k];
+      const s = M.surahOf[a0];
+      return {
+        i: i + 1, key: g.key, ayahs: g.ayahs, n: g.ayahs.length, words: st.words, letters: st.letters, uniq: st.uniq, har: st.har, dots: st.dots, dotted: st.dotted,
+        target: target, code: code, surah: s, ayah: M.ayahNo[a0], idx: a0 + 1, juz: M.juzOf[a0], page: M.pageOf[a0], order: META.surahs[s - 1].order,
+        type: META.surahs[s - 1].meccan ? t('meccan') : t('medinan'), rep: by === 'ayah' ? reps.get(disp[a0]) : 1,
+        label: by === 'ayah' || by === 'surah' ? surahName(s) : t('unit_' + by) + ' ' + fmt(g.key)
+      };
+    });
+  });
+}
+function filteredRows() {
+  let rows = tableRows(); const c = S.table.crit;
+  if (c) rows = rows.filter(r => QS.testNumber(r[c.prop], c.op, c.a, c.b));
+  return sortRows(rows, S.table.sort, S.table.dir);
+}
+function tableCols() {
+  const by = S.table.by, numc = (key, label, sum) => ({ key: key, label: label, num: true, sum: sum !== false });
+  const cols = [numc('i', '#', false)];
+  if (by === 'ayah') cols.push({ key: 'label', label: t('surah') }, numc('ayah', t('ayahNo'), false), { key: 'text', label: t('text'), q: true, sort: false, render: r => ctx().disp[r.ayahs[0]] });
+  else if (by === 'surah') cols.push(numc('key', t('no'), false), { key: 'label', label: t('surah') }, numc('order', t('revelationOrder'), false), { key: 'type', label: t('type') }, numc('n', t('ayahs')));
+  else cols.push({ key: 'label', label: t('unit_' + by), sort: false }, numc('n', t('ayahs')));
+  cols.push(numc('words', t('words')), numc('letters', t('letters')), numc('uniq', t('letterForms'), false), numc('har', t('harakat')), numc('dots', t('dots')));
+  if (S.target) cols.push(numc('target', S.target));
+  cols.push(numc('code', t('codeValue')));
+  if (by === 'ayah') cols.push(numc('rep', t('prop_rep'), false), numc('juz', t('unit_juz'), false), numc('page', t('unit_page'), false));
+  return cols;
+}
+function codeOptions() {
+  return Object.keys(QS.CODES).map(k => [k, S.lang === 'ar' ? QS.CODES[k].ar : QS.CODES[k].en]).concat(S.customCode ? [['custom', t('customCode')]] : []);
+}
+function renderTable(main) {
+  const rows = filteredRows(), cols = tableCols(), crit = S.table.crit || { prop: 'words', op: 'eq', a: '', b: '' };
+  const units = UNITS.filter(u => (u !== 'hizb' && u !== 'rub') || M.rubOf);
+  const needs2 = op => op === 'between', needs0 = op => op === 'prime' || op === 'odd' || op === 'even';
+  const critRow = h('div', { class: 'row' });
+  const paintCrit = () => {
+    append(clear(critRow), [
+      select('cr-prop', CRIT_PROPS.filter(p => (p !== 'target' || S.target) && (p !== 'rep' || S.table.by === 'ayah')).map(p => [p, t('prop_' + p)]), crit.prop, v => { crit.prop = v; }, t('criterion')),
+      select('cr-op', CRIT_OPS.map(o => [o, t('op_' + o)]), crit.op, v => { crit.op = v; paintCrit(); }, t('condition')),
+      needs0(crit.op) ? null : input('cr-a', crit.a, { type: 'number', style: 'width:110px', oninput: e => { crit.a = e.target.value; } }, t('value')),
+      needs2(crit.op) ? input('cr-b', crit.b, { type: 'number', style: 'width:110px', oninput: e => { crit.b = e.target.value; } }, t('to')) : null,
+      button(t('applyFilter'), () => {
+        if (!needs0(crit.op) && crit.a === '') { toast(t('enterValue')); return; }
+        S.table.crit = { prop: crit.prop, op: crit.op, a: +crit.a, b: +crit.b }; S.table.page = 0; renderAll();
+      }, 'primary'),
+      S.table.crit ? button(t('clearFilter'), () => { S.table.crit = null; S.table.page = 0; renderAll(); }) : null]);
+  };
+  paintCrit();
+  const data = () => ({
+    headers: cols.map(c => c.label),
+    rows: rows.map(r => cols.map(c => c.key === 'text' ? ctx().disp[r.ayahs[0]] : r[c.key]))
+  });
+  append(main, [h('section', { class: 'panel' },
+    h('header', null, h('h2', null, t('tableTitle')), exportButtons(data, 'quran-' + S.table.by)),
+    h('div', { class: 'row', style: 'margin-bottom:12px' },
+      select('tb-by', units.map(u => [u, t('units_' + u)]), S.table.by, v => { S.table.by = v; S.table.page = 0; S.table.sort = null; S.table.crit = null; renderAll(); }, t('groupBy')),
+      input('tb-target', S.target, { class: 'inp q-inp', style: 'width:150px', placeholder: 'ق ن', onchange: e => { S.target = QS.stripMarks(e.target.value).replace(/ /g, ''); renderAll(); } }, t('targetLetters')),
+      select('tb-code', codeOptions(), S.code, v => { S.code = v; store.set('code', v); renderAll(); }, t('codeUsed'))),
+    critRow,
+    S.table.crit ? h('p', { class: 'row', style: 'margin:12px 0 0' },
+      h('span', { class: 'chip on' }, t('matchingRows', fmt(rows.length), fmt(tableRows().length))),
+      button(t('makeScope'), () => {
+        const list = []; rows.forEach(r => r.ayahs.forEach(a => list.push(a)));
+        if (!list.length) { toast(t('emptyScope')); return; }
+        const c = S.table.crit; S.table.crit = null;
+        setScope(list, t('prop_' + c.prop) + ' ' + t('op_' + c.op) + (needs0(c.op) ? '' : ' ' + fmt(c.a) + (needs2(c.op) ? '–' + fmt(c.b) : ''))); renderAll();
+      }, 'small')) : null,
+    h('div', { style: 'margin-top:12px' }, dataTable({
+      cols: cols, rows: rows, total: true, sortKey: S.table.sort, dir: S.table.dir, page: S.table.page, per: S.table.by === 'ayah' ? 50 : 120,
+      onSort: key => { if (S.table.sort === key) { if (S.table.dir === 1) S.table.dir = -1; else { S.table.sort = null; S.table.dir = 1; } } else { S.table.sort = key; S.table.dir = 1; } S.table.page = 0; renderAll(); },
+      onPage: p => { S.table.page = p; renderAll(); window.scrollTo(0, 0); },
+      onRow: openUnit
+    })))]);
+}
+function openUnit(r) {
+  const c = ctx(), st = unitStats(r.ayahs), shown = r.ayahs.slice(0, 40);
+  const title = S.table.by === 'ayah' ? ref(r.ayahs[0]) : r.label;
+  const a0 = r.ayahs[0], kv = h('dl', { class: 'kv' });
+  const add = (k, v) => append(kv, [h('dt', null, k), h('dd', null, v)]);
+  add(t('ayahs'), num(st.ayahs)); add(t('words'), num(st.words)); add(t('letters'), num(st.letters)); add(t('letterForms'), num(st.uniq));
+  add(t('harakat'), num(st.har)); add(t('dots'), h('span', null, num(st.dots), ' · ', t('dottedLetters'), ' ', num(st.dotted)));
+  add(t('codeValue'), num(r.code));
+  add(t('location'), [t('unit_juz') + ' ' + fmt(M.juzOf[a0]), M.rubOf ? t('unit_hizb') + ' ' + fmt(Math.ceil(M.rubOf[a0] / 4)) : null, t('unit_page') + ' ' + fmt(M.pageOf[a0]), r.type].filter(Boolean).join(' · '));
+  add(t('factorization'), factorText(st.letters) + ' · ' + t('words') + ' ' + factorText(st.words));
+  dialog(title, h('div', { style: 'display:grid;gap:14px' }, kv, letterTiles(st, st.letters, null),
+    h('div', null, shown.map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: qclass() }, c.disp[a]))),
+      r.ayahs.length > shown.length ? h('p', { class: 'muted' }, t('moreAyahs', fmt(r.ayahs.length - shown.length))) : null)),
+    [[t('useAsScope'), () => { setScope(r.ayahs, title); renderAll(); }], [t('copyText'), () => { copyText(r.ayahs.map(a => c.disp[a]).join('\n')); return false; }]]);
+}
+function factorText(n) {
+  const f = QS.factorize(n);
+  if (!f.length) return fmt(n);
+  if (f.length === 1 && f[0][1] === 1) return n + ' (' + t('prime') + ')';
+  return (S.digits === 'arab' ? fmt(n) : n) + ' = ' + f.map(pe => pe[0] + (pe[1] > 1 ? '^' + pe[1] : '')).join(' × ');
+}
+
+/* ---- words tab ---- */
+function wordLetters(w) { const c = ctx(); return S.view === 'skel' ? w.length : QS.countLetters(w, c.lm); }
+function wordRows() {
+  const W = S.words;
+  return memo(['words', W.mode, W.ignoreWaqf, S.code].join('|'), () => {
+    const c = ctx(), table = codeTable(), rows = [];
+    if (W.mode === 'summary') {
+      QS.summarizeWords(c.disp, S.scope, W.ignoreWaqf ? QS.wordKey : null).forEach((e, w) => {
+        rows.push({ i: rows.length + 1, w: w, n: e.n, a: e.first[0], k: e.first[1], letters: wordLetters(w), code: QS.codeValue(w, c.lm, table) });
+      });
+    } else {
+      for (let x = 0; x < S.scope.length; x++) {
+        const a = S.scope[x], ws = c.disp[a].split(' ');
+        for (let k = 0; k < ws.length; k++) if (ws[k]) rows.push({ i: rows.length + 1, w: ws[k], a: a, k: k, surah: M.surahOf[a], ayah: M.ayahNo[a], wno: k + 1 });
+      }
+    }
+    return rows;
+  });
+}
+function renderWords(main) {
+  const W = S.words, all = wordRows(); let rows = all;
+  if (W.filter.trim()) {
+    const re = QS.compileTerm(W.filter, { boundary: W.pos, sukun: M.sukun, dagger: true, unifyAlif: true });
+    if (re) rows = rows.filter(r => { re.lastIndex = 0; return re.test(r.w); });
+  }
+  if (W.mode === 'summary' && W.min > 1) rows = rows.filter(r => r.n >= W.min);
+  if (W.sort === 'freq') rows = rows.slice().sort((a, b) => (b.n || 0) - (a.n || 0));
+  else if (W.sort === 'alpha') rows = rows.slice().sort((a, b) => QS.stripMarks(a.w).localeCompare(QS.stripMarks(b.w), 'ar'));
+  else if (W.sort === 'letters') rows = rows.slice().sort((a, b) => wordLetters(b.w) - wordLetters(a.w));
+  const total = scopeStats().words;
+  const cols = W.mode === 'summary' ? [
+    { key: 'i', label: '#', num: true, sort: false }, { key: 'w', label: t('word'), q: true, sort: false },
+    { key: 'n', label: t('frequency'), num: true, sort: false }, { key: 'p', label: '%', num: true, sort: false, render: r => pct(r.n, total) },
+    { key: 'letters', label: t('letters'), num: true, sort: false }, { key: 'code', label: t('codeValue'), num: true, sort: false },
+    { key: 'first', label: t('firstOccurrence'), sort: false, render: r => ref(r.a) }
+  ] : [
+    { key: 'i', label: '#', num: true, sort: false }, { key: 'w', label: t('word'), q: true, sort: false },
+    { key: 'surah', label: t('surah'), sort: false, render: r => surahName(r.surah) }, { key: 'ayah', label: t('ayahNo'), num: true, sort: false },
+    { key: 'wno', label: t('wordNo'), num: true, sort: false }, { key: 'letters', label: t('letters'), num: true, sort: false, render: r => fmt(wordLetters(r.w)) }
+  ];
+  const data = () => W.mode === 'summary'
+    ? { headers: ['#', t('word'), t('frequency'), t('letters'), t('codeValue'), t('firstOccurrence')], rows: rows.map(r => [r.i, r.w, r.n, r.letters, r.code, ref(r.a)]) }
+    : { headers: ['#', t('word'), t('surah'), t('ayahNo'), t('wordNo'), t('letters')], rows: rows.map(r => [r.i, r.w, surahName(r.surah), r.ayah, r.wno, wordLetters(r.w)]) };
+  const sorts = [['order', t('sortOrder')], ['alpha', t('sortAlpha')], ['letters', t('sortLetters')]].concat(W.mode === 'summary' ? [['freq', t('sortFreq')]] : []);
+  if (!sorts.some(s => s[0] === W.sort)) W.sort = 'order';
+  const rerender = () => { W.page = 0; renderAll(); };
+  append(main, [h('section', { class: 'panel' },
+    h('header', null, h('h2', null, t('wordsTitle')), exportButtons(data, 'quran-words')),
+    h('div', { class: 'row', style: 'margin-bottom:12px' },
+      select('wd-mode', [['summary', t('wordsSummary')], ['detail', t('wordsDetail')]], W.mode, v => { W.mode = v; rerender(); }, t('listing')),
+      input('wd-filter', W.filter, { class: 'inp q-inp', style: 'width:170px', placeholder: 'رحم', onchange: e => { W.filter = e.target.value; rerender(); } }, t('filterWords')),
+      select('wd-pos', [['any', t('posAny')], ['start', t('posStart')], ['end', t('posEnd')], ['word', t('posWhole')]], W.pos, v => { W.pos = v; rerender(); }, t('position')),
+      W.mode === 'summary' ? input('wd-min', W.min, { type: 'number', min: 1, style: 'width:90px', onchange: e => { W.min = Math.max(1, +e.target.value || 1); rerender(); } }, t('minFrequency')) : null,
+      select('wd-sort', sorts, W.sort, v => { W.sort = v; rerender(); }, t('sorting')),
+      h('div', { class: 'checks' }, check('wd-waqf', t('ignoreWaqf'), W.ignoreWaqf, v => { W.ignoreWaqf = v; rerender(); }, S.view !== 'uth' || W.mode !== 'summary'))),
+    h('p', { class: 'row muted', style: 'margin:0 0 12px' },
+      h('span', { class: 'chip' }, t('wordsCount', fmt(total))), W.mode === 'summary' ? h('span', { class: 'chip' }, t('uniqueCount', fmt(all.length))) : null,
+      rows.length !== all.length ? h('span', { class: 'chip on' }, t('matchingRows', fmt(rows.length), fmt(all.length))) : null, t('wordsHelp')),
+    dataTable({ cols: cols, rows: rows, page: W.page, per: 100, onPage: p => { W.page = p; renderAll(); window.scrollTo(0, 0); },
+      onRow: r => { S.search.q = S.view === 'skel' ? '' : QS.stripMarks(QS.wordKey(r.w)); S.search.boundary = 'word'; S.search.res = null; S.tab = 'search'; if (S.search.q) runSearch(); go('search'); } }))]);
+}
+
+/* ---- search tab ---- */
+function searchOpts() {
+  const s = S.search;
+  return { boundary: s.boundary, exact: s.exact, allowShadda: s.allowShadda, dagger: s.dagger, ignoreSpaces: s.ignoreSpaces, unifyAlif: s.unifyAlif, unifyHamza: s.unifyHamza,
+    unifyWaw: s.unifyWaw, unifyYa: s.unifyYa, unifyHa: s.unifyHa, sukun: M.sukun };
+}
+function searchKey() { return ctx().key + '#' + S.scopeV + '#' + S.search.inScope + '#' + JSON.stringify(searchOpts()); }
+function runSearch() {
+  const s = S.search, c = ctx();
+  if (S.view === 'skel') { s.res = null; return; }
+  let cq;
+  try { cq = QS.compileQuery(s.q, searchOpts()); } catch (e) { s.res = null; toast(t('badQuery')); return; }
+  if (!cq.alts.length) { s.res = null; if (s.q.trim()) toast(t('badQuery')); return; }
+  const domain = s.inScope ? S.scope : allAyahs(), hits = []; let occ = 0;
+  for (let i = 0; i < domain.length; i++) {
+    const r = QS.runQuery(cq, c.disp[domain[i]]);
+    if (r) { hits.push({ a: domain[i], r: r }); occ += r.length; }
+  }
+  s.res = { q: s.q, hits: hits, occ: occ, key: searchKey(), domain: domain.length }; s.page = 0;
+}
+function insertAtCursor(el, text) {
+  const a = el.selectionStart == null ? el.value.length : el.selectionStart, b = el.selectionEnd == null ? a : el.selectionEnd;
+  el.value = el.value.slice(0, a) + text + el.value.slice(b); el.focus(); el.selectionStart = el.selectionEnd = a + text.length;
+  S.search.q = el.value;
+}
+function renderSearch(main) {
+  const s = S.search;
+  if (s.res && s.res.key !== searchKey() && s.q.trim()) runSearch();
+  const box = input('sr-q', s.q, { class: 'inp q-inp', style: 'flex:1 1 260px;min-width:0', placeholder: t('searchPlaceholder'), 'aria-label': t('searchQuery'),
+    oninput: e => { s.q = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') { runSearch(); renderAll(); } } });
+  const key = (label, text, title) => button(label, () => insertAtCursor(box, text), 'small', { title: title, class: 'btn small' + (title ? '' : ' q') });
+  const opt = (id, k, label) => check(id, label, s[k], v => { s[k] = v; if (s.res) { runSearch(); renderAll(); } });
+  append(main, [h('section', { class: 'panel' },
+    h('header', null, h('h2', null, t('searchTitle'))),
+    S.view === 'skel' ? h('p', { class: 'note' }, t('noSearchSkel')) : null,
+    h('div', { class: 'row' }, box, button(t('searchGo'), () => { runSearch(); renderAll(); }, 'primary')),
+    h('div', { class: 'row', style: 'margin-top:8px' },
+      key('؟', '؟', t('symAny')), key('*', '*', t('symMany')), key('.', ' . ', t('symAnd')), key('،', ' ، ', t('symOr')), key('−', ' -', t('symNot')),
+      ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].map(m => button('ـ' + m, () => insertAtCursor(box, m), 'small', { style: 'font-family:var(--quran);font-size:1.2rem;min-width:38px' }))),
+    h('div', { class: 'row', style: 'margin-top:12px' },
+      select('sr-bound', [['any', t('posAny')], ['word', t('posWhole')], ['start', t('posStart')], ['end', t('posEnd')], ['ayahStart', t('posAyahStart')], ['ayahEnd', t('posAyahEnd')]], s.boundary, v => { s.boundary = v; if (s.res) { runSearch(); renderAll(); } }, t('matchPosition')),
+      h('div', { class: 'checks' },
+        opt('sr-scope', 'inScope', t('optInScope')), opt('sr-exact', 'exact', t('optExact')), opt('sr-shadda', 'allowShadda', t('optShadda')), opt('sr-dagger', 'dagger', t('optDagger')),
+        opt('sr-spaces', 'ignoreSpaces', t('optSpaces')), opt('sr-alif', 'unifyAlif', t('optAlif')), opt('sr-hamza', 'unifyHamza', t('optHamza')), opt('sr-waw', 'unifyWaw', t('optWaw')),
+        opt('sr-ya', 'unifyYa', t('optYa')), opt('sr-ha', 'unifyHa', t('optHa')))),
+    h('p', { class: 'muted', style: 'margin:10px 0 0' }, t('searchHelp')))]);
+  const res = s.res;
+  if (!res) return;
+  const c = ctx(), surahs = new Map(); res.hits.forEach(x => { const k = M.surahOf[x.a]; surahs.set(k, (surahs.get(k) || 0) + x.r.length); });
+  const fig = (v, label) => h('div', { class: 'fig' }, h('b', null, typeof v === 'number' ? fmt(v) : v), h('span', null, label));
+  const per = 50, pages = Math.max(1, Math.ceil(res.hits.length / per)), page = Math.min(s.page, pages - 1);
+  const keys = Array.from(surahs.keys()).sort((a, b) => a - b);
+  const data = () => ({ headers: [t('surah'), t('ayahNo'), t('count'), t('text')], rows: res.hits.map(x => [surahName(M.surahOf[x.a]), M.ayahNo[x.a], x.r.length, c.disp[x.a]]) });
+  append(main, [
+    h('div', { class: 'figures' }, fig(res.occ, t('occurrences')), fig(res.hits.length, t('ayahs')), fig(surahs.size, t('surahs')), fig(pct(res.hits.length, res.domain), t('shareOfAyahs')),
+      fig(factorText(res.occ).replace(/^.*= /, ''), t('factorization'))),
+    res.hits.length ? h('section', { class: 'panel' },
+      h('header', null, h('h3', null, t('occurrencesBySurah'))),
+      barChart(keys.map(k => surahs.get(k)), keys.map(k => fmt(k) + ' ' + surahName(k)), t('occurrencesBySurah'))) : null,
+    h('section', { class: 'panel' },
+      h('header', null, h('h3', null, t('resultsFor', res.q)), res.hits.length ? button(t('makeScope'), () => { setScope(res.hits.map(x => x.a), t('resultsFor', res.q)); s.res = null; go('overview'); }, 'small') : null,
+        res.hits.length ? exportButtons(data, 'quran-search') : null),
+      res.hits.length ? null : h('p', { class: 'note' }, t('noResults')),
+      res.hits.slice(page * per, (page + 1) * per).map(x => h('div', { class: 'ayah' },
+        h('div', { class: 'ref' }, h('span', null, ref(x.a)), h('span', null, t('timesN', fmt(x.r.length)))), h('div', { class: qclass() }, markRanges(c.disp[x.a], x.r)))),
+      pager(page, pages, res.hits.length, p => { s.page = p; renderAll(); window.scrollTo(0, 0); }))]);
+}
+
+/* ---- roots and grammar tab (Hafs, Quranic Arabic Corpus morphology) ---- */
+const GRAMMAR = [
+  ['g_prefixes', [
+    ['ال التعريف', 'Definite article al-', { all: ['DET'] }],
+    ['واو العطف', 'Conjunction wa', { pos: 'P', all: ['CONJ', 'PREF'], lemma: 'و' }],
+    ['فاء العطف', 'Conjunction fa', { pos: 'P', all: ['CONJ', 'PREF'], lemma: 'ف' }],
+    ['واو الاستئناف', 'Resumption wa', { all: ['REM', 'PREF'], lemma: 'و' }],
+    ['فاء الاستئناف', 'Resumption fa', { all: ['REM', 'PREF'], lemma: 'ف' }],
+    ['واو الحال', 'Circumstantial wa', { all: ['CIRC', 'PREF'] }],
+    ['واو القسم', 'Oath wa', { pos: 'P', all: ['P', 'PREF'], lemma: 'و' }],
+    ['تاء القسم', 'Oath ta', { pos: 'P', all: ['P', 'PREF'], lemma: 'ت' }],
+    ['باء الجر', 'Preposition bi-', { pos: 'P', all: ['P', 'PREF'], lemma: 'ب' }],
+    ['كاف الجر', 'Preposition ka-', { pos: 'P', all: ['P', 'PREF'], lemma: 'ك' }],
+    ['لام الجر', 'Preposition li-', { pos: 'P', all: ['P', 'PREF'], lemma: 'ل' }],
+    ['همزة الاستفهام', 'Interrogative hamza', { all: ['INTG', 'PREF'] }],
+    ['همزة التسوية', 'Equalization hamza', { all: ['EQ', 'PREF'] }],
+    ['سين الاستقبال', 'Future sa-', { all: ['FUT', 'PREF'] }],
+    ['لام التوكيد', 'Emphatic la-', { all: ['EMPH', 'PREF'] }],
+    ['لام الأمر', 'Imperative li-', { pos: 'P', all: ['IMPV', 'PREF'] }],
+    ['لام التعليل', 'Purpose li-', { all: ['PRP', 'PREF'] }],
+    ['الفاء الواقعة في جواب الشرط', 'Result fa', { all: ['RSLT', 'PREF'] }],
+    ['فاء السببية', 'Causal fa', { all: ['CAUS', 'PREF'] }],
+    ['حرف النداء المتصل', 'Attached vocative', { all: ['VOC', 'PREF'] }],
+    ['حرف زائد متصل', 'Attached supplemental particle', { all: ['SUP', 'PREF'] }]
+  ]],
+  ['g_nouns', [
+    ['كل الأسماء', 'All nouns', { pos: 'N' }],
+    ['الأعلام', 'Proper nouns', { pos: 'N', all: ['PN'] }],
+    ['الضمائر المنفصلة', 'Independent pronouns', { pos: 'N', all: ['PRON'], none: ['SUFF'] }],
+    ['الضمائر المتصلة', 'Attached pronouns', { all: ['PRON', 'SUFF'] }],
+    ['أسماء الإشارة', 'Demonstratives', { all: ['DEM'] }],
+    ['الأسماء الموصولة', 'Relative pronouns', { all: ['REL'] }],
+    ['الصفات', 'Adjectives', { pos: 'N', all: ['ADJ'] }],
+    ['اسم الفاعل', 'Active participles', { all: ['ACT_PCPL'] }],
+    ['اسم المفعول', 'Passive participles', { all: ['PASS_PCPL'] }],
+    ['المصدر', 'Verbal nouns', { all: ['VN'] }],
+    ['ظرف الزمان', 'Time adverbs', { pos: 'N', all: ['T'] }],
+    ['ظرف المكان', 'Place adverbs', { pos: 'N', all: ['LOC'] }],
+    ['الأسماء المرفوعة', 'Nominative nouns', { pos: 'N', all: ['NOM'] }],
+    ['الأسماء المنصوبة', 'Accusative nouns', { pos: 'N', all: ['ACC'] }],
+    ['الأسماء المجرورة', 'Genitive nouns', { pos: 'N', all: ['GEN'] }],
+    ['الأسماء النكرة', 'Indefinite nouns', { pos: 'N', all: ['INDEF'] }],
+    ['المفرد المذكر', 'Masculine singular', { pos: 'N', all: ['MS'] }],
+    ['المفرد المؤنث', 'Feminine singular', { pos: 'N', all: ['FS'] }],
+    ['المثنى', 'Dual', { pos: 'N', any: ['MD', 'FD', 'D'] }],
+    ['جمع المذكر', 'Masculine plural', { pos: 'N', all: ['MP'] }],
+    ['جمع المؤنث', 'Feminine plural', { pos: 'N', all: ['FP'] }]
+  ]],
+  ['g_verbs', [
+    ['كل الأفعال', 'All verbs', { pos: 'V' }],
+    ['الأفعال الماضية', 'Perfect verbs', { pos: 'V', all: ['PERF'] }],
+    ['الأفعال المضارعة', 'Imperfect verbs', { pos: 'V', all: ['IMPF'] }],
+    ['أفعال الأمر', 'Imperative verbs', { pos: 'V', all: ['IMPV'] }],
+    ['المبني للمجهول', 'Passive verbs', { pos: 'V', all: ['PASS'] }],
+    ['المضارع المرفوع', 'Indicative imperfect', { pos: 'V', all: ['MOOD:IND'] }],
+    ['المضارع المنصوب', 'Subjunctive imperfect', { pos: 'V', all: ['MOOD:SUBJ'] }],
+    ['المضارع المجزوم', 'Jussive imperfect', { pos: 'V', all: ['MOOD:JUS'] }],
+    ['اسم الفعل', 'Verbal interjections', { all: ['NV'] }]
+  ].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ['الوزن ' + n, 'Verb form ' + n, { pos: 'V', all: ['VF:' + n] }]))],
+  ['g_particles', [
+    ['حروف الجر المنفصلة', 'Independent prepositions', { pos: 'P', all: ['P'], none: ['PREF'] }],
+    ['حروف العطف المنفصلة', 'Independent conjunctions', { pos: 'P', all: ['CONJ'], none: ['PREF'] }],
+    ['حروف النفي', 'Negative particles', { all: ['NEG'] }],
+    ['أدوات الشرط', 'Conditional particles', { all: ['COND'] }],
+    ['أدوات الاستفهام المنفصلة', 'Independent interrogatives', { all: ['INTG'], none: ['PREF'] }],
+    ['حروف النصب', 'Accusative particles', { pos: 'P', all: ['ACC'] }],
+    ['الحروف المصدرية', 'Subordinating particles', { all: ['SUB'] }],
+    ['أدوات الحصر', 'Restriction particles', { all: ['RES'] }],
+    ['أدوات الاستثناء', 'Exceptive particles', { all: ['EXP'] }],
+    ['حروف التحقيق', 'Particles of certainty', { all: ['CERT'] }],
+    ['لا الناهية', 'Prohibition la', { all: ['PRO'] }],
+    ['حروف النداء المنفصلة', 'Independent vocatives', { all: ['VOC'], none: ['PREF'] }],
+    ['حروف الاستدراك', 'Amendment particles', { all: ['AMD'] }],
+    ['حروف الجواب', 'Answer particles', { all: ['ANS'] }],
+    ['حروف الردع', 'Aversion particles', { all: ['AVR'] }],
+    ['حروف الإضراب', 'Retraction particles', { all: ['RET'] }],
+    ['الحروف المقطعة', 'Disconnected letters', { all: ['INL'] }]
+  ]]
+];
+let lemIndex = null;
+function lemmaIndex() {
+  if (!lemIndex) {
+    lemIndex = MORPH.lemmas.map(() => []);
+    for (let x = 0; x < MORPH.W; x++) for (let g = MORPH.segStart[x]; g < MORPH.segStart[x + 1]; g++) {
+      const l = MORPH.sl[g];
+      if (l >= 0 && lemIndex[l][lemIndex[l].length - 1] !== x) lemIndex[l].push(x);
+    }
+  }
+  return lemIndex;
+}
+function inScopeMask() { return memo('mask', () => { const m = new Uint8Array(M.n); S.scope.forEach(a => { m[a] = 1; }); return m; }); }
+function wordSetPanel(ids, title) {
+  const mask = inScopeMask(); ids = isWholeScope() ? ids : ids.filter(x => mask[MORPH.wordAyah[x]]);
+  const byAyah = new Map(), forms = new Map(), surahs = new Map();
+  ids.forEach(x => {
+    const a = MORPH.wordAyah[x], k = MORPH.wordK[x];
+    if (!byAyah.has(a)) byAyah.set(a, []);
+    if (byAyah.get(a).indexOf(k) < 0) byAyah.get(a).push(k);
+    const w = QS.wordKey(M.text[a].split(' ')[k] || ''); forms.set(w, (forms.get(w) || 0) + 1);
+    surahs.set(M.surahOf[a], (surahs.get(M.surahOf[a]) || 0) + 1);
+  });
+  const ayahs = Array.from(byAyah.keys()), formList = Array.from(forms.entries()).sort((a, b) => b[1] - a[1]);
+  const per = 40, pages = Math.max(1, Math.ceil(ayahs.length / per)), page = Math.min(S.roots.page, pages - 1);
+  const fig = (v, label) => h('div', { class: 'fig' }, h('b', null, fmt(v)), h('span', null, label));
+  const keys = Array.from(surahs.keys()).sort((a, b) => a - b);
+  return h('div', { style: 'display:grid;gap:14px;min-width:0' },
+    h('div', { class: 'figures' }, fig(ids.length, t('occurrences')), fig(ayahs.length, t('ayahs')), fig(surahs.size, t('surahs')), fig(formList.length, t('wordForms'))),
+    h('section', { class: 'panel' },
+      h('header', null, h('h3', { class: 'q', style: 'font-size:1.4rem;line-height:1.6' }, title),
+        ids.length ? button(t('makeScope'), () => { setScope(ayahs, title); go('overview'); }, 'small') : null,
+        ids.length ? button(t('copyForms'), () => copyText(toTSV([t('word'), t('frequency')], formList)), 'small') : null),
+      ids.length ? barChart(keys.map(k => surahs.get(k)), keys.map(k => fmt(k) + ' ' + surahName(k)), t('occurrencesBySurah')) : h('p', { class: 'note' }, t('noResults')),
+      h('div', { class: 'row', style: 'margin-top:10px;max-height:190px;overflow:auto;align-items:center' }, formList.slice(0, 300).map(f => h('span', { class: 'chip' }, h('span', { class: 'q', style: 'font-size:1.2rem;line-height:1.7' }, f[0]), num(f[1])))),
+      formList.length > 300 ? h('p', { class: 'muted' }, t('moreForms', fmt(formList.length - 300))) : null),
+    h('section', { class: 'panel' },
+      ayahs.slice(page * per, (page + 1) * per).map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: 'q' }, markWords(M.text[a], byAyah.get(a))))),
+      pager(page, pages, ayahs.length, p => { S.roots.page = p; renderAll(); })));
+}
+function renderRoots(main) {
+  const R = S.roots;
+  if (S.riwaya !== 'hafs') {
+    append(main, [h('section', { class: 'panel' }, h('p', { class: 'note' }, t('rootsHafsOnly')), button(t('switchToHafs'), () => changeRiwaya('hafs'), 'primary'))]);
+    return;
+  }
+  if (!MORPH) {
+    append(main, [h('div', { class: 'boot' }, t('loading'))]);
+    needMorph().then(renderAll, e => { append(clear(main), [h('div', { class: 'panel note' }, e.message)]); });
+    return;
+  }
+  const modes = ['roots', 'lemmas', 'grammar'];
+  const head = h('div', { class: 'row' }, modes.map(m => button(t('rmode_' + m), () => { R.mode = m; R.sel = null; R.page = 0; R.filter = ''; renderAll(); }, '', { 'aria-pressed': R.mode === m ? 'true' : 'false' })),
+    isWholeScope() ? null : h('span', { class: 'chip on' }, t('limitedToScope')));
+  let left, right;
+  if (R.mode === 'grammar') {
+    left = h('div', { class: 'list' }, GRAMMAR.map((grp, gi) => [h('div', { style: 'padding:6px 12px;font-weight:600;background:var(--sunk)' }, t(grp[0]))].concat(grp[1].map((it, ii) => h('button', {
+      type: 'button', 'aria-current': R.sel === gi + ':' + ii ? 'true' : null, onclick: () => { R.sel = gi + ':' + ii; R.page = 0; renderAll(); }
+    }, h('span', null, S.lang === 'ar' ? it[0] : it[1]))))));
+    if (R.sel != null && String(R.sel).indexOf(':') > 0) {
+      const p = String(R.sel).split(':'), it = GRAMMAR[+p[0]][1][+p[1]];
+      right = wordSetPanel(MORPH.select(it[2]), S.lang === 'ar' ? it[0] : it[1]);
+    }
+  } else {
+    const isRoot = R.mode === 'roots', names = isRoot ? MORPH.roots : MORPH.lemmas, index = isRoot ? MORPH.rootIndex() : lemmaIndex();
+    const f = QS.stripMarks(R.filter || ''), re = f ? QS.compileTerm(f, { unifyAlif: true, unifyHamza: true }) : null;
+    let items = names.map((nm, id) => ({ id: id, nm: nm, n: index[id].length }));
+    if (re) items = items.filter(x => { re.lastIndex = 0; return re.test(x.nm); });
+    if (R.sort === 'freq') items.sort((a, b) => b.n - a.n); else items.sort((a, b) => QS.stripMarks(a.nm).localeCompare(QS.stripMarks(b.nm), 'ar'));
+    const shown = items.slice(0, 700);
+    left = h('div', { style: 'display:grid;gap:8px;align-content:start' },
+      h('div', { class: 'row' },
+        input('rt-filter', R.filter, { class: 'inp q-inp', style: 'width:130px', placeholder: isRoot ? 'رحم' : 'رحمة', onchange: e => { R.filter = e.target.value; renderAll(); } }, t('filter')),
+        select('rt-sort', [['alpha', t('sortAlpha')], ['freq', t('sortFreq')]], R.sort, v => { R.sort = v; renderAll(); }, t('sorting'))),
+      h('div', { class: 'muted' }, t(isRoot ? 'rootsCount' : 'lemmasCount', fmt(items.length))),
+      h('div', { class: 'list' }, shown.map(x => h('button', { type: 'button', 'aria-current': R.sel === x.id ? 'true' : null, onclick: () => { R.sel = x.id; R.page = 0; renderAll(); } },
+        h('span', { class: 'w' }, x.nm), num(x.n)))),
+      items.length > shown.length ? h('div', { class: 'muted' }, t('narrowList', fmt(items.length - shown.length))) : null);
+    if (typeof R.sel === 'number' && names[R.sel] != null) right = wordSetPanel(index[R.sel], names[R.sel]);
+  }
+  append(main, [head, h('div', { class: 'split' }, left, right || h('section', { class: 'panel' }, h('p', { class: 'muted' }, t('pickFromList')), h('p', { class: 'muted' }, t('rootsSource'))))]);
+}
+
+/* ---- tools tab ---- */
+function numberPanel() {
+  const out = h('div'), T = S.tools;
+  const paint = () => {
+    clear(out); const n = Number(T.n);
+    if (!Number.isSafeInteger(n) || n < 1) { append(out, [h('p', { class: 'note' }, t('enterPositiveInt'))]); return; }
+    const f = QS.factorize(n), ds = n <= 1e12 ? QS.divisors(n) : [], prime = QS.isPrime(n), kv = h('dl', { class: 'kv' });
+    const add = (k, v) => append(kv, [h('dt', null, k), h('dd', { class: 'num', style: 'text-align:start' }, v)]);
+    add(t('kind'), n === 1 ? t('unitNumber') : prime ? t('prime') : t('composite'));
+    if (n <= QS.SIEVE_MAX && n > 1) add(prime ? t('primeRank') : t('compositeRank'), fmt(prime ? QS.primeIndex(n) : QS.compositeIndex(n)));
+    add(t('factorization'), n === 1 ? '1' : f.map(pe => pe[0] + (pe[1] > 1 ? '^' + pe[1] : '')).join(' × '));
+    if (ds.length) { add(t('divisorsCount'), fmt(ds.length)); add(t('divisorsSum'), fmt(ds.reduce((a, b) => a + b, 0))); add(t('divisors'), ds.length <= 400 ? ds.join('  ') : ds.slice(0, 400).join('  ') + ' …'); }
+    add(t('digitSum'), fmt(QS.digitSum(n))); add(t('digitalRoot'), fmt(QS.digitalRoot(n)));
+    add(t('bases'), [2, 3, 4, 5, 6, 7, 8, 9].map(b => b + ': ' + QS.toBase(n, b)).join('   '));
+    if (n <= 348513) add(t('nthPrime', fmt(n)), fmt(QS.nthPrime(n)));
+    if (n <= 4000000) { const c = QS.nthComposite(n); if (c) add(t('nthComposite', fmt(n)), fmt(c)); }
+    append(out, [kv]);
+  };
+  paint();
+  return h('section', { class: 'panel' }, h('header', null, h('h2', null, t('numberTool'))),
+    h('div', { class: 'row', style: 'margin-bottom:12px' }, input('tl-n', T.n, { type: 'number', min: 1, style: 'width:200px', oninput: e => { T.n = e.target.value; paint(); } }, t('naturalNumber')),
+      button(t('useScopeLetters'), () => { T.n = String(scopeStats().letters); $('#tl-n').value = T.n; paint(); }, 'small'),
+      button(t('useScopeWords'), () => { T.n = String(scopeStats().words); $('#tl-n').value = T.n; paint(); }, 'small')), out);
+}
+function divisionPanel() {
+  const out = h('div'), T = S.tools;
+  const paint = () => {
+    clear(out); const a = Number(T.a), b = Number(T.b), d = QS.decimalExpansion(a, b, 3000);
+    if (!d) { append(out, [h('p', { class: 'note' }, t('enterDivision'))]); return; }
+    const kv = h('dl', { class: 'kv' }), add = (k, v) => append(kv, [h('dt', null, k), h('dd', { class: 'num', style: 'text-align:start' }, v)]);
+    add(t('quotient'), d.int + (d.pre || d.rep ? '.' + d.pre + (d.rep ? '(' + d.rep + ')' : '') : '') + (d.cut ? '…' : ''));
+    add(t('periodLength'), d.cut ? t('periodTooLong') : fmt(d.rep.length));
+    if (d.rep) add(t('period'), d.rep);
+    add(t('remainder'), fmt(a % b));
+    append(out, [kv]);
+  };
+  paint();
+  return h('section', { class: 'panel' }, h('header', null, h('h2', null, t('divisionTool'))),
+    h('div', { class: 'row', style: 'margin-bottom:12px' }, input('tl-a', T.a, { type: 'number', min: 0, style: 'width:150px', oninput: e => { T.a = e.target.value; paint(); } }, t('dividend')),
+      input('tl-b', T.b, { type: 'number', min: 1, style: 'width:150px', oninput: e => { T.b = e.target.value; paint(); } }, t('divisor'))), out);
+}
+function codePanel() {
+  const out = h('div'), T = S.tools;
+  const paint = () => {
+    clear(out); const lm = ctx().lm, table = codeTable(), text = T.text.trim();
+    if (!text) { append(out, [h('p', { class: 'muted' }, t('codeHelp'))]); return; }
+    const ws = text.split(/\s+/), rows = ws.map((w, i) => ({ i: i + 1, w: w, letters: QS.countLetters(w, lm), code: QS.codeValue(w, lm, table) }));
+    const total = rows.reduce((a, r) => a + r.code, 0);
+    append(out, [h('div', { class: 'figures', style: 'margin-bottom:12px' },
+      h('div', { class: 'fig' }, h('b', null, fmt(total)), h('span', null, t('codeValue'))),
+      h('div', { class: 'fig' }, h('b', null, fmt(rows.reduce((a, r) => a + r.letters, 0))), h('span', null, t('letters'))),
+      h('div', { class: 'fig' }, h('b', null, fmt(rows.length)), h('span', null, t('words'))),
+      h('div', { class: 'fig' }, h('b', null, factorText(total).replace(/^.*= /, '')), h('span', null, t('factorization')))),
+      dataTable({ cols: [{ key: 'i', label: '#', num: true, sort: false }, { key: 'w', label: t('word'), q: true, sort: false }, { key: 'letters', label: t('letters'), num: true, sum: true, sort: false }, { key: 'code', label: t('codeValue'), num: true, sum: true, sort: false }],
+        rows: rows, total: true, per: 200, page: 0, onPage: () => {} })]);
+  };
+  const editor = h('div');
+  const paintEditor = () => {
+    clear(editor);
+    if (S.code !== 'custom') return;
+    const table = S.customCode || Object.assign({}, QS.CODES.jummal.table);
+    append(editor, [h('div', { class: 'letters', style: 'margin:12px 0' }, QS.ALPHABET_28.split('').map((ch, i) => h('label', { class: 'lt', style: 'cursor:default', for: 'cc-' + i },
+      h('span', { class: 'g' }, ch), h('input', { id: 'cc-' + i, class: 'inp', type: 'number', style: 'width:100%;min-height:30px;padding:2px 6px;text-align:center', value: table[ch] || 0,
+        onchange: e => { table[ch] = +e.target.value || 0; S.customCode = table; store.set('customCode', table); cache.memo = {}; paint(); } }))))]);
+  };
+  paint(); paintEditor();
+  return h('section', { class: 'panel' }, h('header', null, h('h2', null, t('codeTool'))),
+    h('div', { class: 'row', style: 'margin-bottom:12px' },
+      select('tl-code', Object.keys(QS.CODES).map(k => [k, S.lang === 'ar' ? QS.CODES[k].ar : QS.CODES[k].en]).concat([['custom', t('customCode')]]), S.code,
+        v => { S.code = v; store.set('code', v); if (v === 'custom' && !S.customCode) { S.customCode = Object.assign({}, QS.CODES.jummal.table); store.set('customCode', S.customCode); } paint(); paintEditor(); }, t('codeUsed')),
+      input('tl-text', T.text, { class: 'inp q-inp', style: 'flex:1 1 260px;min-width:0', placeholder: 'بسم الله الرحمن الرحيم', oninput: e => { T.text = e.target.value; paint(); } }, t('textToValue'))),
+    editor, out);
+}
+function externalPanel() {
+  const out = h('div'), T = S.tools;
+  const paint = () => {
+    clear(out); const text = T.ext.replace(/[\s ]+/g, ' ').trim();
+    if (!text) return;
+    const lm = ctx().lm, row = new Int32Array(256), letters = QS.countLetters(text, lm, row), hv = new Int32Array(9), har = QS.countHarakat(text, QS.harakatTable(0x652), hv), d = QS.countDots(text);
+    const ws = text.split(' ').filter(w => QS.countLetters(w, lm) > 0), freq = new Map();
+    ws.forEach(w => { const k = QS.stripMarks(w); freq.set(k, (freq.get(k) || 0) + 1); });
+    const list = QS.countsToList(row), max = Math.max.apply(null, list.map(x => x.n).concat([1]));
+    const fig = (v, label) => h('div', { class: 'fig' }, h('b', null, fmt(v)), h('span', null, label));
+    append(out, [h('div', { class: 'figures', style: 'margin:12px 0' }, fig(ws.length, t('words')), fig(freq.size, t('uniqueWords')), fig(letters, t('letters')), fig(list.length, t('letterForms')), fig(har, t('harakat')), fig(d.dots, t('dots')),
+      fig(QS.codeValue(text, lm, codeTable()), t('codeValue'))),
+      h('div', { class: 'letters' }, list.map(x => h('div', { class: 'lt', style: 'cursor:default;--p:' + (x.n / max).toFixed(4) }, h('span', { class: 'g' }, x.ch), h('span', { class: 'n num' }, fmt(x.n)), h('span', { class: 'p' }, pct(x.n, letters))))),
+      h('div', { class: 'row', style: 'margin-top:12px;max-height:200px;overflow:auto' }, Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 400).map(f => h('span', { class: 'chip' }, f[0] + ' ', num(f[1]))))]);
+  };
+  paint();
+  return h('section', { class: 'panel' }, h('header', null, h('h2', null, t('externalTool'))),
+    h('textarea', { id: 'tl-ext', class: 'inp', dir: 'auto', 'aria-label': t('externalTool'), placeholder: t('externalPlaceholder'), oninput: e => { T.ext = e.target.value; paint(); } }, T.ext), out);
+}
+function riwayatPanel() {
+  const out = h('div');
+  const run = async () => {
+    append(clear(out), [h('p', { class: 'muted' }, t('loading'))]);
+    try {
+      const lm = ctx().lm, rows = [];
+      for (const r of META.riwayat) {
+        const m = await getMushaf(r.id), v = QS.viewTexts(m, 'uth'), hv = new Int32Array(9); let words = 0, letters = 0;
+        for (let i = 0; i < m.n; i++) { words += QS.wordCount(v[i]); letters += QS.countLetters(v[i], lm); QS.countHarakat(v[i], m.harakat, hv); }
+        rows.push({ name: S.lang === 'ar' ? r.ar : r.en, ayahs: m.n, words: words, letters: letters, har: hv[0] + hv[1] + hv[2] + hv[3] + hv[4] + hv[5] + hv[6] + hv[7], shadda: hv[4], sukun: hv[3] });
+      }
+      const cols = [{ key: 'name', label: t('riwaya'), sort: false }, { key: 'ayahs', label: t('ayahs'), num: true, sort: false }, { key: 'words', label: t('words'), num: true, sort: false },
+        { key: 'letters', label: t('letters'), num: true, sort: false }, { key: 'har', label: t('harakat'), num: true, sort: false }, { key: 'shadda', label: t('h_shadda'), num: true, sort: false }, { key: 'sukun', label: t('h_sukun'), num: true, sort: false }];
+      append(clear(out), [dataTable({ cols: cols, rows: rows, per: 20, page: 0, onPage: () => {} }),
+        h('div', { class: 'row', style: 'margin-top:8px' }, button(t('copyTable'), () => copyText(toTSV(cols.map(c => c.label), rows.map(r => cols.map(c => r[c.key])))), 'small'))]);
+    } catch (e) { append(clear(out), [h('p', { class: 'note' }, e.message)]); }
+  };
+  return h('section', { class: 'panel' }, h('header', null, h('h2', null, t('riwayatTool')), button(t('compute'), run, 'primary')), h('p', { class: 'muted', style: 'margin:0 0 10px' }, t('riwayatHelp')), out);
+}
+function renderTools(main) {
+  append(main, [h('div', { class: 'grid2' }, numberPanel(), divisionPanel()), codePanel(), externalPanel(), riwayatPanel()]);
+}
+
+/* ---- about tab ---- */
+function renderAbout(main) {
+  const p = k => h('p', null, t(k)), ul = keys => h('ul', null, keys.map(k => h('li', null, t(k))));
+  const link = (href, text) => h('a', { href: href, rel: 'noopener' }, text);
+  append(main, [
+    h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('aboutTitle')), p('about1'), p('about2'), h('p', { class: 'note' }, t('about3')))),
+    h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('conventionsTitle')),
+      ul(['conv1', 'conv2', 'conv3', 'conv4', 'conv5', 'conv6', 'conv7']))),
+    h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('searchGuideTitle')), ul(['sg1', 'sg2', 'sg3', 'sg4', 'sg5']))),
+    h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('sourcesTitle')),
+      h('ul', null,
+        h('li', null, t('src1') + ' ', link('https://qurancomplex.gov.sa/techquran/dev/', 'qurancomplex.gov.sa')),
+        h('li', null, t('src2') + ' ', link('https://corpus.quran.com', 'corpus.quran.com'), ' · ', link('https://github.com/mustafa0x/quran-morphology', 'quran-morphology')),
+        h('li', null, t('src3') + ' ', link('https://github.com/quran-center/quran-meta', 'quran-meta')),
+        h('li', null, t('src4'))),
+      p('src5'))),
+    h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('missingTitle')), p('missing0'), ul(['missing1', 'missing2', 'missing3', 'missing4', 'missing5', 'missing6'])))]);
+}
+
+/* ---- boot ---- */
+function drawIcon() {                     // app icon for the installed desktop app: counting bars on lapis
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#1D4F91'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#FAFBFA'; [[52, 96], [92, 150], [132, 64], [172, 122]].forEach(b => g.fillRect(b[0], 208 - b[1], 28, b[1]));
+  g.fillStyle = '#EDBE45'; g.beginPath(); g.arc(146, 44, 12, 0, Math.PI * 2); g.fill();
+  return c.toDataURL('image/png');
+}
+const TAB_RENDER = { overview: renderOverview, table: renderTable, words: renderWords, search: renderSearch, roots: renderRoots, tools: renderTools, about: renderAbout };
+async function boot() {
+  try {
+    META = await loadPack('meta');
+    if (!META.riwayat.some(r => r.id === S.riwaya)) S.riwaya = 'hafs';
+    M = await getMushaf(S.riwaya);
+    if (S.view === 'emla' && !M.emla) S.view = 'uth';
+    if (S.riwaya === 'hafs' && S.vopts.splitWaw) await needMorph();
+    S.scope = allAyahs();
+    const fromHash = () => { const x = location.hash.replace('#', ''); if (TABS.indexOf(x) >= 0 && x !== S.tab) { S.tab = x; return true; } return false; };
+    fromHash(); applyFont(); renderAll();
+    window.addEventListener('hashchange', () => { if (fromHash()) renderAll(); });
+    window.addEventListener('resize', () => document.documentElement.style.setProperty('--top-h', $('.top').offsetHeight + 'px'));
+    if (window.claude && typeof window.claude.use === 'function') {
+      window.claude.use('downloads').then(d => { if (d) { DL = d; if (S.tab === 'table' || S.tab === 'words') renderAll(); } }, () => {});
+      window.claude.use('desktop').then(async d => {
+        try {
+          if (!d) return;
+          if (d.app && d.app.dock) d.app.dock.setIcon(drawIcon()).catch(() => {});
+          const st = d.install ? await d.install.state() : 'unavailable';
+          if (st === 'available') DESKTOP = { api: d, mode: 'install' };
+          else if (st === 'installed' && d.install.open && !d.window) DESKTOP = { api: d, mode: 'open' };
+          if (DESKTOP) renderShell();
+        } catch (e) { /* not installable here */ }
+      }, () => {});
+    }
+  } catch (e) {
+    console.error(e);
+    append(clear($('#main')), [h('div', { class: 'panel note' }, (I18N.errBoot ? I18N.errBoot[S.lang === 'ar' ? 0 : 1] : 'Error') + ' ' + e.message)]);
+  }
+}
+boot();
+
+})();
+
+</script>
+</body>
+</html>
