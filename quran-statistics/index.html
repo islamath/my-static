@@ -65,7 +65,7 @@ h2 { font-size: 1.25rem; } h3 { font-size: 1.02rem; }
 .ctl { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
 .field { display: grid; gap: 2px; font-size: .78rem; color: var(--muted); }
 select, .field > input, .inp { font-size: .95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-height: 36px; }
-.inp.q-inp { font-family: var(--quran); font-size: 1.3rem; padding: 2px 12px; direction: rtl; }
+.inp.q-inp { font-family: var(--body); font-size: 1.15rem; padding: 2px 12px; direction: rtl; }
 .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 6px 12px; min-height: 36px; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
@@ -106,7 +106,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 14px 16px 96px; display: grid
 .lt { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 6px 8px 8px; cursor: pointer; text-align: center; overflow: hidden; display: grid; gap: 0; }
 .lt::before { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--teal); }
 .lt .g { font-family: var(--display); font-size: 1.9rem; line-height: 1.5; }
-.lt .g.mark { font-family: var(--quran); font-size: 2rem; line-height: 1.25; }
+.lt .g.mark { font-family: var(--body); font-size: 2rem; line-height: 1.45; }
 .lt .n { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lt .p { font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .lt[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); }
@@ -135,6 +135,8 @@ table.dt { border-collapse: collapse; width: 100%; background: var(--surface); }
 .dt tbody tr:hover td { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .dt tbody tr { cursor: pointer; }
 .pager { display: flex; gap: 8px; align-items: center; justify-content: center; padding-top: 10px; flex-wrap: wrap; }
+.hbq svg { fill: currentColor; display: inline-block; }
+.hbq .hl { fill: var(--gold-soft); }
 mark { background: var(--gold-soft); color: inherit; border-radius: 3px; box-shadow: 0 -2px 0 var(--gold) inset; }
 
 /* lists */
@@ -186,6 +188,481 @@ textarea.inp { width: 100%; min-height: 120px; resize: vertical; }
 <noscript><p style="padding:24px">يحتاج هذا التطبيق إلى تفعيل جافاسكربت. This app needs JavaScript.</p></noscript>
 
 <script>
+/* harfbuzzjs 0.3.6, https://github.com/harfbuzz/harfbuzzjs
+Apache license for Zephyr libc implementations (zephyr-string.c),
+emmalloc.cpp (from emscripten project) and MIT for rest of the project
+
+Copyright (c) 2019 Ebrahim Byagowi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+function hbjs(instance) {
+  'use strict';
+
+  var exports = instance.exports;
+  var heapu8 = new Uint8Array(exports.memory.buffer);
+  var heapu32 = new Uint32Array(exports.memory.buffer);
+  var heapi32 = new Int32Array(exports.memory.buffer);
+  var heapf32 = new Float32Array(exports.memory.buffer);
+  var utf8Decoder = new TextDecoder("utf8");
+
+  var HB_MEMORY_MODE_WRITABLE = 2;
+  var HB_SET_VALUE_INVALID = -1;
+
+  function hb_tag(s) {
+    return (
+      (s.charCodeAt(0) & 0xFF) << 24 |
+      (s.charCodeAt(1) & 0xFF) << 16 |
+      (s.charCodeAt(2) & 0xFF) <<  8 |
+      (s.charCodeAt(3) & 0xFF) <<  0
+    );
+  }
+
+  function _hb_untag(tag) {
+    return [
+      String.fromCharCode((tag >> 24) & 0xFF),
+      String.fromCharCode((tag >> 16) & 0xFF),
+      String.fromCharCode((tag >>  8) & 0xFF),
+      String.fromCharCode((tag >>  0) & 0xFF)
+    ].join('');
+  }
+
+  function _buffer_flag(s) {
+    if (s == "BOT") { return 0x1; }
+    if (s == "EOT") { return 0x2; }
+    if (s == "PRESERVE_DEFAULT_IGNORABLES") { return 0x4; }
+    if (s == "REMOVE_DEFAULT_IGNORABLES") { return 0x8; }
+    if (s == "DO_NOT_INSERT_DOTTED_CIRCLE") { return 0x10; }
+    if (s == "PRODUCE_UNSAFE_TO_CONCAT") { return 0x40; }
+    return 0x0;
+  }
+
+  /**
+  * Create an object representing a Harfbuzz blob.
+  * @param {string} blob A blob of binary data (usually the contents of a font file).
+  **/
+  function createBlob(blob) {
+    var blobPtr = exports.malloc(blob.byteLength);
+    heapu8.set(new Uint8Array(blob), blobPtr);
+    var ptr = exports.hb_blob_create(blobPtr, blob.byteLength, HB_MEMORY_MODE_WRITABLE, blobPtr, exports.free_ptr());
+    return {
+      ptr: ptr,
+      /**
+      * Free the object.
+      */
+      destroy: function () { exports.hb_blob_destroy(ptr); }
+    };
+  }
+
+  /**
+   * Return the typed array of HarfBuzz set contents.
+   * @template {typeof Uint8Array | typeof Uint32Array | typeof Int32Array | typeof Float32Array} T
+   * @param {number} setPtr Pointer of set
+   * @param {T} arrayClass Typed array class
+   * @returns {InstanceType<T>} Typed array instance
+   */
+  function typedArrayFromSet(setPtr, arrayClass) {
+    let heap = heapu8;
+    if (arrayClass === Uint32Array) {
+      heap = heapu32;
+    } else if (arrayClass === Int32Array) {
+      heap = heapi32;
+    } else if (arrayClass === Float32Array) {
+      heap = heapf32;
+    }
+    const bytesPerElment = arrayClass.BYTES_PER_ELEMENT;
+    const setCount = exports.hb_set_get_population(setPtr);
+    const arrayPtr = exports.malloc(
+      setCount * bytesPerElment,
+    );
+    const arrayOffset = arrayPtr / bytesPerElment;
+    const array = heap.subarray(
+      arrayOffset,
+      arrayOffset + setCount,
+    );
+    heap.set(array, arrayOffset);
+    exports.hb_set_next_many(
+      setPtr,
+      HB_SET_VALUE_INVALID,
+      arrayPtr,
+      setCount,
+    );
+    return array;
+  }
+
+  /**
+  * Create an object representing a Harfbuzz face.
+  * @param {object} blob An object returned from `createBlob`.
+  * @param {number} index The index of the font in the blob. (0 for most files,
+  *  or a 0-indexed font number if the `blob` came form a TTC/OTC file.)
+  **/
+  function createFace(blob, index) {
+    var ptr = exports.hb_face_create(blob.ptr, index);
+    const upem = exports.hb_face_get_upem(ptr);
+    return {
+      ptr: ptr,
+      upem,
+      /**
+       * Return the binary contents of an OpenType table.
+       * @param {string} table Table name
+       */
+      reference_table: function(table) {
+        var blob = exports.hb_face_reference_table(ptr, hb_tag(table));
+        var length = exports.hb_blob_get_length(blob);
+        if (!length) { return; }
+        var blobptr = exports.hb_blob_get_data(blob, null);
+        var table_string = heapu8.subarray(blobptr, blobptr+length);
+        return table_string;
+      },
+      /**
+       * Return variation axis infos
+       */
+      getAxisInfos: function() {
+        var axis = exports.malloc(64 * 32);
+        var c = exports.malloc(4);
+        heapu32[c / 4] = 64;
+        exports.hb_ot_var_get_axis_infos(ptr, 0, c, axis);
+        var result = {};
+        Array.from({ length: heapu32[c / 4] }).forEach(function (_, i) {
+          result[_hb_untag(heapu32[axis / 4 + i * 8 + 1])] = {
+            min: heapf32[axis / 4 + i * 8 + 4],
+            default: heapf32[axis / 4 + i * 8 + 5],
+            max: heapf32[axis / 4 + i * 8 + 6]
+          };
+        });
+        exports.free(c);
+        exports.free(axis);
+        return result;
+      },
+      /**
+       * Return unicodes the face supports
+       */
+      collectUnicodes: function() {
+        var unicodeSetPtr = exports.hb_set_create();
+        exports.hb_face_collect_unicodes(ptr, unicodeSetPtr);
+        var result = typedArrayFromSet(unicodeSetPtr, Uint32Array);
+        exports.hb_set_destroy(unicodeSetPtr);
+        return result;
+      },
+      /**
+       * Free the object.
+       */
+      destroy: function () {
+        exports.hb_face_destroy(ptr);
+      },
+    };
+  }
+
+  var pathBufferSize = 65536; // should be enough for most glyphs
+  var pathBuffer = exports.malloc(pathBufferSize); // permanently allocated
+
+  var nameBufferSize = 256; // should be enough for most glyphs
+  var nameBuffer = exports.malloc(nameBufferSize); // permanently allocated
+
+  /**
+  * Create an object representing a Harfbuzz font.
+  * @param {object} blob An object returned from `createFace`.
+  **/
+  function createFont(face) {
+    var ptr = exports.hb_font_create(face.ptr);
+
+    /**
+    * Return a glyph as an SVG path string.
+    * @param {number} glyphId ID of the requested glyph in the font.
+    **/
+    function glyphToPath(glyphId) {
+      var svgLength = exports.hbjs_glyph_svg(ptr, glyphId, pathBuffer, pathBufferSize);
+      return svgLength > 0 ? utf8Decoder.decode(heapu8.subarray(pathBuffer, pathBuffer + svgLength)) : "";
+    }
+
+    /**
+     * Return glyph name.
+     * @param {number} glyphId ID of the requested glyph in the font.
+     **/
+    function glyphName(glyphId) {
+      exports.hb_font_glyph_to_string(
+        ptr,
+        glyphId,
+        nameBuffer,
+        nameBufferSize
+      );
+      var array = heapu8.subarray(nameBuffer, nameBuffer + nameBufferSize);
+      return utf8Decoder.decode(array.slice(0, array.indexOf(0)));
+    }
+
+    return {
+      ptr: ptr,
+      glyphName: glyphName,
+      glyphToPath: glyphToPath,
+      /**
+      * Return a glyph as a JSON path string
+      * based on format described on https://svgwg.org/specs/paths/#InterfaceSVGPathSegment
+      * @param {number} glyphId ID of the requested glyph in the font.
+      **/
+      glyphToJson: function (glyphId) {
+        var path = glyphToPath(glyphId);
+        return path.replace(/([MLQCZ])/g, '|$1 ').split('|').filter(function (x) { return x.length; }).map(function (x) {
+          var row = x.split(/[ ,]/g);
+          return { type: row[0], values: row.slice(1).filter(function (x) { return x.length; }).map(function (x) { return +x; }) };
+        });
+      },
+      /**
+      * Set the font's scale factor, affecting the position values returned from
+      * shaping.
+      * @param {number} xScale Units to scale in the X dimension.
+      * @param {number} yScale Units to scale in the Y dimension.
+      **/
+      setScale: function (xScale, yScale) {
+        exports.hb_font_set_scale(ptr, xScale, yScale);
+      },
+      /**
+       * Set the font's variations.
+       * @param {object} variations Dictionary of variations to set
+       **/
+      setVariations: function (variations) {
+        var entries = Object.entries(variations);
+        var vars = exports.malloc(8 * entries.length);
+        entries.forEach(function (entry, i) {
+          heapu32[vars / 4 + i * 2 + 0] = hb_tag(entry[0]);
+          heapf32[vars / 4 + i * 2 + 1] = entry[1];
+        });
+        exports.hb_font_set_variations(ptr, vars, entries.length);
+        exports.free(vars);
+      },
+      /**
+      * Free the object.
+      */
+      destroy: function () { exports.hb_font_destroy(ptr); }
+    };
+  }
+
+  /**
+  * Use when you know the input range should be ASCII.
+  * Faster than encoding to UTF-8
+  **/
+  function createAsciiString(text) {
+    var ptr = exports.malloc(text.length + 1);
+    for (let i = 0; i < text.length; ++i) {
+      const char = text.charCodeAt(i);
+      if (char > 127) throw new Error('Expected ASCII text');
+      heapu8[ptr + i] = char;
+    }
+    heapu8[ptr + text.length] = 0;
+    return {
+      ptr: ptr,
+      length: text.length,
+      free: function () { exports.free(ptr); }
+    };
+  }
+
+  function createJsString(text) {
+    const ptr = exports.malloc(text.length * 2);
+    const words = new Uint16Array(exports.memory.buffer, ptr, text.length);
+    for (let i = 0; i < words.length; ++i) words[i] = text.charCodeAt(i);
+    return {
+      ptr: ptr,
+      length: words.length,
+      free: function () { exports.free(ptr); }
+    };
+  }
+
+  /**
+  * Create an object representing a Harfbuzz buffer.
+  **/
+  function createBuffer() {
+    var ptr = exports.hb_buffer_create();
+    return {
+      ptr: ptr,
+      /**
+      * Add text to the buffer.
+      * @param {string} text Text to be added to the buffer.
+      **/
+      addText: function (text) {
+        const str = createJsString(text);
+        exports.hb_buffer_add_utf16(ptr, str.ptr, str.length, 0, str.length);
+        str.free();
+      },
+      /**
+      * Set buffer script, language and direction.
+      *
+      * This needs to be done before shaping.
+      **/
+      guessSegmentProperties: function () {
+        return exports.hb_buffer_guess_segment_properties(ptr);
+      },
+      /**
+      * Set buffer direction explicitly.
+      * @param {string} direction: One of "ltr", "rtl", "ttb" or "btt"
+      */
+      setDirection: function (dir) {
+        exports.hb_buffer_set_direction(ptr, {
+          ltr: 4,
+          rtl: 5,
+          ttb: 6,
+          btt: 7
+        }[dir] || 0);
+      },
+      /**
+      * Set buffer flags explicitly.
+      * @param {string[]} flags: A list of strings which may be either:
+      * "BOT"
+      * "EOT"
+      * "PRESERVE_DEFAULT_IGNORABLES"
+      * "REMOVE_DEFAULT_IGNORABLES"
+      * "DO_NOT_INSERT_DOTTED_CIRCLE"
+      * "PRODUCE_UNSAFE_TO_CONCAT"
+      */
+      setFlags: function (flags) {
+        var flagValue = 0
+        flags.forEach(function (s) {
+          flagValue |= _buffer_flag(s);
+        })
+
+        exports.hb_buffer_set_flags(ptr,flagValue);
+      },
+      /**
+      * Set buffer language explicitly.
+      * @param {string} language: The buffer language
+      */
+      setLanguage: function (language) {
+        var str = createAsciiString(language);
+        exports.hb_buffer_set_language(ptr, exports.hb_language_from_string(str.ptr,-1));
+        str.free();
+      },
+      /**
+      * Set buffer script explicitly.
+      * @param {string} script: The buffer script
+      */
+      setScript: function (script) {
+        var str = createAsciiString(script);
+        exports.hb_buffer_set_script(ptr, exports.hb_script_from_string(str.ptr,-1));
+        str.free();
+      },
+
+      /**
+      * Set the Harfbuzz clustering level.
+      *
+      * Affects the cluster values returned from shaping.
+      * @param {number} level: Clustering level. See the Harfbuzz manual chapter
+      * on Clusters.
+      **/
+      setClusterLevel: function (level) {
+        exports.hb_buffer_set_cluster_level(ptr, level)
+      },
+      /**
+      * Return the buffer contents as a JSON object.
+      *
+      * After shaping, this function will return an array of glyph information
+      * objects. Each object will have the following attributes:
+      *
+      *   - g: The glyph ID
+      *   - cl: The cluster ID
+      *   - ax: Advance width (width to advance after this glyph is painted)
+      *   - ay: Advance height (height to advance after this glyph is painted)
+      *   - dx: X displacement (adjustment in X dimension when painting this glyph)
+      *   - dy: Y displacement (adjustment in Y dimension when painting this glyph)
+      *   - flags: Glyph flags like `HB_GLYPH_FLAG_UNSAFE_TO_BREAK` (0x1)
+      **/
+      json: function () {
+        var length = exports.hb_buffer_get_length(ptr);
+        var result = [];
+        var infosPtr = exports.hb_buffer_get_glyph_infos(ptr, 0);
+        var infosPtr32 = infosPtr / 4;
+        var positionsPtr32 = exports.hb_buffer_get_glyph_positions(ptr, 0) / 4;
+        var infos = heapu32.subarray(infosPtr32, infosPtr32 + 5 * length);
+        var positions = heapi32.subarray(positionsPtr32, positionsPtr32 + 5 * length);
+        for (var i = 0; i < length; ++i) {
+          result.push({
+            g: infos[i * 5 + 0],
+            cl: infos[i * 5 + 2],
+            ax: positions[i * 5 + 0],
+            ay: positions[i * 5 + 1],
+            dx: positions[i * 5 + 2],
+            dy: positions[i * 5 + 3],
+            flags: exports.hb_glyph_info_get_glyph_flags(infosPtr + i * 20)
+          });
+        }
+        return result;
+      },
+      /**
+      * Free the object.
+      */
+      destroy: function () { exports.hb_buffer_destroy(ptr); }
+    };
+  }
+
+  /**
+  * Shape a buffer with a given font.
+  *
+  * This returns nothing, but modifies the buffer.
+  *
+  * @param {object} font: A font returned from `createFont`
+  * @param {object} buffer: A buffer returned from `createBuffer` and suitably
+  *   prepared.
+  * @param {object} features: (Currently unused).
+  */
+  function shape(font, buffer, features) {
+    exports.hb_shape(font.ptr, buffer.ptr, 0, 0);
+  }
+
+  /**
+  * Shape a buffer with a given font, returning a JSON trace of the shaping process.
+  *
+  * This function supports "partial shaping", where the shaping process is
+  * terminated after a given lookup ID is reached. If the user requests the function
+  * to terminate shaping after an ID in the GSUB phase, GPOS table lookups will be
+  * processed as normal.
+  *
+  * @param {object} font: A font returned from `createFont`
+  * @param {object} buffer: A buffer returned from `createBuffer` and suitably
+  *   prepared.
+  * @param {object} features: A dictionary of OpenType features to apply.
+  * @param {number} stop_at: A lookup ID at which to terminate shaping.
+  * @param {number} stop_phase: Either 0 (don't terminate shaping), 1 (`stop_at`
+      refers to a lookup ID in the GSUB table), 2 (`stop_at` refers to a lookup
+      ID in the GPOS table).
+  */
+
+  function shapeWithTrace(font, buffer, features, stop_at, stop_phase) {
+    var bufLen = 1024 * 1024;
+    var traceBuffer = exports.malloc(bufLen);
+    var featurestr = createAsciiString(features);
+    var traceLen = exports.hbjs_shape_with_trace(font.ptr, buffer.ptr, featurestr.ptr, stop_at, stop_phase, traceBuffer, bufLen);
+    featurestr.free();
+    var trace = utf8Decoder.decode(heapu8.subarray(traceBuffer, traceBuffer + traceLen - 1));
+    exports.free(traceBuffer);
+    return JSON.parse(trace);
+  }
+
+  return {
+    createBlob: createBlob,
+    createFace: createFace,
+    createFont: createFont,
+    createBuffer: createBuffer,
+    shape: shape,
+    shapeWithTrace: shapeWithTrace
+  };
+};
+
+// Should be replaced with something more reliable
+try { module.exports = hbjs; } catch(e) {}
+
 /* Quran Statistics engine: pure counting, search and number functions.
    Runs in the browser (global QS) and in Node (module.exports) for tests. */
 (function (root, factory) {
@@ -915,6 +1392,10 @@ window.QS_I18N = {
   wordSystemHelp: ['البسملة تزيد كل سورة 4 كلمات و19 حرفًا (عدا الفاتحة والتوبة). فصل الواو يجعل كلمات حفص 86967 بدل 77432.', 'The basmala adds 4 words and 19 letters to each surah (except Al-Fatiha and At-Tawba). Splitting the waw gives 86,967 Hafs words instead of 77,432.'],
   noBasmalaHelp: ['البسملة ليست آية مرقّمة في هذه الرواية، فلا تتوفر إضافتها.', 'The basmala is not a numbered ayah in this riwaya, so it cannot be added.'],
   digits: ['الأرقام', 'Digits'], restoreDefaults: ['الافتراضي', 'Defaults'], switched28: ['تحوّل العدّ إلى نظام 28 حرفًا ليوافق هذا الرسم', 'Counting switched to 28 letters to match this script'],
+  renderTitle: ['رسم نص ورش وقالون', 'Drawing of Warsh and Qalun text'],
+  render_auto: ['تلقائي', 'Automatic'], render_browser: ['رسم المتصفح', 'Browser shaping'], render_hb: ['محرك HarfBuzz المضمّن', 'Built-in HarfBuzz'],
+  renderHelp: ['متصفح سفاري وكل متصفحات آيفون وآيباد تُسقط حركات خطَّي ورش وقالون على السطر. الوضع التلقائي يكشف ذلك ويرسم النص بمحرك HarfBuzz المضمّن فيظهر كما في كروم وفايرفوكس.', 'Safari, and every browser on iPhone and iPad, drops the tashkil of the Warsh and Qalun fonts onto the baseline. Automatic detects this and draws the text with the built-in HarfBuzz engine, so it looks as it does in Chrome and Firefox.'],
+  hbFailed: ['تعذّر تشغيل محرك الرسم المضمّن؛ يُعرض النص برسم المتصفح', 'The built-in text engine could not start; showing the browser\'s own shaping'],
   errGeneric: ['حدث خطأ:', 'Something went wrong:'], errBoot: ['تعذّر تشغيل التطبيق:', 'The app could not start:'], errLoad: ['تعذّر تحميل البيانات ({0})', 'Could not load data ({0})'],
   errOldBrowser: ['هذا المتصفح قديم. استعمل إصدارًا حديثًا من Chrome أو Edge أو Firefox أو Safari.', 'This browser is too old. Use a current Chrome, Edge, Firefox or Safari.'],
   aboutTitle: ['عن مِعداد', 'About Midad'],
@@ -929,6 +1410,7 @@ window.QS_I18N = {
   conv5: ['النقط تُعدّ بحسب شكل الحرف: ب1 ت2 ث3 ج1 خ1 ذ1 ز1 ش3 ض1 ظ1 غ1 ف1 ق2 ن1 ي2 ة2، والألف المقصورة والياء المهموزة دون نقط.', 'Dots are counted by letter shape: ب1 ت2 ث3 ج1 خ1 ذ1 ز1 ش3 ض1 ظ1 غ1 ف1 ق2 ن1 ي2 ة2; alif maqsura and ya with hamza carry none.'],
   conv6: ['عدد الكلمات دون تكرار يُحسب على الكلمة كما كُتبت، وعلامة الوقف جزء منها ما لم تُفعّل «تجاهل علامات الوقف».', 'Distinct words are compared as written, and a pause mark is part of the word unless "Ignore pause marks" is on.'],
   conv7: ['الأحزاب والأرباع غير متوفرة لروايتَي البزي وقنبل لاختلاف ترقيم المصدر.', 'Hizb and quarter divisions are not available for the Bazzi and Qunbul riwayat, because the source numbering differs.'],
+  conv8: ['في سفاري وعلى آيفون وآيباد يُرسم نص ورش وقالون بمحرك HarfBuzz المضمّن لأن محرك النصوص هناك لا يضع حركات هذين الخطين في مواضعها. النص المرسوم بهذه الطريقة لا يُحدَّد بالفأرة؛ استعمل أزرار النسخ.', 'In Safari and on iPhone and iPad, Warsh and Qalun text is drawn with the built-in HarfBuzz engine, because the text engine there does not put the tashkil of these two fonts in place. Text drawn this way cannot be selected with the pointer; use the copy buttons.'],
   searchGuideTitle: ['رموز البحث', 'Search symbols'],
   sg1: ['؟ يقابل حرفًا واحدًا: ح؟ح؟ يجد حصحص.', '؟ matches one letter: ح؟ح؟ finds حصحص.'],
   sg2: ['* يقابل أي عدد من الحروف داخل الكلمة، وإذا وقع وحده بين كلمتين قابل كلمة كاملة.', '* matches any run of letters inside a word; standing alone between two words it matches one whole word.'],
@@ -940,6 +1422,7 @@ window.QS_I18N = {
   src2: ['الجذور والصرف: المدونة القرآنية العربية، رخصة GNU GPL.', 'Roots and grammar: Quranic Arabic Corpus, GNU GPL.'],
   src3: ['ترتيب النزول والأحزاب: quran-meta، رخصة MIT.', 'Revelation order and hizb divisions: quran-meta, MIT.'],
   src4: ['خطوط الواجهة: Reem Kufi و IBM Plex Sans Arabic، رخصة SIL OFL.', 'Interface fonts: Reem Kufi and IBM Plex Sans Arabic, SIL OFL.'],
+  src6: ['محرك تشكيل النصوص HarfBuzz (WebAssembly)، رخصة MIT.', 'HarfBuzz text shaping engine (WebAssembly), MIT.'],
   src5: ['راجع شروط كل مصدر قبل إعادة نشر التطبيق.', 'Check each source\'s terms before redistributing the app.'],
   missingTitle: ['ما ليس في هذا الإصدار', 'Not in this version'],
   missing0: ['البرنامج الأصلي واسع جدًّا. هذا الإصدار يغطّي أساسه، وينقصه:', 'The original program is very large. This version covers its core, and lacks:'],
@@ -961,7 +1444,7 @@ const store = {
 };
 const DEFAULT_LOPTS = { mode: '28', ta: 'ه', maqsura: 'ي', hamzaAs: 'seat', floatHamza: false, nabra: false, wasla: 'alif' };
 const S = {
-  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'),
+  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'), render: store.get('render', 'auto'),
   riwaya: store.get('riwaya', 'hafs'), view: store.get('view', 'uth'),
   vopts: Object.assign({ basmala: false, splitWaw: false }, store.get('vopts', {})),
   lopts: Object.assign({}, DEFAULT_LOPTS, store.get('lopts', {})),
@@ -1167,7 +1650,7 @@ function dataTable(o) {                   // {cols, rows, total, sortKey, dir, o
     onclick: o.onSort && c.sort !== false ? () => o.onSort(c.key) : null
   }, c.label)));
   const body = h('tbody', null, o.rows.slice(page * per, (page + 1) * per).map(r => h('tr', { onclick: o.onRow ? () => o.onRow(r) : null },
-    o.cols.map(c => h('td', { class: c.num ? 'n' : c.q ? qclass() : '' }, c.render ? c.render(r) : c.num ? fmt(r[c.key]) : r[c.key])))));
+    o.cols.map(c => h('td', { class: c.num ? 'n' : c.q ? qclass() : '' }, c.q ? qnode(c.render ? c.render(r) : r[c.key]) : c.render ? c.render(r) : c.num ? fmt(r[c.key]) : r[c.key])))));
   const foot = o.total ? h('tfoot', null, h('tr', { class: 'tot' }, o.cols.map((c, i) => h('td', { class: c.num ? 'n' : '' },
     i === 0 ? t('total') : c.sum ? fmt(o.rows.reduce((a, r) => a + (r[c.key] || 0), 0)) : '')))) : null;
   return h('div', null,
@@ -1219,6 +1702,124 @@ function dialog(title, body, actions) {
   return close;
 }
 
+/* ---- HarfBuzz rendering of mushaf text ----
+   Apple's text engine (Safari on macOS, and every browser on iOS) does not attach the tashkil of the Warsh and
+   Qalun fonts to their letters: the marks drop onto the baseline. Chromium and Firefox shape with HarfBuzz and
+   are right. Where the browser gets it wrong, the app shapes these two fonts itself with HarfBuzz (WebAssembly)
+   and draws the glyph outlines as SVG, one inline picture per word so lines still wrap. The font files are used
+   exactly as published. */
+const HB_FONTS = { warsh: true, qaloon: true };
+const HBR = { api: null, loading: {}, fonts: {}, verdict: {}, checking: {}, failed: false };
+const SVGNS = 'http://www.w3.org/2000/svg';
+
+function appleEngine() {
+  const ua = navigator.userAgent || '';
+  return /AppleWebKit/.test(ua) && (!/Chrome|Chromium|Edg\//.test(ua) || /iP(hone|ad|od)/.test(ua));
+}
+function b64bytes(s) {
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+/* Does this browser place a fatha, sukun and damma above their letters in the riwaya's font? */
+function engineShapesMarks(r) {
+  const fam = '"QS ' + r + '"', withMarks = 'حَمْدُ', bare = 'حمد';
+  const measure = () => {
+    try {
+      const c = document.createElement('canvas').getContext('2d'); c.font = '120px ' + fam;
+      const a = c.measureText(withMarks).actualBoundingBoxAscent, b = c.measureText(bare).actualBoundingBoxAscent;
+      if (typeof a !== 'number' || typeof b !== 'number' || !(b > 0)) return true;
+      return a > b * 1.2;
+    } catch (e) { return true; }
+  };
+  const loaded = document.fonts && document.fonts.load ? document.fonts.load('120px ' + fam, withMarks) : Promise.resolve();
+  return loaded.then(measure, () => true).then(ok => ok && !appleEngine());
+}
+function hbLoad(r) {
+  if (!HBR.loading[r]) HBR.loading[r] = (async () => {
+    if (!HBR.api) {
+      const res = await WebAssembly.instantiate(b64bytes((await loadPack('hb')).wasm));
+      HBR.api = hbjs(res.instance);
+    }
+    const blob = HBR.api.createBlob(b64bytes((await loadPack('ttf_' + r)).ttf));
+    const face = HBR.api.createFace(blob, 0);
+    HBR.fonts[r] = { font: HBR.api.createFont(face), upem: face.upem || 2048, paths: {} };
+  })().catch(e => { HBR.failed = true; console.error(e); throw e; });
+  return HBR.loading[r];
+}
+function hbWanted() {
+  if (S.view !== 'uth' || !HB_FONTS[S.riwaya] || HBR.failed || S.render === 'browser') return false;
+  return S.render === 'hb' || HBR.verdict[S.riwaya] === false;
+}
+function hbActive() { return hbWanted() && !!HBR.fonts[S.riwaya]; }
+function hbPrepare() {                    // called on every render; starts the check and the load once each
+  const r = S.riwaya;
+  if (!HB_FONTS[r] || HBR.failed) return;
+  if (S.render === 'auto' && !(r in HBR.verdict) && !HBR.checking[r]) {
+    HBR.checking[r] = true;
+    engineShapesMarks(r).then(ok => { HBR.verdict[r] = ok; if (!ok && S.riwaya === r) renderAll(); });
+  }
+  if (hbWanted() && !HBR.fonts[r] && !HBR.loading[r]) hbLoad(r).then(() => { if (S.riwaya === r) renderAll(); }, () => { toast(t('hbFailed')); renderAll(); });
+}
+function hbWord(w, f, hl) {
+  const up = f.upem, top = Math.round(up * 0.8), svg = document.createElementNS(SVGNS, 'svg'), g = document.createElementNS(SVGNS, 'g');
+  svg.setAttribute('viewBox', '0 ' + (-top) + ' ' + w.adv + ' ' + up); svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'width:' + (w.adv / up).toFixed(4) + 'em;height:1em;vertical-align:-0.2em;overflow:visible';
+  g.setAttribute('transform', 'scale(1,-1)');
+  let x = 0, from = -1; const runs = [];
+  for (let i = 0; i < w.gl.length; i++) {
+    const gy = w.gl[i], on = hl ? hl[gy.cl] : 0;
+    if (on && from < 0) from = x;
+    if (!on && from >= 0) { runs.push([from, x]); from = -1; }
+    let d = f.paths[gy.g];
+    if (d === undefined) d = f.paths[gy.g] = f.font.glyphToPath(gy.g);
+    if (d) {
+      const p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', d); p.setAttribute('transform', 'translate(' + (x + gy.dx) + ' ' + gy.dy + ')'); g.appendChild(p);
+    }
+    x += gy.ax;
+  }
+  if (from >= 0) runs.push([from, x]);
+  for (let i = 0; i < runs.length; i++) {
+    const e = document.createElementNS(SVGNS, 'rect');
+    e.setAttribute('x', runs[i][0]); e.setAttribute('y', Math.round(-up * 0.55)); e.setAttribute('width', runs[i][1] - runs[i][0]); e.setAttribute('height', Math.round(up * 1.75));
+    e.setAttribute('class', 'hl'); g.insertBefore(e, g.firstChild);
+  }
+  svg.appendChild(g);
+  return svg;
+}
+function hbNode(str, o) {
+  const f = HBR.fonts[S.riwaya], buf = HBR.api.createBuffer();
+  buf.addText(str); buf.guessSegmentProperties(); HBR.api.shape(f.font, buf);
+  const gl = buf.json(); buf.destroy();
+  let hl = null;
+  if (o && o.ranges && o.ranges.length) {
+    hl = new Uint8Array(str.length + 1);
+    o.ranges.forEach(r => { for (let i = r[0]; i < r[1]; i++) hl[i] = 1; });
+  } else if (o && o.words && o.words.length) {
+    hl = new Uint8Array(str.length + 1); const set = new Set(o.words); let k = 0, at = 0;
+    str.split(' ').forEach(wd => { if (set.has(k)) for (let i = at; i < at + wd.length; i++) hl[i] = 1; at += wd.length + 1; k++; });
+  }
+  const words = []; let cur = null;       // glyphs arrive in visual order, left to right
+  for (let i = 0; i < gl.length; i++) {
+    if (str.charCodeAt(gl[i].cl) === 32) { cur = null; continue; }
+    if (!cur) { cur = { gl: [], adv: 0 }; words.push(cur); }
+    cur.gl.push(gl[i]); cur.adv += gl[i].ax;
+  }
+  words.reverse();                        // logical order, so a right-to-left line lays them out and wraps them
+  const wrap = h('span', { class: 'hbq', role: 'img', 'aria-label': str });
+  words.forEach((w, i) => { if (i) wrap.appendChild(document.createTextNode(' ')); wrap.appendChild(hbWord(w, f, hl)); });
+  return wrap;
+}
+/* Mushaf text for display: plain text for the browser to shape, or HarfBuzz-drawn words. o: {ranges} | {words} */
+function qnode(str, o) {
+  if (typeof str !== 'string') return str;
+  if (hbActive()) { try { return hbNode(str, o); } catch (e) { HBR.failed = true; console.error(e); } }
+  if (o && o.ranges) return markRanges(str, o.ranges);
+  if (o && o.words) return markWords(str, o.words);
+  return str;
+}
+
 /* ---- shell: header, tabs, scope bar, totals ribbon, option dialogs ---- */
 const TABS = ['overview', 'table', 'words', 'search', 'roots', 'tools', 'about'];
 const VIEWS = ['uth', 'bare', 'rasm', 'skel', 'emla'];
@@ -1260,7 +1861,7 @@ function go(tab) {
   renderAll();
 }
 function renderAll() {
-  renderShell(); renderScope();
+  hbPrepare(); renderShell(); renderScope();
   const main = clear($('#main'));
   try { TAB_RENDER[S.tab](main); }
   catch (e) { append(main, [h('div', { class: 'panel note' }, t('errGeneric') + ' ' + e.message)]); console.error(e); }
@@ -1339,7 +1940,7 @@ function openScope() {
 
 /* ---- counting options dialog ---- */
 function openCounting() {
-  const o = Object.assign({}, S.lopts), v = Object.assign({}, S.vopts); let digits = S.digits;
+  const o = Object.assign({}, S.lopts), v = Object.assign({}, S.vopts); let digits = S.digits, render = S.render;
   const body = h('div', { style: 'display:grid;gap:14px' });
   const radio = (name, val, label, cur, set) => h('label', { for: name + '-' + val }, h('input', { type: 'radio', name: name, id: name + '-' + val, checked: cur === val, onchange: () => { set(val); paint(); } }), label);
   const paint = () => {
@@ -1360,11 +1961,14 @@ function openCounting() {
         check('lo-sw', t('splitWaw'), v.splitWaw && S.riwaya === 'hafs', x => { v.splitWaw = x; }, S.riwaya !== 'hafs')),
         h('p', { class: 'muted' }, M.basmala ? t('wordSystemHelp') : t('noBasmalaHelp'))),
       h('div', null, h('h3', null, t('digits')), h('div', { class: 'checks' },
-        radio('lo-dg', 'latn', '0123456789', digits, x => { digits = x; }), radio('lo-dg', 'arab', '٠١٢٣٤٥٦٧٨٩', digits, x => { digits = x; })))]);
+        radio('lo-dg', 'latn', '0123456789', digits, x => { digits = x; }), radio('lo-dg', 'arab', '٠١٢٣٤٥٦٧٨٩', digits, x => { digits = x; }))),
+      h('div', null, h('h3', null, t('renderTitle')), h('div', { class: 'checks' },
+        radio('lo-rn', 'auto', t('render_auto'), render, x => { render = x; }), radio('lo-rn', 'browser', t('render_browser'), render, x => { render = x; }), radio('lo-rn', 'hb', t('render_hb'), render, x => { render = x; })),
+        h('p', { class: 'muted' }, t('renderHelp')))]);
   };
   paint();
-  dialog(t('countingOptions'), body, [[t('restoreDefaults'), () => { Object.assign(o, DEFAULT_LOPTS); v.basmala = false; v.splitWaw = false; paint(); return false; }], [t('apply'), () => {
-    S.lopts = o; S.vopts = v; S.digits = digits; store.set('lopts', o); store.set('vopts', v); store.set('digits', digits);
+  dialog(t('countingOptions'), body, [[t('restoreDefaults'), () => { Object.assign(o, DEFAULT_LOPTS); v.basmala = false; v.splitWaw = false; render = 'auto'; paint(); return false; }], [t('apply'), () => {
+    S.lopts = o; S.vopts = v; S.digits = digits; S.render = render; store.set('lopts', o); store.set('vopts', v); store.set('digits', digits); store.set('render', render);
     (v.splitWaw && S.riwaya === 'hafs' ? needMorph() : Promise.resolve()).then(renderAll, e => { toast(e.message); });
   }, 'primary']]);
 }
@@ -1543,7 +2147,7 @@ function openUnit(r) {
   add(t('location'), [t('unit_juz') + ' ' + fmt(M.juzOf[a0]), M.rubOf ? t('unit_hizb') + ' ' + fmt(Math.ceil(M.rubOf[a0] / 4)) : null, t('unit_page') + ' ' + fmt(M.pageOf[a0]), r.type].filter(Boolean).join(' · '));
   add(t('factorization'), factorText(st.letters) + ' · ' + t('words') + ' ' + factorText(st.words));
   dialog(title, h('div', { style: 'display:grid;gap:14px' }, kv, letterTiles(st, st.letters, null),
-    h('div', null, shown.map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: qclass() }, c.disp[a]))),
+    h('div', null, shown.map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: qclass() }, qnode(c.disp[a])))),
       r.ayahs.length > shown.length ? h('p', { class: 'muted' }, t('moreAyahs', fmt(r.ayahs.length - shown.length))) : null)),
     [[t('useAsScope'), () => { setScope(r.ayahs, title); renderAll(); }], [t('copyText'), () => { copyText(r.ayahs.map(a => c.disp[a]).join('\n')); return false; }]]);
 }
@@ -1654,7 +2258,7 @@ function renderSearch(main) {
     h('div', { class: 'row' }, box, button(t('searchGo'), () => { runSearch(); renderAll(); }, 'primary')),
     h('div', { class: 'row', style: 'margin-top:8px' },
       key('؟', '؟', t('symAny')), key('*', '*', t('symMany')), key('.', ' . ', t('symAnd')), key('،', ' ، ', t('symOr')), key('−', ' -', t('symNot')),
-      ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].map(m => button('ـ' + m, () => insertAtCursor(box, m), 'small', { style: 'font-family:var(--quran);font-size:1.2rem;min-width:38px' }))),
+      ['َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ً', 'ٌ', 'ٍ'].map(m => button('ـ' + m, () => insertAtCursor(box, m), 'small', { style: 'font-size:1.2rem;min-width:38px' }))),
     h('div', { class: 'row', style: 'margin-top:12px' },
       select('sr-bound', [['any', t('posAny')], ['word', t('posWhole')], ['start', t('posStart')], ['end', t('posEnd')], ['ayahStart', t('posAyahStart')], ['ayahEnd', t('posAyahEnd')]], s.boundary, v => { s.boundary = v; if (s.res) { runSearch(); renderAll(); } }, t('matchPosition')),
       h('div', { class: 'checks' },
@@ -1680,7 +2284,7 @@ function renderSearch(main) {
         res.hits.length ? exportButtons(data, 'quran-search') : null),
       res.hits.length ? null : h('p', { class: 'note' }, t('noResults')),
       res.hits.slice(page * per, (page + 1) * per).map(x => h('div', { class: 'ayah' },
-        h('div', { class: 'ref' }, h('span', null, ref(x.a)), h('span', null, t('timesN', fmt(x.r.length)))), h('div', { class: qclass() }, markRanges(c.disp[x.a], x.r)))),
+        h('div', { class: 'ref' }, h('span', null, ref(x.a)), h('span', null, t('timesN', fmt(x.r.length)))), h('div', { class: qclass() }, qnode(c.disp[x.a], { ranges: x.r })))),
       pager(page, pages, res.hits.length, p => { s.page = p; renderAll(); window.scrollTo(0, 0); }))]);
 }
 
@@ -1967,14 +2571,15 @@ function renderAbout(main) {
   append(main, [
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('aboutTitle')), p('about1'), p('about2'), h('p', { class: 'note' }, t('about3')))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('conventionsTitle')),
-      ul(['conv1', 'conv2', 'conv3', 'conv4', 'conv5', 'conv6', 'conv7']))),
+      ul(['conv1', 'conv2', 'conv3', 'conv4', 'conv5', 'conv6', 'conv7', 'conv8']))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('searchGuideTitle')), ul(['sg1', 'sg2', 'sg3', 'sg4', 'sg5']))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('sourcesTitle')),
       h('ul', null,
         h('li', null, t('src1') + ' ', link('https://qurancomplex.gov.sa/techquran/dev/', 'qurancomplex.gov.sa')),
         h('li', null, t('src2') + ' ', link('https://corpus.quran.com', 'corpus.quran.com'), ' · ', link('https://github.com/mustafa0x/quran-morphology', 'quran-morphology')),
         h('li', null, t('src3') + ' ', link('https://github.com/quran-center/quran-meta', 'quran-meta')),
-        h('li', null, t('src4'))),
+        h('li', null, t('src4')),
+        h('li', null, t('src6') + ' ', link('https://github.com/harfbuzz/harfbuzzjs', 'harfbuzzjs'))),
       p('src5'))),
     h('section', { class: 'panel' }, h('div', { class: 'prose' }, h('h2', null, t('missingTitle')), p('missing0'), ul(['missing1', 'missing2', 'missing3', 'missing4', 'missing5', 'missing6'])))]);
 }

@@ -96,7 +96,7 @@ function openUnit(r) {
   add(t('location'), [t('unit_juz') + ' ' + fmt(M.juzOf[a0]), M.rubOf ? t('unit_hizb') + ' ' + fmt(Math.ceil(M.rubOf[a0] / 4)) : null, t('unit_page') + ' ' + fmt(M.pageOf[a0]), r.type].filter(Boolean).join(' · '));
   add(t('factorization'), factorText(st.letters) + ' · ' + t('words') + ' ' + factorText(st.words));
   dialog(title, h('div', { style: 'display:grid;gap:14px' }, kv, letterTiles(st, st.letters, null),
-    h('div', null, shown.map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: qclass() }, c.disp[a]))),
+    h('div', null, shown.map(a => h('div', { class: 'ayah' }, h('div', { class: 'ref' }, ref(a)), h('div', { class: qclass() }, qnode(c.disp[a])))),
       r.ayahs.length > shown.length ? h('p', { class: 'muted' }, t('moreAyahs', fmt(r.ayahs.length - shown.length))) : null)),
     [[t('useAsScope'), () => { setScope(r.ayahs, title); renderAll(); }], [t('copyText'), () => { copyText(r.ayahs.map(a => c.disp[a]).join('\n')); return false; }]]);
 }

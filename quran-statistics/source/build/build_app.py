@@ -17,6 +17,7 @@ UI = [  # family, weight, subset, file
 ]
 RIWAYAT = ['hafs', 'shouba', 'warsh', 'qaloon', 'doori', 'soosi', 'bazzi', 'qumbul']
 PACKS = ['meta'] + ['riwaya_' + r for r in RIWAYAT] + ['morph']
+PACKS += [n for n in ('hb', 'ttf_warsh', 'ttf_qaloon') if os.path.exists(os.path.join(GEN, n + '.json.gz'))]
 
 def read(p): return open(p, encoding='utf-8').read()
 def b64(p): return base64.b64encode(open(p, 'rb').read()).decode('ascii')
@@ -39,7 +40,8 @@ def font_css(embed):
 
 def scripts():
     app = '\n'.join(read(p) for p in sorted(glob.glob(os.path.join(SRC, 'app', '*.js'))))
-    js = read(os.path.join(SRC, 'engine.js')) + '\n' + read(os.path.join(SRC, 'i18n.js')) + '\n(function () {\n"use strict";\n' + app + '\n})();\n'
+    hb = os.path.join(GEN, 'hbjs.js')
+    js = (read(hb) + '\n' if os.path.exists(hb) else '') + read(os.path.join(SRC, 'engine.js')) + '\n' + read(os.path.join(SRC, 'i18n.js')) + '\n(function () {\n"use strict";\n' + app + '\n})();\n'
     assert '</script' not in js.lower()
     return js
 

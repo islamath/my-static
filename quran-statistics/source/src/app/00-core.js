@@ -6,7 +6,7 @@ const store = {
 };
 const DEFAULT_LOPTS = { mode: '28', ta: 'ه', maqsura: 'ي', hamzaAs: 'seat', floatHamza: false, nabra: false, wasla: 'alif' };
 const S = {
-  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'),
+  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'), render: store.get('render', 'auto'),
   riwaya: store.get('riwaya', 'hafs'), view: store.get('view', 'uth'),
   vopts: Object.assign({ basmala: false, splitWaw: false }, store.get('vopts', {})),
   lopts: Object.assign({}, DEFAULT_LOPTS, store.get('lopts', {})),
@@ -212,7 +212,7 @@ function dataTable(o) {                   // {cols, rows, total, sortKey, dir, o
     onclick: o.onSort && c.sort !== false ? () => o.onSort(c.key) : null
   }, c.label)));
   const body = h('tbody', null, o.rows.slice(page * per, (page + 1) * per).map(r => h('tr', { onclick: o.onRow ? () => o.onRow(r) : null },
-    o.cols.map(c => h('td', { class: c.num ? 'n' : c.q ? qclass() : '' }, c.render ? c.render(r) : c.num ? fmt(r[c.key]) : r[c.key])))));
+    o.cols.map(c => h('td', { class: c.num ? 'n' : c.q ? qclass() : '' }, c.q ? qnode(c.render ? c.render(r) : r[c.key]) : c.render ? c.render(r) : c.num ? fmt(r[c.key]) : r[c.key])))));
   const foot = o.total ? h('tfoot', null, h('tr', { class: 'tot' }, o.cols.map((c, i) => h('td', { class: c.num ? 'n' : '' },
     i === 0 ? t('total') : c.sum ? fmt(o.rows.reduce((a, r) => a + (r[c.key] || 0), 0)) : '')))) : null;
   return h('div', null,

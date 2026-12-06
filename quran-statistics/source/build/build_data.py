@@ -23,6 +23,8 @@ RIWAYAT = [
     ('qumbul', 'qumbul/data/QumbulData_v07.json', 'Qunbul', 'qumbul/font/qumbul.7.woff2', 'قنبل عن ابن كثير',     'Qunbul from Ibn Kathir',  0x6E1),
 ]
 
+HB_FONTS = ('warsh', 'qaloon')   # fonts drawn through HarfBuzz where the browser's shaping fails
+
 
 def clean_ayah(t):
     t = t.replace('‏', '').replace('‍', '').replace('﻿', '')
@@ -81,6 +83,7 @@ def main():
     ap.add_argument('--kfgqpc', required=True); ap.add_argument('--morph', required=True)
     ap.add_argument('--meta', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--reference', help='optional text file (one ayah per line) used only to report differences')
+    ap.add_argument('--hb', help='unpacked npm package harfbuzzjs@0.3.6 (hb.wasm, hbjs.js, LICENSE)')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     report = []
@@ -223,6 +226,18 @@ def main():
     import shutil
     for rid, f, mprefix, font, ar, en, sukun in RIWAYAT:
         shutil.copyfile(os.path.join(a.kfgqpc, font), os.path.join(a.out, 'font_' + rid + '.woff2'))
+    # HarfBuzz (WebAssembly) and the unconverted fonts it shapes with, for browsers whose own shaping
+    # misplaces the tashkil of these two fonts. The font files are stored exactly as published.
+    if a.hb:
+        import base64
+        dump('hb', {'wasm': base64.b64encode(open(os.path.join(a.hb, 'hb.wasm'), 'rb').read()).decode('ascii')})
+        lic = open(os.path.join(a.hb, 'LICENSE'), encoding='utf-8').read().strip()
+        js = open(os.path.join(a.hb, 'hbjs.js'), encoding='utf-8').read()
+        open(os.path.join(a.out, 'hbjs.js'), 'w', encoding='utf-8').write('/* harfbuzzjs 0.3.6, https://github.com/harfbuzz/harfbuzzjs\n' + lic.replace('*/', '* /') + '\n*/\n' + js)
+        for rid, f, mprefix, font, ar, en, sukun in RIWAYAT:
+            if rid in HB_FONTS:
+                ttf = os.path.join(a.kfgqpc, font[:-len('.woff2')] + '.ttf')
+                dump('ttf_' + rid, {'ttf': base64.b64encode(open(ttf, 'rb').read()).decode('ascii')})
     open(os.path.join(a.out, 'build-report.txt'), 'w', encoding='utf-8').write('\n'.join(report) + '\n')
 
 
