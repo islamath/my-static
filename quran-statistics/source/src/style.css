@@ -7,14 +7,16 @@
   --quran: "QS Mushaf", "Amiri Quran", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
   color-scheme: light;
 }
+/* Dark applies when the person picked it (data-qs-theme="dark"), or picked nothing and the host page
+   (data-theme) or, failing that, the system asks for it. data-qs-theme="light" always wins for light. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme="light"]):not([data-qs-theme="light"]) {
     --paper: #0D1413; --surface: #151E1D; --sunk: #1B2726; --ink: #E2EAE7; --muted: #94A5A1; --line: #2B3A38;
     --accent: #8FBAF2; --accent-ink: #0D1413; --teal: #5FC3AE; --gold: #EDBE45; --gold-soft: #4B3B0E; --bad: #F08A76; --ribbon: #1F2D2B; --ribbon-ink: #E2EAE7;
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"]:not([data-qs-theme="light"]), :root[data-qs-theme="dark"] {
   --paper: #0D1413; --surface: #151E1D; --sunk: #1B2726; --ink: #E2EAE7; --muted: #94A5A1; --line: #2B3A38;
   --accent: #8FBAF2; --accent-ink: #0D1413; --teal: #5FC3AE; --gold: #EDBE45; --gold-soft: #4B3B0E; --bad: #F08A76; --ribbon: #1F2D2B; --ribbon-ink: #E2EAE7;
   color-scheme: dark;

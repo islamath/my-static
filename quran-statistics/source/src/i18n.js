@@ -2,6 +2,7 @@
 window.QS_I18N = {
   appTitle: ['مِعداد القرآن', 'Midad Quran Counter'],
   tagline: ['إحصاء سور القرآن الكريم وآياته وكلماته وحروفه', 'Counts of the surahs, verses, words and letters of the Quran'],
+  theme: ['المظهر', 'Theme'], theme_auto: ['تلقائي', 'Auto'], theme_light: ['فاتح', 'Light'], theme_dark: ['داكن', 'Dark'],
   riwaya: ['الرواية', 'Riwaya'], script: ['الرسم', 'Script'], countingOptions: ['خيارات العدّ', 'Counting options'],
   install: ['تثبيت كتطبيق', 'Install as app'], openApp: ['فتح التطبيق', 'Open app'], installFailed: ['تعذّر التثبيت', 'Could not install'],
   view_uth: ['العثماني بالتشكيل', 'Uthmani with tashkil'], view_bare: ['العثماني دون تشكيل', 'Uthmani without tashkil'],

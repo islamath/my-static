@@ -6,7 +6,7 @@ const store = {
 };
 const DEFAULT_LOPTS = { mode: '28', ta: 'ه', maqsura: 'ي', hamzaAs: 'seat', floatHamza: false, nabra: false, wasla: 'alif' };
 const S = {
-  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'), render: store.get('render', 'auto'),
+  lang: store.get('lang', 'ar'), digits: store.get('digits', 'latn'), render: store.get('render', 'auto'), theme: store.get('theme', 'auto'),
   riwaya: store.get('riwaya', 'hafs'), view: store.get('view', 'uth'),
   vopts: Object.assign({ basmala: false, splitWaw: false }, store.get('vopts', {})),
   lopts: Object.assign({}, DEFAULT_LOPTS, store.get('lopts', {})),

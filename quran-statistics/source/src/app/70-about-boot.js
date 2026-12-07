@@ -30,6 +30,9 @@ function drawIcon() {                     // app icon for the installed desktop 
 const TAB_RENDER = { overview: renderOverview, table: renderTable, words: renderWords, search: renderSearch, roots: renderRoots, tools: renderTools, about: renderAbout };
 async function boot() {
   try {
+    if (S.theme !== 'auto' && S.theme !== 'light' && S.theme !== 'dark') S.theme = 'auto';
+    applyTheme();
+    try { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyTheme); else if (mq.addListener) mq.addListener(applyTheme); } catch (e) { /* no media queries */ }
     META = await loadPack('meta');
     if (!META.riwayat.some(r => r.id === S.riwaya)) S.riwaya = 'hafs';
     M = await getMushaf(S.riwaya);

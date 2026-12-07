@@ -23,7 +23,7 @@ Needs a browser from 2023 or later (Chrome/Edge 80+, Firefox 113+, Safari 16.4+)
 - Search with optional tashkil, wildcards (`؟`, `*`), and / or / not, word and ayah boundaries, and unify options.
 - Roots, lemmas and about 75 grammatical categories for Hafs.
 - Tools: prime factorization, divisors, prime and composite ranks, bases, decimal periods, letter codes (abjad numerals, eastern and Maghribi, alphabetical, abjad order, custom), statistics of pasted text, riwaya totals.
-- Arabic and English interface, light and dark themes.
+- Arabic and English interface; light, dark and automatic themes, switched from the header.
 - Warsh and Qalun text is drawn with a built-in HarfBuzz engine where the browser's own shaping misplaces the tashkil (Safari, and every browser on iPhone and iPad).
 
 ## Checked figures (Hafs)
