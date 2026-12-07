@@ -10,6 +10,7 @@ function renderShell() {
   append(ctl, [
     select('sel-riwaya', META.riwayat.map(r => [r.id, S.lang === 'ar' ? r.ar : r.en]), S.riwaya, changeRiwaya, t('riwaya')),
     select('sel-view', VIEWS.filter(v => v !== 'emla' || M.emla).map(v => [v, t('view_' + v)]), S.view, changeView, t('script')),
+    select('sel-theme', [['auto', t('theme_auto')], ['light', t('theme_light')], ['dark', t('theme_dark')]], S.theme, changeTheme, t('theme')),
     button(t('countingOptions'), openCounting),
     button(S.lang === 'ar' ? 'English' : 'العربية', () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; store.set('lang', S.lang); renderAll(); }),
     DESKTOP ? button(t(DESKTOP.mode === 'open' ? 'openApp' : 'install'), () => {
@@ -56,6 +57,16 @@ function changeView(v) {
   S.view = v; store.set('view', v);
   if ((v === 'rasm' || v === 'skel') && S.lopts.mode !== '28') { S.lopts.mode = '28'; store.set('lopts', S.lopts); toast(t('switched28')); }
   S.search.res = null; renderAll();
+}
+/* Theme: 'auto' leaves the choice to the host page or the system; 'light' and 'dark' force it. */
+function applyTheme() {
+  const root = document.documentElement;
+  if (S.theme === 'light' || S.theme === 'dark') root.setAttribute('data-qs-theme', S.theme); else root.removeAttribute('data-qs-theme');
+  const meta = $('meta[name="theme-color"]'), surface = getComputedStyle(root).getPropertyValue('--surface').trim();
+  if (meta && surface) meta.setAttribute('content', surface);
+}
+function changeTheme(v) {
+  S.theme = v === 'light' || v === 'dark' ? v : 'auto'; store.set('theme', S.theme); applyTheme();
 }
 function applyFont() {
   document.documentElement.style.setProperty('--quran', '"QS ' + S.riwaya + '", "Amiri Quran", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif');
