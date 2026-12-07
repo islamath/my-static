@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس التطبيقات</title>
+<meta name="description" content="فهرس تطبيقات صغيرة تعمل في المتصفح: للقرآن الكريم والتجويد، وأدوات أخرى.">
+<meta name="theme-color" content="#01696F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Fonts are the ones the quran-statistics app already ships; the page falls back to system fonts without them. */
+@font-face { font-family: "Reem Kufi"; font-weight: 500; font-display: swap; src: url("quran-statistics/fonts/reem-kufi-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Reem Kufi"; font-weight: 600; font-display: swap; src: url("quran-statistics/fonts/reem-kufi-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Reem Kufi"; font-weight: 500 600; font-display: swap; src: url("quran-statistics/fonts/reem-kufi-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url("quran-statistics/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url("quran-statistics/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+:root {
+  /* Layout: one column set like a book's contents page: numbered entries, dotted leaders, and the folder where a page number would be. */
+  --paper: #F2F5F2; --ink: #0F2E2C; --muted: #536865; --line: #C7D3CF; --tint: #E5EDE9; --accent: #01696F; --gold: #A8762F;
+  --display: "Reem Kufi", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0B1615; --ink: #E4EDEA; --muted: #93A7A3; --line: #25403C; --tint: #12241F; --accent: #5CC9B9; --gold: #E3BB73; color-scheme: dark; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.7 var(--body); -webkit-text-size-adjust: 100%; }
+main { max-width: 800px; margin: 0 auto; padding: clamp(28px, 7vw, 76px) 20px 72px; }
+
+.mast { display: flex; align-items: center; gap: 18px; padding-bottom: 22px; border-bottom: 3px double var(--gold); }
+.mast img { width: 60px; height: 60px; flex: none; border-radius: 13px; }
+h1 { margin: 0; font: 600 clamp(2.5rem, 9vw, 3.9rem)/1.15 var(--display); text-wrap: balance; }
+.sub { margin: 4px 0 0; max-width: 56ch; }
+.en { direction: ltr; unicode-bidi: isolate; text-align: right; color: var(--muted); font-size: .92rem; text-wrap: balance; }
+
+h2 { display: flex; align-items: center; gap: 12px; margin: 38px 0 4px; font: 500 1.08rem/1.6 var(--display); color: var(--muted); }
+h2 span { font: 400 .74rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+ol { list-style: none; margin: 0; padding: 0; }
+.entry { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding: 16px 12px; margin-inline: -12px; border-radius: 10px; transition: background-color .15s; }
+.entry + .entry::before { content: ""; position: absolute; inset-inline: 12px; top: 0; height: 1px; background: var(--line); }
+.entry:hover, .entry:focus-within { background: var(--tint); }
+.no { width: 44px; height: 44px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; font: 500 1.25rem/1 var(--display); box-shadow: inset 0 0 0 1.5px var(--gold); transition: box-shadow .15s; }
+.entry:hover .no, .entry:focus-within .no { box-shadow: inset 0 0 0 3px var(--gold); }
+.head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.title { font: 500 1.42rem/1.5 var(--display); color: var(--ink); text-decoration: none; }
+.entry:hover .title, .entry:focus-within .title { color: var(--accent); }
+.title::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.title:focus-visible { outline: none; }
+.title:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lead { flex: 1 1 20px; min-width: 14px; border-bottom: 2px dotted var(--line); transform: translateY(-.32em); }
+.path { flex: 0 1 auto; min-width: 0; font: 400 .8rem/1.4 var(--mono); color: var(--muted); direction: ltr; unicode-bidi: isolate; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry p { margin: 2px 0 0; text-wrap: pretty; }
+.entry .more { font-size: .92rem; margin-top: 8px; }
+.more a { position: relative; z-index: 1; color: var(--accent); text-underline-offset: 3px; }
+.more a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .mast img { width: 48px; height: 48px; }
+  .entry { grid-template-columns: 38px minmax(0, 1fr); gap: 0 12px; }
+  .no { width: 38px; height: 38px; font-size: 1.1rem; }
+  .head { flex-wrap: wrap; gap: 0 10px; }
+  .lead { display: none; }
+  .path { flex-basis: 100%; text-align: right; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <img src="favicon.svg" alt="" width="60" height="60">
+    <div>
+      <h1>الفهرس</h1>
+      <p class="sub">تطبيقات صغيرة تعمل في المتصفح: للقرآن الكريم والتجويد، وأدوات أخرى.</p>
+      <p class="sub en" lang="en">Small browser apps for the Quran and tajwid, and other tools.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="s-quran">
+    <h2 id="s-quran">القرآن الكريم <span lang="en">Quran</span></h2>
+    <ol role="list">
+      <li class="entry">
+        <span class="no" aria-hidden="true">١</span>
+        <div>
+          <div class="head"><a class="title" href="3amal-ayat/">العمل بالآيات</a><span class="lead" aria-hidden="true"></span><span class="path">3amal-ayat/</span></div>
+          <p>١٩٨٠ عملًا مستخرجًا من كتاب «القرآن تدبر وعمل»، مرتبة على السور، مع البحث ومتابعة ما أُنجز منها.</p>
+          <p class="en" lang="en">1,980 practical tasks drawn from the book «القرآن تدبر وعمل», arranged by surah, with search and progress tracking.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="no" aria-hidden="true">٢</span>
+        <div>
+          <div class="head"><a class="title" href="quran_motivation_ar.html">محفزات يومية لطالب حفظ القرآن ولحافظه</a><span class="lead" aria-hidden="true"></span><span class="path">quran_motivation_ar.html</span></div>
+          <p>تجديد النية، وبرنامج يومي مختصر، ووصايا تعين على الثبات في الحفظ والمراجعة.</p>
+          <p class="en" lang="en">Daily motivation for memorizing the Quran: renewing intention, a short daily routine, and advice on review.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="no" aria-hidden="true">٣</span>
+        <div>
+          <div class="head"><a class="title" href="quran-statistics/">مِعداد القرآن</a><span class="lead" aria-hidden="true"></span><span class="path">quran-statistics/</span></div>
+          <p>إحصاء السور والآيات والكلمات والحروف بثماني روايات، مع البحث والجذور وأدوات الأعداد.</p>
+          <p class="en" lang="en">Counts of surahs, ayahs, words and letters in eight riwayat, with search, roots and number tools.</p>
+          <p class="more"><a href="quran-statistics/Midad-Quran-Counter.html" download>تنزيل نسخة الملف الواحد، تعمل دون اتصال (نحو ٦ ميغابايت)</a></p>
+          <p class="en" lang="en">Download: the single-file copy that works offline, about 6 MB.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s-tajwid">
+    <h2 id="s-tajwid">التجويد <span lang="en">Tajwid</span></h2>
+    <ol role="list" start="4">
+      <li class="entry">
+        <span class="no" aria-hidden="true">٤</span>
+        <div>
+          <div class="head"><a class="title" href="tajwid/makharij-sifat-v2.html">اختبار مخارج وصفات الحروف</a><span class="lead" aria-hidden="true"></span><span class="path">tajwid/makharij-sifat-v2.html</span></div>
+          <p>جدول الحروف الثمانية والعشرين وحروف المد: اختر صفات كل حرف ثم تحقق من إجاباتك.</p>
+          <p class="en" lang="en">A quiz table of the 28 letters and the madd letters: tick each letter's attributes, then check your answers.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="no" aria-hidden="true">٥</span>
+        <div>
+          <div class="head"><a class="title" href="tajwid/sifat-cube.html">مكعب صفات الحروف</a><span class="lead" aria-hidden="true"></span><span class="path">tajwid/sifat-cube.html</span></div>
+          <p>مكعب تفاعلي يوزّع الحروف على عائلات الصفات الخمس، ويُظهر لكل حرف شركاءه والحروف التي تبعد عنه صفة واحدة.</p>
+          <p class="en" lang="en">An interactive cube that places the letters by their five attribute families and shows each letter's neighbours one attribute away.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="s-other">
+    <h2 id="s-other">أدوات أخرى <span lang="en">Other tools</span></h2>
+    <ol role="list" start="6">
+      <li class="entry">
+        <span class="no" aria-hidden="true">٦</span>
+        <div>
+          <div class="head"><a class="title" href="day-counter-iphone-widget.html" lang="en" dir="ltr">Apple Style Day Counter</a><span class="lead" aria-hidden="true"></span><span class="path">day-counter-iphone-widget.html</span></div>
+          <p>عدّاد الأيام والأسابيع والشهور والسنوات منذ تاريخ تختاره، بمظهر ودجات آيفون.</p>
+          <p class="en" lang="en">Counts the days, weeks, months and years since a date you pick, styled like an iPhone widget.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
