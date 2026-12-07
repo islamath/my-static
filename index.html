@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فهرس التطبيقات</title>
-<meta name="description" content="فهرس تطبيقات صغيرة تعمل في المتصفح للقرآن الكريم والتجويد.">
+<meta name="description" content="فهرس تطبيقات للقرآن الكريم والتجويد وحفظ المتون.">
 <meta name="theme-color" content="#01696F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -15,7 +15,7 @@
 @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url("quran-statistics/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap; src: url("quran-statistics/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 :root {
-  /* Layout: a masthead, then one grid of cards per group. Each card is a single link: icon, title, two short descriptions, and its folder in the footer. */
+  /* Layout: a masthead, then one grid of cards per group. Each card is a single link: icon, title, two short descriptions, and in the footer its folder, or its host when the app lives on another site. */
   --paper: #EDF2EF; --surface: #FBFCFB; --ink: #0F2E2C; --muted: #536865; --line: #C7D3CF; --tint: #DFEBE6; --accent: #01696F; --gold: #A8762F;
   --display: "Reem Kufi", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
   --body: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
@@ -59,9 +59,10 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .more a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .more .en { display: block; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-.path { min-width: 0; font: 400 .78rem/1.4 var(--mono); color: var(--muted); direction: ltr; unicode-bidi: isolate; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path { min-width: 0; font: 400 .78rem/1.4 var(--mono); color: var(--muted); direction: ltr; unicode-bidi: isolate; text-align: right; overflow-wrap: anywhere; }
 .go { flex: none; width: 18px; height: 18px; color: var(--accent); transition: transform .15s; }
 .card:hover .go, .card:focus-within .go { transform: translateX(-3px); }
+.card:hover .go.out, .card:focus-within .go.out { transform: translate(-2px, -2px); }
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
@@ -75,8 +76,8 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     <img src="favicon.svg" alt="" width="60" height="60">
     <div>
       <h1>الفهرس</h1>
-      <p class="sub">تطبيقات صغيرة تعمل في المتصفح للقرآن الكريم والتجويد.</p>
-      <p class="sub en" lang="en">Small browser apps for the Quran and tajwid.</p>
+      <p class="sub">تطبيقات للقرآن الكريم والتجويد وحفظ المتون.</p>
+      <p class="sub en" lang="en">Apps for the Quran, tajwid and memorising the mutoon.</p>
     </div>
   </header>
 
@@ -134,6 +135,39 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
           <p class="en" lang="en">An interactive cube that places the letters by their five attribute families and shows each letter's neighbours one attribute away.</p>
         </div>
         <div class="foot"><span class="path">tajwid/sifat-cube.html</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-ext">
+    <h2 id="s-ext">على مواقع أخرى <span lang="en">Hosted elsewhere</span></h2>
+    <ul class="cards" role="list">
+      <li class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h6.5M13.5 6H20M4 10.5h6.5M13.5 10.5H20M10 14.5V20l4.6-2.75z"/></svg></span>
+        <div class="body">
+          <a class="title" href="https://mutoon-player.netlify.app/">الكرّار</a>
+          <p>مشغّل صوتي لحفظ المتون بالتكرار: الدرر اللوامع، وناظمة الزهر، والشاطبية، ومورد الظمآن. تحدّد الأبيات وعدد مرات تكرار البيت والمقطع كله وسرعة التشغيل.</p>
+          <p class="en" lang="en">An audio player for memorising the mutoon by repetition: ad-Durar al-Lawami', Nazimat az-Zuhr, ash-Shatibiyyah and Mawrid az-Zam'an. Set the verse range, the repeats per verse and for the whole range, and the speed.</p>
+        </div>
+        <div class="foot"><span class="path">mutoon-player.netlify.app</span><svg class="go out" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5M11.5 11.5L5 5M5 9.5V5h4.5"/></svg></div>
+      </li>
+      <li class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20M17.5 3.5L20 6l-2.5 2.5M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4M6.5 15.5L4 18l2.5 2.5M10.7 9.8v4.4l3.6-2.2z"/></svg></span>
+        <div class="body">
+          <a class="title" href="https://quran-repeater.mindlease.ma/">مكرِّر القرآن</a>
+          <p>مشغّل تلاوة للحفظ والمراجعة: تختار حزبًا أو نصفًا أو ربعًا أو ثمنًا، وعدد مرات التكرار من مرة إلى ما لا نهاية، وسرعة التلاوة. بواجهة عربية وإنجليزية.</p>
+          <p class="en" lang="en">A recitation player for memorising and revising: choose a hizb, half, quarter or eighth, a repeat count from once to endless, and a speed from 0.75× to 2×. Arabic and English interface.</p>
+        </div>
+        <div class="foot"><span class="path">quran-repeater.mindlease.ma</span><svg class="go out" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5M11.5 11.5L5 5M5 9.5V5h4.5"/></svg></div>
+      </li>
+      <li class="card">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7c-2.2-1.4-4.8-1.9-8-1.6v12.2c3.2-.3 5.8.2 8 1.6 2.2-1.4 4.8-1.9 8-1.6V5.4c-3.2-.3-5.8.2-8 1.6zM12 7v12.2"/></svg></span>
+        <div class="body">
+          <a class="title" href="https://quran-tadabbur-wa-3amal.mindlease.ma/">تدبر القرآن الكريم</a>
+          <p>تصفّح القرآن برواية ورش عن نافع ثمنًا ثمنًا، ومع كل ثمن وقفاته التدبرية وتوجيهاته والعمل بآياته ومعاني كلماته وتفسيره المختصر، مع البحث في النص القرآني.</p>
+          <p class="en" lang="en">Browse the Quran in the Warsh riwaya one eighth (thumn) at a time, each with its reflections, guidance, practical tasks, word meanings and a brief tafsir, plus search of the Quran text.</p>
+        </div>
+        <div class="foot"><span class="path">quran-tadabbur-wa-3amal.mindlease.ma</span><svg class="go out" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5M11.5 11.5L5 5M5 9.5V5h4.5"/></svg></div>
       </li>
     </ul>
   </section>
