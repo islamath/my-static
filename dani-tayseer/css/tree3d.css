@@ -1,0 +1,37 @@
+/* The 3D tree: a flat drawing with three trunks set back in depth, turned with CSS 3D transforms. */
+.scene {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #EEF1F5;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.scene.dragging { cursor: grabbing; }
+
+/* The drawing itself. Its size and centring margins are set inline; tree3d.js sets its transform. */
+.w {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;          /* only the name cards take clicks */
+}
+
+.w button { pointer-events: auto; }
+
+/* Cards and captions turn back to face the viewer: the opposite of the drawing's rotation. */
+.bb { transform: rotateY(calc(var(--ry, 0deg) * -1)) rotateX(calc(var(--rx, 0deg) * -1)); }
+
+/* Click to light: every element carries a class per riwaya it belongs to (r0 ... r13). */
+.e { transition: opacity .25s; }
+
+.w[data-on] .e { opacity: .12; }
+
+.w[data-on~="r0"] .r0, .w[data-on~="r1"] .r1, .w[data-on~="r2"] .r2, .w[data-on~="r3"] .r3,
+.w[data-on~="r4"] .r4, .w[data-on~="r5"] .r5, .w[data-on~="r6"] .r6, .w[data-on~="r7"] .r7,
+.w[data-on~="r8"] .r8, .w[data-on~="r9"] .r9, .w[data-on~="r10"] .r10, .w[data-on~="r11"] .r11,
+.w[data-on~="r12"] .r12, .w[data-on~="r13"] .r13 { opacity: 1; }
